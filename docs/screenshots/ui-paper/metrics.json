@@ -1,0 +1,426 @@
+{
+  "lightDesktop": [
+    {
+      "label": "01-home",
+      "topGradients": [
+        [
+          "card__art.card__art--photo",
+          2
+        ],
+        [
+          "home-producer__avatar",
+          1
+        ]
+      ],
+      "elements": 156,
+      "gradientElements": 3,
+      "blurElements": 0,
+      "shadowedElements": 17,
+      "roundedFontElements": 0,
+      "distinctRadii": 6,
+      "distinctTextColors": 9,
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "02-modes",
+      "topGradients": [
+        [
+          "is-filled",
+          8
+        ],
+        [
+          "is-rest",
+          3
+        ],
+        [
+          "is-event",
+          3
+        ],
+        [
+          "is-boss",
+          3
+        ],
+        [
+          "mode-card__hero.mode-card__hero--blue",
+          2
+        ],
+        [
+          "mode-card__hero.mode-card__hero--red",
+          1
+        ],
+        [
+          "mode-card__hero.mode-card__hero--yellow",
+          1
+        ],
+        [
+          "mode-card__hero.mode-card__hero--purple",
+          1
+        ],
+        [
+          "mini-board__prog.is-filled",
+          1
+        ]
+      ],
+      "elements": 252,
+      "gradientElements": 23,
+      "blurElements": 0,
+      "shadowedElements": 21,
+      "roundedFontElements": 0,
+      "distinctRadii": 6,
+      "distinctTextColors": 4,
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "03-builder",
+      "topGradients": [
+        [
+          "builder-hero-card__avatar",
+          5
+        ]
+      ],
+      "elements": 122,
+      "gradientElements": 5,
+      "blurElements": 0,
+      "shadowedElements": 10,
+      "roundedFontElements": 0,
+      "distinctRadii": 6,
+      "distinctTextColors": 13,
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "05-codex",
+      "topGradients": [
+        [
+          "card__art.card__art--photo",
+          164
+        ]
+      ],
+      "elements": 3807,
+      "gradientElements": 164,
+      "blurElements": 0,
+      "shadowedElements": 254,
+      "roundedFontElements": 0,
+      "distinctRadii": 8,
+      "distinctTextColors": 16,
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "07-duel",
+      "topGradients": [],
+      "elements": 34,
+      "gradientElements": 0,
+      "blurElements": 0,
+      "shadowedElements": 2,
+      "roundedFontElements": 0,
+      "distinctRadii": 6,
+      "distinctTextColors": 6,
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "horizontalOverflow": false
+    }
+  ],
+  "darkDesktop": [
+    {
+      "label": "dark-01-home",
+      "topGradients": [
+        [
+          "card__art.card__art--photo",
+          2
+        ],
+        [
+          "home-producer__avatar",
+          1
+        ]
+      ],
+      "elements": 156,
+      "gradientElements": 3,
+      "blurElements": 0,
+      "shadowedElements": 12,
+      "roundedFontElements": 0,
+      "distinctRadii": 6,
+      "distinctTextColors": 10,
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "dark-02-modes",
+      "topGradients": [
+        [
+          "mode-card__hero.mode-card__hero--blue",
+          2
+        ],
+        [
+          "mode-card__hero.mode-card__hero--red",
+          1
+        ],
+        [
+          "mode-card__hero.mode-card__hero--yellow",
+          1
+        ],
+        [
+          "mode-card__hero.mode-card__hero--purple",
+          1
+        ]
+      ],
+      "elements": 252,
+      "gradientElements": 5,
+      "blurElements": 0,
+      "shadowedElements": 21,
+      "roundedFontElements": 0,
+      "distinctRadii": 6,
+      "distinctTextColors": 5,
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "dark-05-codex",
+      "topGradients": [
+        [
+          "card__art.card__art--photo",
+          164
+        ]
+      ],
+      "elements": 3807,
+      "gradientElements": 164,
+      "blurElements": 0,
+      "shadowedElements": 254,
+      "roundedFontElements": 0,
+      "distinctRadii": 8,
+      "distinctTextColors": 17,
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "horizontalOverflow": false
+    }
+  ],
+  "mobile": [
+    {
+      "label": "m-01-home",
+      "topGradients": [
+        [
+          "card__art.card__art--photo",
+          2
+        ],
+        [
+          "home-producer__avatar",
+          1
+        ],
+        [
+          "mobile-dock__inner",
+          1
+        ]
+      ],
+      "elements": 168,
+      "gradientElements": 4,
+      "blurElements": 1,
+      "shadowedElements": 18,
+      "roundedFontElements": 0,
+      "distinctRadii": 9,
+      "distinctTextColors": 9,
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "m-02-modes",
+      "topGradients": [
+        [
+          "mobile-dock__inner",
+          1
+        ]
+      ],
+      "elements": 114,
+      "gradientElements": 1,
+      "blurElements": 1,
+      "shadowedElements": 5,
+      "roundedFontElements": 0,
+      "distinctRadii": 10,
+      "distinctTextColors": 4,
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "m-05-codex",
+      "topGradients": [
+        [
+          "card__art.card__art--photo",
+          164
+        ]
+      ],
+      "elements": 3767,
+      "gradientElements": 164,
+      "blurElements": 0,
+      "shadowedElements": 249,
+      "roundedFontElements": 0,
+      "distinctRadii": 8,
+      "distinctTextColors": 15,
+      "lowContrastCount": 0,
+      "lowContrastSample": [],
+      "horizontalOverflow": false
+    }
+  ],
+  "errors": [],
+  "baseline": [
+    {
+      "label": "01-home",
+      "elements": 188,
+      "gradientElements": 50,
+      "blurElements": 6,
+      "shadowedElements": 41,
+      "roundedFontElements": 46,
+      "distinctRadii": 9,
+      "radiiSample": [
+        "0px",
+        "50%",
+        "12px",
+        "999px",
+        "14px",
+        "1.97106px",
+        "46% 46% 48% 48% / 42% 42% 54% 54%",
+        "22px",
+        "18px"
+      ],
+      "distinctTextColors": 28,
+      "textColorsSample": [
+        "rgb(255, 178, 210)",
+        "rgb(185, 220, 255)",
+        "rgb(255, 199, 221)",
+        "rgb(200, 182, 255)",
+        "rgba(255, 130, 185, 0.42)",
+        "rgba(150, 190, 255, 0.45)",
+        "rgba(190, 150, 255, 0.4)",
+        "rgb(255, 255, 255)",
+        "rgb(58, 42, 77)",
+        "rgb(111, 91, 131)",
+        "rgb(155, 136, 173)",
+        "rgb(228, 63, 124)",
+        "rgb(212, 42, 112)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(107, 74, 140)"
+      ]
+    },
+    {
+      "label": "02-modes",
+      "elements": 288,
+      "gradientElements": 48,
+      "blurElements": 5,
+      "shadowedElements": 56,
+      "roundedFontElements": 62,
+      "distinctRadii": 8,
+      "radiiSample": [
+        "0px",
+        "999px",
+        "28px",
+        "50%",
+        "18px",
+        "4px",
+        "14px",
+        "5px"
+      ],
+      "distinctTextColors": 18,
+      "textColorsSample": [
+        "rgb(255, 178, 210)",
+        "rgb(185, 220, 255)",
+        "rgb(67, 36, 95)",
+        "rgb(217, 58, 124)",
+        "rgb(212, 42, 112)",
+        "rgb(65, 34, 95)",
+        "rgb(111, 91, 131)",
+        "rgb(255, 111, 145)",
+        "rgb(201, 52, 98)",
+        "rgb(58, 42, 77)",
+        "rgb(228, 63, 124)",
+        "rgb(176, 124, 255)",
+        "rgb(106, 59, 192)",
+        "rgb(88, 184, 255)",
+        "rgb(31, 111, 184)"
+      ]
+    },
+    {
+      "label": "03-builder",
+      "elements": 124,
+      "gradientElements": 24,
+      "blurElements": 1,
+      "shadowedElements": 22,
+      "roundedFontElements": 22,
+      "distinctRadii": 5,
+      "radiiSample": [
+        "0px",
+        "999px",
+        "20px",
+        "50%",
+        "12px"
+      ],
+      "distinctTextColors": 13,
+      "textColorsSample": [
+        "rgb(67, 36, 95)",
+        "rgb(217, 58, 124)",
+        "rgb(228, 63, 124)",
+        "rgb(75, 42, 102)",
+        "rgb(122, 59, 143)",
+        "rgb(255, 255, 255)",
+        "rgb(155, 136, 173)",
+        "rgb(64, 35, 90)",
+        "rgb(155, 33, 79)",
+        "rgb(111, 91, 131)",
+        "rgb(140, 92, 0)",
+        "rgb(27, 90, 158)",
+        "rgb(91, 46, 168)"
+      ]
+    },
+    {
+      "label": "05-codex",
+      "elements": 4141,
+      "gradientElements": 897,
+      "blurElements": 2,
+      "shadowedElements": 444,
+      "roundedFontElements": 644,
+      "distinctRadii": 16,
+      "radiiSample": [
+        "0px",
+        "50%",
+        "999px",
+        "6px",
+        "26px",
+        "13px",
+        "18px",
+        "22px",
+        "12px",
+        "14px",
+        "2.39596px",
+        "3.40656px",
+        "3.40691px",
+        "2.52573px",
+        "2.3962px"
+      ],
+      "distinctTextColors": 34,
+      "textColorsSample": [
+        "rgb(255, 178, 210)",
+        "rgb(185, 220, 255)",
+        "rgb(255, 199, 221)",
+        "rgb(200, 182, 255)",
+        "rgba(255, 130, 185, 0.42)",
+        "rgba(150, 190, 255, 0.45)",
+        "rgba(190, 150, 255, 0.4)",
+        "rgb(75, 42, 102)",
+        "rgb(228, 63, 124)",
+        "rgba(255, 255, 255, 0.88)",
+        "rgb(255, 243, 196)",
+        "rgba(255, 255, 255, 0.92)",
+        "rgb(201, 52, 98)",
+        "rgb(138, 87, 112)",
+        "rgb(75, 31, 67)"
+      ]
+    }
+  ]
+}

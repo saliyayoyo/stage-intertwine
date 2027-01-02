@@ -1,0 +1,1498 @@
+/* ═══════════════════════════════════════════════════════════
+   舞台交织 · Paper Stage「清透纸面」收尾主题层（V1.16.2）
+   ─ 最后引入，统一收敛早期「粉紫蓝渐变 + 玻璃模糊 + 发光描边 + 彩虹胶囊」皮肤。
+   ─ 原则：
+     1) 不改动任何布局几何（width/height/position/top/left/grid/gap/padding/aspect-ratio 一律不动）；
+     2) 所有面板颜色走 --paper-* token，暗场（html[data-theme='dark']）仅替换 token 即切换为深灰纸面；
+     3) 卡牌卡面使用固定亮纸色（--card-paper*），像实体卡一样在亮/暗主题下都保持白纸墨字；
+     4) 只隐藏纯装饰性元素（漂浮音符、✦✧ 星星、扫光、彩虹贴纸），不隐藏任何功能按钮与信息块。
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* 纸面基底 */
+  --paper-bg: #f6f4ef;
+  --paper-surface: #ffffff;
+  --paper-surface-2: #efede7;
+  --paper-surface-3: #e6e3dc;
+  --paper-border: #e0dcd3;
+  --paper-border-strong: #c6bfb2;
+
+  /* 墨色文字（去紫调，改中性暖墨） */
+  --paper-ink: #232027;
+  --paper-ink-2: #58525d;
+  --paper-ink-3: #6e6773;
+
+  /* 唯一强调色：沉稳洋红（去荧光粉、去粉紫渐变） */
+  --accent: #c41f55;
+  --accent-hover: #a81846;
+  --accent-btn: #c41f55;
+  --accent-soft: #fae9ee;
+  --accent-line: rgba(196, 31, 85, 0.35);
+  --card-accent: #c41f55;
+
+  /* 台面（共演 / 巡演桌面） */
+  --table-felt: #ebe8e1;
+
+  /* 统一圆角（替代原先 38 种零碎圆角） */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+
+  /* 纸面阴影：单层极轻投影，去彩色光晕与内高光 */
+  --paper-shadow-sm: 0 1px 2px rgba(35, 32, 39, 0.05);
+  --paper-shadow-md: 0 2px 8px rgba(35, 32, 39, 0.07);
+  --paper-shadow-modal: 0 16px 40px rgba(20, 17, 24, 0.18);
+
+  /* 卡面固定亮纸色（亮/暗主题一致，像拿在手里的实体卡） */
+  --card-paper: #fffdf9;
+  --card-paper-2: #f4f1ea;
+  --card-ink: #242029;
+  --card-ink-2: #5b5462;
+  --card-line: rgba(36, 32, 41, 0.16);
+
+  /* 字体：去圆体（YouYuan / Yuanti / Arial Rounded） */
+  --font-display: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
+  --font-num: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+
+  /* 重映射早期变量，令大量引用旧变量的组件自动去玻璃/去紫字/去粉影 */
+  --ink: var(--paper-ink);
+  --ink-soft: var(--paper-ink-2);
+  --muted: var(--paper-ink-3);
+  --pink: var(--accent);
+  --pink-deep: var(--accent-hover);
+  --v13-pink: var(--accent);
+  --v13-pink-2: var(--accent);
+  --v13-ink: var(--paper-ink);
+  --v13-line: var(--paper-border);
+  --v13-glass: var(--paper-surface);
+  --v13-shadow: var(--paper-shadow-md);
+}
+
+/* ── 暗场：深灰纸面（保留纸感细线与墨色层级，非霓虹夜店） ── */
+html[data-theme='dark'] {
+  --paper-bg: #19181c;
+  --paper-surface: #232227;
+  --paper-surface-2: #2c2a31;
+  --paper-surface-3: #35323b;
+  --paper-border: #3a3742;
+  --paper-border-strong: #524d5c;
+
+  --paper-ink: #ede9e4;
+  --paper-ink-2: #bdb6c2;
+  --paper-ink-3: #8f8896;
+
+  --paper-ink-3: #a9a2b2;
+
+  --accent: #f26690;
+  --accent-hover: #f580a4;
+  --accent-btn: #cf2558;
+  --accent-soft: rgba(232, 75, 124, 0.12);
+  --accent-line: rgba(242, 102, 144, 0.4);
+  --card-accent: #c41f55;
+
+  --table-felt: #1e1d22;
+
+  --paper-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --paper-shadow-md: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --paper-shadow-modal: 0 18px 44px rgba(0, 0, 0, 0.5);
+
+  --v13-glass: var(--paper-surface);
+}
+
+/* ═════════════ 1. 全局底座与字体清洗 ═════════════ */
+
+html,
+body {
+  background: var(--paper-bg) !important;
+  background-image: none !important;
+  color: var(--paper-ink);
+  font-family: var(--font-body);
+}
+
+* {
+  scrollbar-color: var(--paper-border-strong) transparent;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* 清除标题圆体与描边，统一利落黑体 */
+h1,
+h2,
+h3,
+.brand strong,
+.builder-title strong,
+.home-title h1,
+.home-showcase__caption strong,
+.menu-tile__text strong,
+.mode-card__head h2,
+.settings-section__head h2 {
+  font-family: var(--font-display) !important;
+  text-shadow: none !important;
+}
+
+/* 清除渐变文字裁剪：还原实色墨字或洋红强调 */
+.home-title h1 span,
+.start-header h1 span {
+  background: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: var(--accent) !important;
+  color: var(--accent) !important;
+  text-shadow: none !important;
+}
+
+.home-title h1,
+.start-header h1 {
+  background: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: var(--paper-ink) !important;
+  color: var(--paper-ink) !important;
+  letter-spacing: 0.04em;
+}
+
+.eyebrow,
+.home-title .eyebrow,
+.modes-heading .eyebrow {
+  display: none !important;
+}
+
+.letter-spacing-reset,
+button {
+  letter-spacing: 0.02em;
+}
+
+/* ═════════════ 2. 纯装饰元素收敛（音符 / 星星 / 光束 / 扫光 / 贴纸） ═════════════ */
+
+.home-bg,
+.home-bg::before,
+.home-bg::after {
+  background: none !important;
+  background-image: none !important;
+}
+
+.deco-beam,
+.deco-star,
+.home-bg__note,
+.home-bg__spot,
+.home-bg__floor,
+.home-showcase__ring,
+.home-showcase__spark,
+.home-showcase__halo,
+.mode-card__glow,
+.mode-card__note,
+.card__spark,
+.card__beam,
+.menu-tile__badge,
+.mode-card__state,
+.mode-card::before,
+.mode-card::after,
+.builder-title::before {
+  display: none !important;
+}
+
+/* 循环扫光动画与卡牌流光：停掉廉价动感，保留静态材质 */
+.primary-btn::after,
+.card--rarity-sr .card__foil,
+.card__foil {
+  display: none !important;
+  animation: none !important;
+}
+
+/* 按钮与卡片不再无限漂浮/闪动阴影 */
+.primary-btn,
+.ghost-btn,
+.menu-tile,
+.mode-card,
+.home-showcase__portrait {
+  animation: none;
+}
+
+/* ═════════════ 3. 按钮体系（平面、利落、明确层级） ═════════════ */
+
+.primary-btn,
+.mode-card__enter,
+button.primary-btn {
+  background: var(--accent-btn) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid var(--accent-btn) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 700;
+}
+
+.primary-btn:hover,
+.mode-card__enter:hover,
+button.primary-btn:hover {
+  background: var(--accent-btn) !important;
+  border-color: var(--accent-btn) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.primary-btn:active,
+.mode-card__enter:active {
+  transform: none !important;
+}
+
+.primary-btn:disabled,
+.primary-btn[disabled] {
+  background: var(--paper-surface-3) !important;
+  border-color: var(--paper-border) !important;
+  color: var(--paper-ink-3) !important;
+}
+
+.ghost-btn,
+.secondary-btn,
+button.ghost-btn {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  color: var(--paper-ink) !important;
+  border: 1px solid var(--paper-border-strong) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.ghost-btn:hover,
+.secondary-btn:hover,
+button.ghost-btn:hover {
+  background: var(--paper-surface-2) !important;
+  border-color: var(--paper-ink-3) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.ghost-btn.is-active,
+.ghost-btn[aria-pressed='true'] {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+.icon-btn,
+.home-icon-btn,
+.deck-cycle__btn,
+.deck-icon-btn {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  color: var(--paper-ink-2) !important;
+  border: 1px solid var(--paper-border-strong) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.icon-btn:hover,
+.home-icon-btn:hover {
+  background: var(--paper-surface-2) !important;
+  color: var(--paper-ink) !important;
+}
+
+button:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+}
+
+/* ═════════════ 4. 顶栏与通用面板（去玻璃模糊、去渐变、细实线边框） ═════════════ */
+
+.home-top,
+.sub-top,
+.builder-top,
+.lobby-top,
+.topbar {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  border-color: var(--paper-border) !important;
+  border-bottom: 1px solid var(--paper-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.panel,
+.mode-card,
+.menu-tile,
+.home-producer,
+.home-showcase__stage,
+.lobby-seat,
+.lobby-center,
+.settings-section,
+.tour-hud,
+.tour-map-head,
+.tour-setup-left,
+.tour-setup-preview,
+.bj-setup-left,
+.bj-setup-right,
+.bj-table,
+.lounge-hero,
+.lounge-game,
+.cinema-panel,
+.codex-panel,
+.collection-panel,
+.builder-pool,
+.builder-deck,
+.rules-card,
+.rules-box {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  border-color: var(--paper-border) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--paper-shadow-sm) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.panel h2,
+.panel h3,
+.mode-card h2,
+.menu-tile strong,
+.lobby-seat strong,
+.settings-section strong,
+.tour-hud strong,
+.lounge-hero strong,
+.lounge-game strong {
+  color: var(--paper-ink);
+  text-shadow: none;
+}
+
+.sub-top p,
+.panel p,
+.mode-card p,
+.lounge-hero p {
+  color: var(--paper-ink-2);
+}
+
+.brand__mark {
+  background: var(--accent) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.builder-title,
+.builder-title strong {
+  color: var(--paper-ink) !important;
+  text-shadow: none !important;
+}
+
+.builder-title small,
+.sub-top .builder-title small {
+  display: none !important;
+}
+
+.home-producer__text small {
+  color: var(--paper-ink-3) !important;
+  letter-spacing: 0.04em;
+}
+
+.home-producer__text strong {
+  color: var(--paper-ink) !important;
+}
+
+/* ═════════════ 5. 页签 / 筛选胶囊 / 徽章（去彩虹色分类） ═════════════ */
+
+.home-badge,
+.home-badge--red,
+.home-badge--purple,
+.home-badge--blue,
+.home-badge--yellow {
+  background: var(--paper-surface-2) !important;
+  background-image: none !important;
+  color: var(--paper-ink-2) !important;
+  border: 1px solid var(--paper-border) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.home-badge .ui-icon,
+.home-badge--red .ui-icon,
+.home-badge--purple .ui-icon,
+.home-badge--blue .ui-icon,
+.home-badge--yellow .ui-icon {
+  color: var(--paper-ink-2) !important;
+}
+
+.filter-pill,
+.cinema-section-tab,
+.settings-tab,
+.mobile-tab,
+.play-modes button,
+.settings-tab:not(.is-active),
+.mobile-tab:not(.is-active) {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  color: var(--paper-ink-2) !important;
+  border: 1px solid var(--paper-border) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.filter-pill:hover,
+.cinema-section-tab:hover,
+.settings-tab:hover,
+.mobile-tab:hover {
+  background: var(--paper-surface-2) !important;
+  color: var(--paper-ink) !important;
+  border-color: var(--paper-border-strong) !important;
+}
+
+.filter-pill.is-active,
+.cinema-section-tab.is-active,
+.cinema-section-tab[aria-selected='true'],
+.settings-tab.is-active,
+.mobile-tab.is-active,
+.mobile-tab[aria-selected='true'],
+.play-modes button.is-active {
+  background: var(--accent-soft) !important;
+  background-image: none !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.filter-pill.is-active *,
+.cinema-section-tab.is-active *,
+.settings-tab.is-active *,
+.settings-tab.is-active .settings-tab__text b,
+.settings-tab.is-active .settings-tab__text small,
+.settings-tab.is-active .settings-tab__icon,
+.mobile-tab.is-active *,
+.mobile-tab.is-active .mobile-tab__text small,
+.play-modes button.is-active * {
+  color: var(--accent) !important;
+  text-shadow: none !important;
+}
+
+.mobile-tabs {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.mobile-tab .ui-icon,
+.mobile-tab__icon {
+  color: inherit !important;
+}
+
+.mobile-dock {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  border-top: 1px solid var(--paper-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.mobile-dock__btn,
+.mobile-dock__btn .mobile-dock__label,
+.mobile-dock__btn small {
+  color: var(--paper-ink-2) !important;
+  text-shadow: none !important;
+}
+
+.mobile-dock__btn.is-active,
+.mobile-dock__btn.is-active .mobile-dock__label,
+.mobile-dock__btn.is-active .mobile-dock__icon,
+.mobile-dock__btn.is-active small {
+  color: var(--accent) !important;
+}
+
+.mobile-dock__btn.is-active .mobile-dock__icon {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ═════════════ 6. 首页 ═════════════ */
+
+.home-sub {
+  color: var(--paper-ink-2) !important;
+  font-family: var(--font-body) !important;
+  text-shadow: none !important;
+}
+
+.home-desc {
+  color: var(--paper-ink-2) !important;
+  text-shadow: none !important;
+  line-height: 1.75;
+}
+
+.lobby-mode {
+  background: var(--paper-surface-2) !important;
+  background-image: none !important;
+  color: var(--paper-ink-2) !important;
+  border: 1px solid var(--paper-border) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.home-showcase {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+.home-showcase__stage {
+  border: 1px solid var(--paper-border) !important;
+  background: var(--paper-surface) !important;
+  box-shadow: var(--paper-shadow-sm) !important;
+}
+
+.home-showcase__stage::before,
+.home-showcase__stage::after {
+  display: none !important;
+}
+
+.home-showcase__portrait {
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.home-showcase__portrait .hero-avatar-img {
+  border-radius: var(--r-md) !important;
+  border: 1px solid var(--paper-border) !important;
+  box-shadow: none !important;
+}
+
+.home-showcase__caption .hero-color {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--accent-line) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.home-showcase__caption strong {
+  color: var(--paper-ink) !important;
+  text-shadow: none !important;
+}
+
+.home-showcase__caption p,
+.home-showcase__caption em {
+  color: var(--paper-ink-2) !important;
+  text-shadow: none !important;
+}
+
+.home-showcase__dot {
+  background: var(--paper-surface-3) !important;
+  border: 1px solid var(--paper-border-strong) !important;
+  box-shadow: none !important;
+}
+
+.home-showcase__dot span {
+  display: none !important;
+}
+
+.home-showcase__dot.is-active {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.menu-tile {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--paper-border) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--paper-shadow-sm) !important;
+}
+
+.menu-tile:hover,
+.menu-tile--featured:hover {
+  background: var(--paper-surface) !important;
+  border-color: var(--paper-border-strong) !important;
+  box-shadow: var(--paper-shadow-md) !important;
+  transform: none !important;
+}
+
+.menu-tile--featured {
+  border-color: var(--accent-line) !important;
+  background: var(--paper-surface) !important;
+}
+
+.menu-tile__icon,
+.menu-tile--featured .menu-tile__icon {
+  background: var(--paper-surface-2) !important;
+  background-image: none !important;
+  color: var(--paper-ink) !important;
+  border: 1px solid var(--paper-border) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+
+.menu-tile--featured .menu-tile__icon {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent-line) !important;
+}
+
+.menu-tile__text strong,
+.menu-tile--featured .menu-tile__text strong {
+  color: var(--paper-ink) !important;
+  text-shadow: none !important;
+  font-weight: 700;
+}
+
+.menu-tile__text small {
+  display: none !important;
+}
+
+.menu-tile__text em {
+  color: var(--paper-ink-2) !important;
+  font-style: normal !important;
+  text-shadow: none !important;
+}
+
+.menu-tile__arrow {
+  color: var(--paper-ink-3) !important;
+  background: transparent !important;
+}
+
+.menu-tile:hover .menu-tile__arrow {
+  color: var(--accent) !important;
+  transform: none !important;
+}
+
+.home-foot {
+  color: var(--paper-ink-3) !important;
+  text-shadow: none !important;
+}
+
+/* ═════════════ 7. 模式选择（白纸卡片、去重复标题与彩虹装饰） ═════════════ */
+
+/* 顶栏已有「模式选择」，隐藏顶栏重复小标题，保留返回与规则按钮 */
+.modes-screen .sub-top .builder-title {
+  visibility: hidden;
+}
+
+.modes-heading h1 {
+  color: var(--paper-ink) !important;
+  text-shadow: none !important;
+  letter-spacing: 0.02em;
+}
+
+.modes-heading p {
+  color: var(--paper-ink-2) !important;
+}
+
+.mode-card {
+  background: var(--paper-surface) !important;
+  border: 1px solid var(--paper-border) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--paper-shadow-sm) !important;
+}
+
+.mode-card:hover {
+  border-color: var(--paper-border-strong) !important;
+  box-shadow: var(--paper-shadow-md) !important;
+  transform: none !important;
+}
+
+.mode-card__en {
+  display: none !important;
+}
+
+.mode-card__head h2 {
+  color: var(--paper-ink) !important;
+  text-shadow: none !important;
+}
+
+.mode-card__desc {
+  color: var(--paper-ink-2) !important;
+}
+
+.mode-card__features li {
+  color: var(--paper-ink-2) !important;
+  text-shadow: none !important;
+}
+
+.mode-card__features li::before {
+  background: var(--paper-border-strong) !important;
+  box-shadow: none !important;
+}
+
+.mode-card__features b {
+  color: var(--paper-ink) !important;
+  font-weight: 700;
+}
+
+.mode-card__stage,
+.mode-card__teaser,
+.mode-card__matchup {
+  background: var(--paper-surface-2) !important;
+  background-image: none !important;
+  border: 1px solid var(--paper-border) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+
+.mode-card__facts li {
+  background: var(--paper-surface) !important;
+  border: 1px solid var(--paper-border) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--paper-ink-2) !important;
+  box-shadow: none !important;
+}
+
+.mode-card__facts b {
+  color: var(--paper-ink) !important;
+  text-shadow: none !important;
+}
+
+.mini-board {
+  background: var(--paper-surface) !important;
+  border: 1px solid var(--paper-border) !important;
+  box-shadow: none !important;
+}
+
+.mini-board__line em {
+  color: var(--paper-ink-3) !important;
+  text-shadow: none !important;
+}
+
+.mode-card__matchup small {
+  color: var(--paper-ink-3) !important;
+}
+
+.mode-card__matchup strong {
+  color: var(--paper-ink) !important;
+}
+
+.mode-card__matchup span {
+  color: var(--paper-ink-2) !important;
+}
+
+.mode-card__matchup > b {
+  background: transparent !important;
+  color: var(--paper-ink-3) !important;
+  text-shadow: none !important;
+  border: none !important;
+}
+
+.mode-card__ready {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--accent-line) !important;
+  border-radius: var(--r-sm) !important;
+  text-shadow: none !important;
+}
+
+/* ═════════════ 8. 卡面：实体印刷质感（坐标尺寸全不动，仅换印刷皮肤） ═════════════ */
+
+.card {
+  border-radius: var(--r-lg) !important;
+  border-color: var(--c-main) !important;
+  background: var(--c-soft) !important;
+  box-shadow: 0 1px 3px rgba(36, 32, 41, 0.16) !important;
+  color: var(--card-ink);
+}
+
+.card:hover {
+  box-shadow: 0 3px 10px rgba(36, 32, 41, 0.22) !important;
+}
+
+/* 卡名条：从盖在立绘额头上的紫黑渐隐条改为清爽纸白条 + 细底线 */
+.card__namebar {
+  background: var(--card-paper) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-bottom: 2px solid var(--c-main) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.card__namebar span {
+  color: var(--card-ink) !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: var(--card-ink) !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* 类型栏：恢复鲜明阵营色实色带（实体卡配色，亮暗主题一致，一眼分清阵营） */
+.card__typebar {
+  background: var(--c-deep) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.14) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2) !important;
+  text-shadow: none !important;
+  letter-spacing: 0.02em;
+}
+
+.card--red .card__typebar {
+  background: #c93462 !important;
+  color: #ffffff !important;
+}
+
+.card--yellow .card__typebar {
+  background: #9c6600 !important;
+  color: #ffffff !important;
+}
+
+.card--blue .card__typebar {
+  background: #2367b8 !important;
+  color: #ffffff !important;
+}
+
+.card--purple .card__typebar {
+  background: #6a3bc0 !important;
+  color: #ffffff !important;
+}
+
+.card--white .card__typebar {
+  background: #ebe7f2 !important;
+  color: #4a3f63 !important;
+}
+
+/* 效果框：暖白纸面 + 深墨正文 */
+.card__effect {
+  background: var(--card-paper) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-top: none !important;
+}
+
+.card__effect p,
+.card__effect {
+  color: var(--card-ink) !important;
+  text-shadow: none !important;
+}
+
+.card__face-note {
+  color: var(--card-ink-2) !important;
+  background: transparent !important;
+}
+
+/* KEY 标记：利落小方标 */
+.card__k-mark {
+  background: var(--card-accent) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* 数值栏：淡阵营色底 + 阵营色细框 + 清晰深墨数字 */
+.card__statbar {
+  background: var(--c-soft) !important;
+  border: 1px solid var(--c-main) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: 0 1px 2px rgba(36, 32, 41, 0.14) !important;
+}
+
+.card__statbar-side {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.card__statbar-side--atk {
+  border-right: 1px solid var(--card-line) !important;
+}
+
+.card__statbar small {
+  color: var(--card-ink-2) !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  font-weight: 600;
+}
+
+.card__statbar b {
+  color: var(--card-ink) !important;
+  text-shadow: none !important;
+  font-family: var(--font-num) !important;
+}
+
+.card__statbar-icon,
+.card__statbar-side .ui-icon {
+  color: var(--card-ink-2) !important;
+}
+
+/* 稀有度小字：平面纯色、去发光描边、去渐变字 */
+.card__rarity-tag {
+  text-shadow: none !important;
+  letter-spacing: 0.06em !important;
+  background: none !important;
+  -webkit-text-fill-color: #6d6673 !important;
+}
+
+.card--rarity-r .card__rarity-tag {
+  color: #4b596d !important;
+  -webkit-text-fill-color: #4b596d !important;
+}
+
+.card--rarity-sr .card__rarity-tag {
+  color: #856012 !important;
+  -webkit-text-fill-color: #856012 !important;
+}
+
+.card--rarity-ur .card__rarity-tag {
+  color: var(--card-accent) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--card-accent) !important;
+}
+
+/* 组合标记 / 面标等小标签：去荧光渐变，统一平面墨底 */
+.card__unit-tag {
+  background: rgba(36, 32, 41, 0.86) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.card__perf {
+  background: var(--card-paper) !important;
+  background-image: none !important;
+  color: var(--card-ink) !important;
+  border: 1px solid var(--card-line) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* ═════════════ 9. 输入框 / 下拉框 / 弹窗 / 图鉴与构筑 ═════════════ */
+
+input[type='text'],
+input[type='number'],
+input[type='search'],
+input:not([type]),
+textarea,
+select {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  color: var(--paper-ink) !important;
+  border: 1px solid var(--paper-border-strong) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent) !important;
+  outline: none !important;
+}
+
+.card-detail-backdrop,
+.modal-backdrop,
+.dialog-backdrop,
+.rules-backdrop {
+  background: rgba(22, 19, 26, 0.56) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.card-detail-modal,
+.modal,
+.modal-card,
+.dialog-card,
+.rules-modal,
+.identity-card {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  color: var(--paper-ink) !important;
+  border: 1px solid var(--paper-border) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--paper-shadow-modal) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.card-detail-modal h2,
+.card-detail-modal h3,
+.card-detail-modal strong,
+.modal h2,
+.modal h3,
+.modal strong {
+  color: var(--paper-ink);
+  text-shadow: none;
+}
+
+.card-detail__glossary,
+.card-detail__desc,
+.card-detail__text {
+  color: var(--paper-ink-2);
+}
+
+.collection-item {
+  background: transparent !important;
+  border-radius: var(--r-md) !important;
+}
+
+.collection-item--ensemble {
+  background: transparent !important;
+}
+
+.collection-toolbar,
+.cinema-tabs,
+.cinema-header,
+.builder-toolbar {
+  background-color: transparent;
+}
+
+.card-preview-tile,
+.deck-card-item,
+.pool-card-item,
+.seat-card,
+.hero-pick-card {
+  border-radius: var(--r-md) !important;
+}
+
+/* ═════════════ 10. 对局桌面 / 合演 / 休息室（保留玩法功能色，清理底色光晕） ═════════════ */
+
+.game-root {
+  background: var(--table-felt) !important;
+  background-image: none !important;
+}
+
+.lounge-bg,
+.lounge-bg__suit {
+  display: none !important;
+}
+
+.lobby-seat.is-active,
+.lobby-seat.is-selected {
+  border-color: var(--accent) !important;
+}
+
+.vs-badge {
+  background: var(--paper-surface) !important;
+  color: var(--paper-ink) !important;
+  border: 1px solid var(--paper-border-strong) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-family: var(--font-num) !important;
+}
+
+.home-title h1 small {
+  color: var(--paper-ink-3) !important;
+  -webkit-text-fill-color: var(--paper-ink-3) !important;
+}
+
+html[data-motion='reduced'] .primary-btn,
+html[data-motion='reduced'] .card {
+  transition: none !important;
+}
+
+/* ═════════════ 11. 第二轮补充：放映馆页头 / 构筑角色卡 / 角标残留清理 ═════════════ */
+
+.cinema-marquee {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--paper-border) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--paper-shadow-sm) !important;
+  color: var(--paper-ink) !important;
+}
+
+.cinema-marquee::before,
+.cinema-marquee::after {
+  display: none !important;
+}
+
+.cinema-marquee h1,
+.cinema-marquee h2,
+.cinema-marquee strong,
+.cinema-marquee__left,
+.cinema-marquee__left h1,
+.cinema-marquee__left h2 {
+  color: var(--paper-ink) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--paper-ink) !important;
+  text-shadow: none !important;
+}
+
+.cinema-marquee h1 span,
+.cinema-marquee h2 span,
+.cinema-marquee__left span {
+  color: var(--accent) !important;
+  -webkit-text-fill-color: var(--accent) !important;
+}
+
+.cinema-eyebrow {
+  color: var(--accent) !important;
+  letter-spacing: 0.08em !important;
+}
+
+.cinema-marquee p {
+  color: var(--paper-ink-2) !important;
+  text-shadow: none !important;
+}
+
+.builder-hero-card {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--paper-border) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--paper-shadow-sm) !important;
+}
+
+.builder-hero-card:hover {
+  border-color: var(--paper-border-strong) !important;
+  box-shadow: var(--paper-shadow-md) !important;
+  transform: none !important;
+}
+
+.builder-color-chip,
+.builder-color-chip--red,
+.builder-color-chip--orange,
+.builder-color-chip--yellow,
+.builder-color-chip--blue,
+.builder-color-chip--purple {
+  background: var(--c-soft, var(--paper-surface-2)) !important;
+  background-image: none !important;
+  color: var(--c-deep, var(--paper-ink)) !important;
+  border: 1px solid var(--c-main, var(--paper-border-strong)) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.builder-color-chip--red {
+  background: #ffe1ea !important;
+  color: #a82248 !important;
+  border-color: #ff6f91 !important;
+}
+
+.builder-color-chip--yellow,
+.builder-color-chip--orange {
+  background: #fff0c4 !important;
+  color: #7a4f00 !important;
+  border-color: #e6ad28 !important;
+}
+
+.builder-color-chip--blue {
+  background: #dff1ff !important;
+  color: #1b5a9e !important;
+  border-color: #58b8ff !important;
+}
+
+.builder-color-chip--purple {
+  background: #efe0ff !important;
+  color: #5425a8 !important;
+  border-color: #b07cff !important;
+}
+
+.builder-hero-card__cta {
+  background: var(--accent-soft) !important;
+  background-image: none !important;
+  color: var(--accent) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.builder-hero-card__cta * {
+  color: var(--accent) !important;
+}
+
+.builder-hero-card__quote {
+  color: var(--paper-ink-2) !important;
+  text-shadow: none !important;
+}
+
+.builder-picker__group-head {
+  color: var(--paper-ink-2) !important;
+  text-shadow: none !important;
+}
+
+.mode-card__teaser-label {
+  color: var(--paper-ink-2) !important;
+}
+
+.collection-toolbar__toggle {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  color: var(--paper-ink-2) !important;
+  border: 1px solid var(--paper-border-strong) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+
+.mode-card__enter .ui-icon,
+.lobby-start .ui-icon {
+  color: #ffffff !important;
+}
+
+/* ── 终轮小项清理：N 稀有度字色、移动端英文小标、票根、调度过场可读性 ── */
+.card__rarity-tag,
+.card--rarity-n .card__rarity-tag {
+  color: #5d5663 !important;
+  -webkit-text-fill-color: #5d5663 !important;
+}
+
+.mobile-tab__text small {
+  color: var(--paper-ink-2) !important;
+}
+
+.cinema-section-tab__no {
+  color: var(--paper-ink-3) !important;
+}
+
+.collection-toolbar__toggle,
+.collection-toolbar__toggle * {
+  color: var(--paper-ink-2) !important;
+}
+
+.cinema-section-tab__icon {
+  background: var(--paper-surface-2) !important;
+  background-image: none !important;
+  color: var(--paper-ink) !important;
+  border: 1px solid var(--paper-border) !important;
+  box-shadow: none !important;
+}
+
+.cinema-section-tab.is-active .cinema-section-tab__icon {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent-line) !important;
+}
+
+.cinema-marquee__ticket {
+  background: var(--paper-surface-2) !important;
+  background-image: none !important;
+  border: 1px dashed var(--paper-border-strong) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+
+.cinema-marquee__ticket strong,
+.cinema-marquee__ticket span,
+.cinema-marquee__ticket small,
+.cinema-marquee__ticket-head,
+.cinema-marquee__ticket-foot {
+  color: var(--paper-ink) !important;
+  text-shadow: none !important;
+}
+
+.cinema-marquee__ticket i {
+  display: none !important;
+}
+
+.cinema-marquee__stub {
+  background: var(--accent-btn) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.mulligan-stage,
+.mulligan-stage p {
+  color: var(--paper-ink-2) !important;
+  text-shadow: none !important;
+}
+
+.mulligan-stage__logo {
+  background: var(--accent-btn) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.mulligan-hero {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+  color: var(--paper-ink) !important;
+  border: 1px solid var(--paper-border-strong) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.cinema-screen small {
+  color: var(--paper-ink-3) !important;
+}
+
+.card small {
+  color: var(--card-ink-2) !important;
+}
+
+.builder-picker {
+  background: var(--paper-surface) !important;
+  background-image: none !important;
+}
+
+/* ── 放映馆 V1.18.0：月城澪篇 01 专属场景氛围、个人线往事卡、剧情解锁卡提示样式 ── */
+.story-player--campus_winter .story-bg {
+  background: linear-gradient(180deg, #1b2538 0%, #2d3b52 58%, #495263 100%) !important;
+}
+.story-player--campus_winter .story-bg__wash {
+  background: radial-gradient(circle at 30% 35%, rgba(255, 214, 150, 0.24), transparent 55%) !important;
+}
+.story-player--audition_stage .story-bg {
+  background: linear-gradient(180deg, #101d33 0%, #1e355c 55%, #3b587d 100%) !important;
+}
+.story-player--audition_stage .story-bg__wash {
+  background: radial-gradient(ellipse at 50% 22%, rgba(220, 238, 255, 0.32), transparent 62%) !important;
+}
+.story-player--club_room .story-bg {
+  background: linear-gradient(180deg, #2c211d 0%, #47332a 56%, #63493b 100%) !important;
+}
+.story-player--club_room .story-bg__wash {
+  background: radial-gradient(ellipse at 45% 60%, rgba(255, 196, 120, 0.2), transparent 62%) !important;
+}
+
+.story-unlock-reward {
+  margin: 18px auto 8px;
+  max-width: 460px;
+  padding: 12px 18px;
+  background: #fffdf9;
+  border: 1px solid #c6bfb2;
+  border-left: 4px solid #c41f55;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+  color: #232027;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.story-unlock-reward__badge {
+  font-size: 11px;
+  color: #c41f55;
+  font-weight: 700;
+}
+.story-unlock-reward strong {
+  font-size: 18px;
+  color: #232027 !important;
+}
+.story-unlock-reward small {
+  font-size: 12px;
+  color: #58525d !important;
+}
+
+.story-card-unlock-note {
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--paper-border-strong);
+  background: var(--paper-surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.story-card-unlock-note.is-locked b {
+  color: #8a5a16;
+}
+.story-card-unlock-note.is-unlocked b {
+  color: #c41f55;
+}
+.story-card-unlock-note span {
+  color: var(--paper-ink-2) !important;
+}
+
+.pool-card.is-story-locked .pool-card__face {
+  opacity: 0.62;
+  filter: grayscale(0.45);
+}
+.pool-card.is-story-locked {
+  outline: 1px dashed var(--paper-border-strong);
+  outline-offset: 3px;
+}
+.pool-card__copies.is-story-lock {
+  color: var(--paper-ink-2) !important;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.story-lines-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.story-line-card {
+  display: flex;
+  background: var(--paper-surface);
+  border: 1px solid var(--paper-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(35, 32, 39, 0.05);
+}
+.story-line-card__art {
+  width: 132px;
+  min-height: 190px;
+  flex-shrink: 0;
+  background: #ebe8e1;
+  overflow: hidden;
+  position: relative;
+}
+.story-line-card__art .story-portrait__art,
+.story-line-card__art .story-portrait__img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transform: none;
+}
+.story-line-card__body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+}
+.story-line-card__badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.story-line-card__body h4 {
+  margin: 0;
+  color: var(--paper-ink);
+  font-size: 17px;
+}
+.story-line-card__body p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--paper-ink-2);
+}
+.story-line-card__count {
+  font-size: 11px;
+  color: var(--paper-ink-3);
+}
+
+@media (max-width: 860px) {
+  .story-lines-grid {
+    grid-template-columns: 1fr;
+  }
+}

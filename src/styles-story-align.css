@@ -1,0 +1,1353 @@
+/* ═══════════════════════════════════════════════════════════
+   放映馆 · 视觉对齐层（V1.11.1）
+   ─ 目的：把早期「暗色剧场」皮肤拉回软件本体的明亮偶像舞台风格：
+     粉彩渐变背景、白色玻璃面板、粉→紫主按钮、圆润大圆角、统一图标与字体
+   ─ 本文件在 styles-story.css / styles-story-player.css 之后引入，仅做覆盖
+   ═══════════════════════════════════════════════════════════ */
+
+/* ───────────── 1. 资料馆：与主页 / 模式选择同一套明亮舞台 ───────────── */
+
+.cinema-screen {
+  --cin-surface: linear-gradient(165deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 254, 0.84) 52%, rgba(255, 244, 251, 0.76) 100%);
+  --cin-line: rgba(255, 255, 255, 0.96);
+  --cin-shadow: 0 16px 36px rgba(160, 80, 160, 0.14), inset 0 1px 0 #fff;
+  --cin-title: #4b2a66;
+  --cin-sub: #6f5b83;
+  --cin-muted: #9b88ad;
+  --cin-accent: #e43f7c;
+  color: var(--ink);
+  background: transparent;
+}
+
+.cinema-screen::before {
+  display: none;
+}
+
+.cinema-bg {
+  z-index: 0;
+  opacity: 0.92;
+}
+
+.cinema-top {
+  background: rgba(255, 247, 252, 0.88);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 3px 16px rgba(170, 90, 150, 0.1);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.cinema-top .ghost-btn {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(160, 120, 190, 0.32);
+  color: var(--ink);
+}
+
+.cinema-top .ghost-btn:hover {
+  background: #fff;
+  border-color: rgba(255, 143, 180, 0.75);
+  color: var(--ink);
+}
+
+.cinema-top .builder-title strong {
+  color: #4b2a66;
+  text-shadow: none;
+}
+
+.cinema-top .builder-title small {
+  color: var(--pink-deep);
+}
+
+.cinema-top__stat {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(160, 120, 190, 0.22);
+  color: var(--ink-soft);
+}
+
+.cinema-top__stat i {
+  background: var(--pink);
+}
+
+.cinema-top__stat b {
+  color: var(--pink-deep);
+}
+
+.cinema-top__badge {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(255, 143, 180, 0.5);
+  color: var(--pink-deep);
+}
+
+/* 门楣：复用主页「模式选择」的粉 → 紫主视觉 */
+.cinema-marquee {
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(135deg, #ff7fac 0%, #ff86b8 36%, #b07cff 100%);
+  box-shadow: 0 14px 30px rgba(220, 90, 165, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.cinema-marquee::before,
+.cinema-marquee::after {
+  opacity: 0.55;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 13px, rgba(255, 255, 255, 0.26) 13px 25px, rgba(255, 255, 255, 0.08) 25px 37px);
+}
+
+.cinema-marquee__bulbs i {
+  background: #fff;
+  box-shadow: 0 0 8px 1px rgba(255, 255, 255, 0.9);
+}
+
+.cinema-eyebrow {
+  color: var(--pink-deep);
+}
+
+.cinema-marquee .cinema-eyebrow {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cinema-marquee__left h1 {
+  color: #fff;
+  text-shadow: 0 3px 12px rgba(110, 30, 110, 0.32);
+}
+
+.cinema-marquee__left h1 span {
+  color: #fff3c4;
+  text-shadow: 0 0 20px rgba(255, 240, 190, 0.7);
+}
+
+.cinema-marquee__left p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.cinema-marquee__ticket {
+  color: #41203f;
+  background:
+    radial-gradient(circle at 0 50%, transparent 0 7px, #fffaf0 7.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 0 7px, #ffeef0 7.5px) right / 51% 100% no-repeat;
+  box-shadow: 0 12px 24px rgba(120, 40, 110, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.cinema-marquee__ticket-head {
+  color: #c93462;
+}
+
+.cinema-marquee__ticket-head small,
+.cinema-marquee__ticket-foot {
+  color: #8a5770;
+}
+
+.cinema-marquee__ticket strong {
+  color: #4b1f43;
+}
+
+.cinema-marquee__ticket-foot i {
+  color: #ff6fa5;
+}
+
+.cinema-marquee__stub {
+  color: #a66a7e;
+}
+
+.cinema-marquee__strip {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+/* 分栏 Tabs */
+.cinema-section-tab {
+  background: var(--cin-surface);
+  border: 1.5px solid var(--cin-line);
+  color: var(--cin-sub);
+  box-shadow: var(--cin-shadow);
+}
+
+.cinema-section-tab:hover:not(.cinema-section-tab--soon) {
+  background: #fff;
+  border-color: var(--pink);
+}
+
+.cinema-section-tab__icon {
+  background: linear-gradient(145deg, #ffd9e8, #e9dcff);
+  border-color: #fff;
+  color: var(--pink-deep);
+}
+
+.cinema-section-tab__text strong {
+  color: var(--cin-title);
+}
+
+.cinema-section-tab__text em {
+  opacity: 0.78;
+}
+
+.cinema-section-tab__no {
+  color: var(--cin-muted);
+  opacity: 1;
+}
+
+.cinema-section-tab.is-active {
+  background: linear-gradient(135deg, #ff7fac 0%, #ff86b8 36%, #b07cff 100%);
+  border-color: rgba(255, 255, 255, 0.82);
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(220, 90, 165, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.cinema-section-tab.is-active .cinema-section-tab__icon {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+  box-shadow: none;
+}
+
+.cinema-section-tab.is-active .cinema-section-tab__text strong {
+  color: #fff;
+}
+
+.cinema-section-tab.is-active .cinema-section-tab__text em {
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 1;
+}
+
+.cinema-section-tab.is-active .cinema-section-tab__no {
+  color: #fff3c4;
+  opacity: 1;
+}
+
+.cinema-section-tab--soon {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1.5px dashed rgba(160, 120, 190, 0.35);
+  color: var(--cin-muted);
+  box-shadow: none;
+}
+
+.cinema-section-tab--soon .cinema-section-tab__icon {
+  background: transparent;
+  border-color: rgba(160, 120, 190, 0.3);
+  color: var(--cin-muted);
+}
+
+.cinema-section-tab--soon .cinema-section-tab__text strong {
+  color: var(--cin-muted);
+}
+
+/* 事务所侧栏 */
+.cinema-agencies {
+  background: var(--cin-surface);
+  border: 1.5px solid var(--cin-line);
+  box-shadow: var(--cin-shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.cinema-aside-head {
+  color: var(--cin-title);
+}
+
+.cinema-aside-head small {
+  color: var(--pink-deep);
+  opacity: 0.8;
+}
+
+.cinema-agency-tab {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  color: var(--cin-title);
+  box-shadow: 0 6px 16px rgba(150, 80, 140, 0.08);
+}
+
+.cinema-agency-tab:hover {
+  background: #fff;
+  border-color: var(--pink);
+}
+
+.cinema-agency-tab__no {
+  color: var(--cin-muted);
+}
+
+.cinema-agency-tab__mark {
+  color: var(--pink-deep);
+  background: linear-gradient(145deg, #fff, #ffe9f3);
+  border-color: rgba(255, 143, 180, 0.42);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.cinema-agency-tab__text strong {
+  color: inherit;
+}
+
+.cinema-agency-tab__text small {
+  color: var(--pink-deep);
+  opacity: 0.72;
+}
+
+.cinema-agency-tab__text em {
+  color: var(--cin-sub);
+  opacity: 0.9;
+}
+
+.cinema-agency-tab__arrow {
+  color: var(--pink-deep);
+  opacity: 0.7;
+}
+
+.cinema-agency-tab.is-active {
+  background: linear-gradient(135deg, #ff7fac 0%, #ff86b8 36%, #b07cff 100%);
+  border-color: rgba(255, 255, 255, 0.82);
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(220, 90, 165, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.cinema-agency-tab.is-active .cinema-agency-tab__no,
+.cinema-agency-tab.is-active .cinema-agency-tab__text small,
+.cinema-agency-tab.is-active .cinema-agency-tab__text em,
+.cinema-agency-tab.is-active .cinema-agency-tab__arrow {
+  color: rgba(255, 255, 255, 0.88);
+  opacity: 1;
+}
+
+.cinema-agency-tab.is-active .cinema-agency-tab__mark {
+  color: #c93462;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.cinema-agency-soon {
+  background: rgba(255, 255, 255, 0.35);
+  border: 1.5px dashed rgba(160, 120, 190, 0.32);
+  color: var(--cin-muted);
+}
+
+.cinema-order-note {
+  background: rgba(255, 246, 224, 0.78);
+  border: 1px solid rgba(255, 197, 61, 0.45);
+}
+
+.cinema-order-note__icon {
+  color: #b57a00;
+}
+
+.cinema-order-note p {
+  color: var(--cin-sub);
+}
+
+.cinema-order-note strong {
+  color: #8c5c00;
+}
+
+/* 事务所头部 */
+.cinema-agency-head {
+  border: 1.5px solid var(--cin-line);
+  background:
+    radial-gradient(ellipse at 92% 10%, rgba(255, 143, 180, 0.24), transparent 46%),
+    radial-gradient(ellipse at 0 100%, rgba(176, 124, 255, 0.18), transparent 50%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 254, 0.84) 52%, rgba(255, 244, 251, 0.76) 100%);
+  box-shadow: var(--cin-shadow);
+}
+
+.cinema-agency-head__mark {
+  color: #fff;
+  background: linear-gradient(140deg, #ff7fac 0%, #ff86b8 42%, #b07cff 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 22px rgba(220, 90, 165, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.cinema-agency-head__mark small {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cinema-agency-head__text h2 {
+  color: var(--cin-title);
+  text-shadow: none;
+}
+
+.cinema-agency-head__tagline {
+  color: var(--pink-deep);
+}
+
+.cinema-agency-head__desc {
+  color: var(--cin-sub);
+}
+
+.cinema-agency-head__stats {
+  border-left-color: rgba(160, 120, 190, 0.2);
+}
+
+.cinema-agency-head__stats > div + div {
+  border-left-color: rgba(160, 120, 190, 0.16);
+}
+
+.cinema-agency-head__stats dt {
+  color: var(--cin-muted);
+}
+
+.cinema-agency-head__stats dd {
+  color: var(--cin-title);
+}
+
+.cinema-agency-head__stats dd small {
+  color: var(--cin-muted);
+}
+
+.cinema-agency-head__stats dd.is-date {
+  color: var(--pink-deep);
+}
+
+/* 区块标题 */
+.cinema-block__no {
+  color: var(--pink-deep);
+}
+
+.cinema-block__head h3 {
+  color: var(--cin-title);
+}
+
+.cinema-block__head small {
+  color: var(--pink-deep);
+  opacity: 0.72;
+}
+
+.cinema-block__head p {
+  color: var(--cin-muted);
+}
+
+/* 旗下偶像 */
+.cinema-idol {
+  border: 1.5px solid var(--cin-line);
+  background: var(--cin-surface);
+  box-shadow: var(--cin-shadow);
+}
+
+.cinema-idol:hover {
+  border-color: var(--idol-main);
+}
+
+.cinema-idol__org {
+  color: var(--cin-muted);
+}
+
+.cinema-idol__text strong {
+  color: var(--cin-title);
+}
+
+.cinema-idol__text small {
+  color: var(--cin-sub);
+}
+
+.cinema-idol__status {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px dashed rgba(160, 120, 190, 0.35);
+  color: var(--cin-muted);
+}
+
+.cinema-idol__count {
+  color: var(--cin-muted);
+}
+
+/* 剧集卡片 */
+.cinema-episode {
+  border: 1.5px solid var(--cin-line);
+  background: var(--cin-surface);
+  box-shadow: 0 18px 40px rgba(150, 80, 140, 0.16), inset 0 1px 0 #fff;
+}
+
+.cinema-poster {
+  border-right-color: rgba(255, 255, 255, 0.9);
+  background: #6a4fc4;
+}
+
+.cinema-poster__sky {
+  background:
+    radial-gradient(circle at 74% 24%, rgba(255, 244, 214, 0.55), transparent 30%),
+    radial-gradient(ellipse at 10% 96%, rgba(255, 143, 180, 0.4), transparent 45%),
+    linear-gradient(172deg, #4b3fa8 0%, #7d5fd6 38%, #c77bd8 68%, #ff9fbf 100%);
+}
+
+.cinema-poster__curtain {
+  opacity: 0.82;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 9px, rgba(255, 143, 180, 0.62) 9px 17px, rgba(214, 90, 150, 0.45) 17px 27px);
+  box-shadow: 0 0 18px rgba(90, 30, 90, 0.28);
+}
+
+.cinema-poster__floor {
+  background: linear-gradient(to top, rgba(60, 30, 110, 0.92) 0%, rgba(90, 50, 150, 0.55) 46%, transparent 100%);
+}
+
+.cinema-poster__top {
+  color: #fff;
+}
+
+.cinema-poster__top i {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+.cinema-poster__title strong {
+  color: #fff;
+  text-shadow: 0 3px 16px rgba(60, 20, 90, 0.6), 0 0 24px rgba(255, 190, 210, 0.3);
+}
+
+.cinema-poster__title small {
+  color: #fff3c4;
+}
+
+.cinema-poster__foot {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.cinema-poster__foot i {
+  color: #ffe9a8;
+}
+
+.cinema-poster__play {
+  color: var(--pink-deep);
+  background: linear-gradient(145deg, #fff, #ffe3ef);
+}
+
+.cinema-poster:hover .cinema-poster__play {
+  background: #fff;
+  color: #c93462;
+}
+
+.cinema-episode__meta {
+  color: var(--cin-muted);
+}
+
+.cinema-episode__no {
+  background: linear-gradient(135deg, #ff7fac 0%, #ff86b8 40%, #b07cff 100%);
+  border-color: transparent;
+  color: #fff;
+}
+
+.cinema-episode__state {
+  background: rgba(55, 211, 180, 0.14);
+  border-color: rgba(55, 211, 180, 0.4);
+  color: #1f9c82;
+}
+
+.cinema-episode__state.is-done {
+  background: rgba(255, 197, 61, 0.18);
+  border-color: rgba(255, 197, 61, 0.45);
+  color: #8c5c00;
+}
+
+.cinema-episode__state.is-watching {
+  background: rgba(255, 111, 165, 0.12);
+  border-color: rgba(255, 111, 165, 0.4);
+  color: var(--pink-deep);
+}
+
+.cinema-episode__info h4 {
+  color: var(--cin-title);
+}
+
+.cinema-episode__info h4 small {
+  color: var(--pink-deep);
+  opacity: 0.8;
+}
+
+.cinema-episode__summary {
+  color: var(--cin-sub);
+}
+
+.cinema-cast__label {
+  color: var(--pink-deep);
+}
+
+.cinema-cast__chip {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(160, 120, 190, 0.2);
+}
+
+.cinema-cast__text strong {
+  color: var(--cin-title);
+}
+
+.cinema-cast__text small {
+  color: var(--cin-muted);
+}
+
+.cinema-cast__chip em {
+  color: #8c5c00;
+  background: rgba(255, 197, 61, 0.2);
+}
+
+.cinema-cast__chip--moon em {
+  color: #2367b8;
+  background: rgba(88, 184, 255, 0.18);
+}
+
+.cinema-episode__tagline {
+  padding: 6px 10px;
+  border-left: 3px solid var(--pink);
+  border-radius: 0 10px 10px 0;
+  background: rgba(255, 111, 165, 0.06);
+  color: var(--pink-deep);
+}
+
+.cinema-play-btn {
+  background: linear-gradient(135deg, #ff6fa5 0%, #ff86b8 42%, #b07cff 100%);
+  box-shadow: 0 9px 20px rgba(226, 80, 150, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.cinema-episode__resume {
+  color: var(--cin-muted);
+}
+
+.cinema-next-episode {
+  border: 1.5px dashed rgba(160, 120, 190, 0.35);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--cin-sub);
+}
+
+.cinema-next-episode__reel {
+  background: rgba(176, 124, 255, 0.12);
+  border-color: rgba(176, 124, 255, 0.25);
+}
+
+.cinema-next-episode__reel i {
+  background: rgba(176, 124, 255, 0.3);
+}
+
+.cinema-next-episode strong {
+  color: var(--cin-title);
+}
+
+.cinema-next-episode p {
+  color: var(--cin-muted);
+}
+
+.cinema-next-episode__tag {
+  border-color: rgba(255, 143, 180, 0.5);
+  color: var(--pink-deep);
+}
+
+/* ───────────── 2. 播放器：保留舞台感，改用本体粉彩 / 玻璃 / 按钮语言 ───────────── */
+
+.story-player {
+  --sky-1: #2b2168;
+  --sky-2: #5b46b8;
+  --sky-3: #a56fd6;
+  --glow: rgba(255, 214, 170, 0.5);
+  --beam: 255, 236, 210;
+  --beam-op: 0.85;
+  --curtain: #d86a9c;
+  --curtain-op: 0.62;
+  --moon: 0.82;
+  --windows: 0;
+  --tone: #b07cff;
+  background: #2b2168;
+}
+
+.story-player--rain_night {
+  --sky-1: #241d5e;
+  --sky-2: #4a3a9c;
+  --sky-3: #8a5fc9;
+  --glow: rgba(160, 200, 255, 0.5);
+  --beam: 210, 228, 255;
+  --beam-op: 0.5;
+  --curtain: #b65a9a;
+  --curtain-op: 0.58;
+  --rain: 1;
+  --moon: 0.9;
+  --windows: 0;
+}
+
+.story-player--empty_stage {
+  --sky-1: #3a1f5c;
+  --sky-2: #6b3a8f;
+  --sky-3: #c9649a;
+  --glow: rgba(255, 214, 170, 0.5);
+  --beam: 255, 230, 196;
+  --beam-op: 1;
+  --curtain: #e0608f;
+  --curtain-op: 0.7;
+  --moon: 0;
+  --windows: 0.3;
+  --windows-y: 22%;
+}
+
+.story-player--rehearsal {
+  --sky-1: #40245f;
+  --sky-2: #7d4a9c;
+  --sky-3: #e58aa8;
+  --glow: rgba(255, 200, 160, 0.5);
+  --beam: 255, 224, 190;
+  --beam-op: 0.76;
+  --curtain: #d9739f;
+  --curtain-op: 0.66;
+  --moon: 0;
+  --windows: 0.62;
+  --windows-y: 12%;
+}
+
+.story-player--curtain_call {
+  --sky-1: #4b3fa8;
+  --sky-2: #a06fd6;
+  --sky-3: #ffb0a8;
+  --glow: rgba(255, 214, 170, 0.6);
+  --beam: 255, 228, 196;
+  --beam-op: 0.95;
+  --curtain: #f08fb0;
+  --curtain-op: 0.6;
+  --moon: 0.62;
+  --moon-right: 16%;
+  --moon-top: 17%;
+  --windows: 0.95;
+  --windows-y: 4%;
+}
+
+.story-tone--moon { --tone: #58b8ff; }
+.story-tone--amber { --tone: #ffc53d; }
+.story-tone--note { --tone: #b07cff; }
+
+/* 幕布改为本体风格的「粉彩发光纱幔」：不再使用暗红 / 深紫褶皱 */
+.story-bg__curtain {
+  width: clamp(48px, 7vw, 112px);
+  opacity: 0.62;
+  box-shadow: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 196, 222, 0.34) 38%, rgba(255, 196, 222, 0.12) 68%, transparent 100%);
+}
+
+.story-bg__curtain--r {
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 196, 222, 0.34) 38%, rgba(255, 196, 222, 0.12) 68%, transparent 100%);
+}
+
+.story-valance::before {
+  background:
+    radial-gradient(circle at 50% 0, rgba(255, 255, 255, 0.72) 0 30px, rgba(255, 196, 222, 0.42) 31px 34px, transparent 35px) repeat-x 0 0 / 68px 46px,
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.34), transparent);
+  filter: drop-shadow(0 4px 10px rgba(255, 170, 210, 0.35));
+  opacity: 0.92;
+}
+
+.story-valance__fringe {
+  background: repeating-linear-gradient(90deg, rgba(255, 224, 170, 0.95) 0 7px, transparent 7px 14px);
+  opacity: 0.8;
+}
+
+.cinema-agency-soon strong {
+  color: var(--cin-sub);
+}
+
+/* HUD：与本体一致的白玻璃胶囊 */
+.story-hud {
+  background: linear-gradient(to bottom, rgba(40, 24, 80, 0.5), rgba(40, 24, 80, 0.16) 55%, transparent);
+}
+
+.story-exit {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(255, 255, 255, 0.96);
+  color: #4b2a66;
+  box-shadow: 0 6px 16px rgba(60, 20, 90, 0.18);
+}
+
+.story-exit:hover {
+  background: #fff;
+  border-color: var(--pink);
+  color: var(--pink-deep);
+}
+
+.story-hud__meta {
+  padding: 6px 18px 7px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 20px rgba(60, 20, 90, 0.16);
+  text-shadow: none;
+}
+
+.story-hud__eyebrow {
+  color: var(--pink-deep);
+}
+
+.story-hud__meta strong {
+  color: #4b2a66;
+}
+
+.story-hud__scene {
+  color: var(--ink-soft);
+}
+
+.story-hud__scene i {
+  color: #fff;
+  background: linear-gradient(135deg, #ff7fac, #b07cff);
+  border-color: transparent;
+}
+
+.story-hud__progress {
+  padding: 6px 10px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 20px rgba(60, 20, 90, 0.16);
+}
+
+.story-hud__count span {
+  color: #4b2a66;
+  text-shadow: none;
+}
+
+.story-hud__count small {
+  color: var(--muted);
+}
+
+.story-hud__bar {
+  background: rgba(160, 120, 190, 0.22);
+}
+
+.story-hud__bar span {
+  background: linear-gradient(90deg, #ff6fa5, #b07cff);
+  box-shadow: none;
+}
+
+/* 立绘名牌 / 画外发声：白玻璃 */
+/* 立绘名牌收敛为右下角的小号角标，不再遮挡人物胸口 */
+.story-sprite__plate {
+  left: auto;
+  right: 4px;
+  bottom: 74px;
+  transform: none;
+  flex-direction: row;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 20px rgba(60, 20, 90, 0.18);
+}
+
+.story-sprite__name,
+.story-sprite__en {
+  display: none;
+}
+
+.story-sprite__name {
+  color: #4b2a66;
+}
+
+.story-sprite__en {
+  color: var(--pink-deep);
+  opacity: 0.8;
+}
+
+.story-empty-stage__line {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(255, 255, 255, 0.96);
+  color: #6f5b83;
+}
+
+/* 制作人「画外发声」标记：挂在对话栏右上角外沿，避免与姓名牌 / 立绘名牌重叠 */
+.story-offstage {
+  top: -58px;
+  right: 22px;
+  left: auto;
+  bottom: auto;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 24px rgba(60, 20, 90, 0.18);
+}
+
+.story-offstage strong {
+  color: #4b2a66;
+}
+
+.story-offstage small {
+  color: var(--ink-soft);
+}
+
+/* 对话栏：本体白色玻璃面板 + 粉紫主按钮 */
+.story-dialogue {
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  background:
+    radial-gradient(ellipse 56% 100% at 14% 0%, rgba(255, 143, 180, 0.12), transparent 70%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 250, 254, 0.94) 52%, rgba(246, 241, 255, 0.95) 100%);
+  box-shadow:
+    0 22px 50px rgba(40, 20, 80, 0.35),
+    0 0 0 1px rgba(176, 124, 255, 0.16),
+    inset 0 1px 0 #fff;
+  color: var(--ink);
+}
+
+.story-dialogue--mio {
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 22px 50px rgba(40, 20, 80, 0.35), 0 0 30px rgba(88, 184, 255, 0.22), inset 0 1px 0 #fff;
+}
+
+.story-dialogue--producer {
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 22px 50px rgba(40, 20, 80, 0.35), 0 0 30px rgba(255, 197, 61, 0.2), inset 0 1px 0 #fff;
+}
+
+.story-dialogue--narrator {
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 22px 50px rgba(40, 20, 80, 0.35), 0 0 30px rgba(176, 124, 255, 0.2), inset 0 1px 0 #fff;
+}
+
+.story-dialogue__bulbs i {
+  background: #ffd447;
+  box-shadow: 0 0 8px 1px rgba(255, 197, 61, 0.7);
+}
+
+.story-dialogue__bulbs i:nth-child(2n) {
+  background: #ff9cc4;
+  box-shadow: 0 0 8px 1px rgba(255, 111, 165, 0.6);
+  opacity: 0.9;
+}
+
+.story-nameplate {
+  background: linear-gradient(135deg, #fff 0%, #ffe9f3 100%);
+  color: #4b2a66;
+  border: 1.5px solid #fff;
+  box-shadow: 0 9px 20px rgba(60, 20, 90, 0.2);
+}
+
+.story-dialogue--mio .story-nameplate {
+  background: linear-gradient(135deg, #fff 0%, #e3f2ff 100%);
+}
+
+.story-dialogue--narrator .story-nameplate {
+  background: linear-gradient(135deg, #fff 0%, #efe6ff 100%);
+  color: #4b2a66;
+  border-color: #fff;
+}
+
+.story-nameplate__text small {
+  opacity: 0.7;
+}
+
+.story-nameplate__text em {
+  color: var(--pink-deep);
+  opacity: 0.7;
+}
+
+.story-nameplate__ticket {
+  border-color: rgba(160, 120, 190, 0.42);
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.story-dialogue--narrator .story-nameplate__ticket {
+  border-color: rgba(160, 120, 190, 0.42);
+}
+
+.story-dialogue__quote {
+  font-family: var(--font-display);
+  color: var(--tone);
+  opacity: 0.55;
+}
+
+.story-line {
+  color: #3a2a4d;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.story-dialogue--narrator .story-line {
+  color: #5f4c78;
+  font-weight: 500;
+}
+
+.story-dialogue--producer .story-line {
+  color: #4b2a66;
+}
+
+.story-dialogue__foot {
+  border-top-color: rgba(160, 120, 190, 0.18);
+}
+
+.story-dialogue__hint {
+  color: var(--muted);
+}
+
+.story-ctrl {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(160, 120, 190, 0.32);
+  color: var(--ink-soft);
+}
+
+.story-ctrl:hover:not(:disabled) {
+  background: #fff;
+  border-color: var(--pink);
+  color: var(--pink-deep);
+}
+
+.story-ctrl.is-active {
+  background: linear-gradient(135deg, #ff6fa5 0%, #ff86b8 42%, #b07cff 100%);
+  border-color: transparent;
+  color: #fff;
+}
+
+.story-ctrl--next {
+  background: linear-gradient(135deg, #ff6fa5 0%, #ff86b8 42%, #b07cff 100%);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 9px 20px rgba(226, 80, 150, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.story-ctrl--next:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff7fb0 0%, #ff96c2 42%, #b98cff 100%);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* 结束卡 */
+.story-endcard {
+  background:
+    radial-gradient(ellipse 60% 56% at 50% 42%, rgba(255, 143, 180, 0.35), transparent 72%),
+    rgba(40, 24, 80, 0.62);
+}
+
+.story-endcard__inner {
+  color: var(--ink);
+  border: 1.5px solid #fff;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 143, 180, 0.2), transparent 64%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 250, 254, 0.93) 52%, rgba(244, 238, 255, 0.95) 100%);
+  box-shadow: 0 30px 70px rgba(40, 20, 80, 0.35), inset 0 1px 0 #fff;
+}
+
+.story-endcard__inner::before {
+  border-color: rgba(176, 124, 255, 0.2);
+}
+
+.story-endcard__eyebrow {
+  background: rgba(255, 111, 165, 0.1);
+  border-color: rgba(255, 111, 165, 0.36);
+  color: var(--pink-deep);
+}
+
+.story-endcard__mark {
+  color: #fff;
+  background: linear-gradient(145deg, #ff7fac, #b07cff);
+  box-shadow: 0 10px 22px rgba(220, 90, 165, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.story-endcard h2 {
+  color: #4b2a66;
+  text-shadow: none;
+}
+
+.story-endcard__en {
+  color: var(--pink-deep);
+}
+
+.story-endcard blockquote {
+  color: var(--ink-soft);
+}
+
+.story-endcard blockquote::before,
+.story-endcard blockquote::after {
+  color: var(--pink);
+}
+
+.story-endcard__meta {
+  color: var(--muted);
+}
+
+.story-endcard__meta i {
+  background: var(--pink);
+}
+
+.story-endcard__ghost {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(160, 120, 190, 0.32);
+  color: var(--ink);
+}
+
+.story-endcard__next {
+  color: var(--muted);
+}
+
+/* ───────────── 3. 响应式微调 ───────────── */
+
+@media (max-width: 760px) {
+  /* 手机端收起两侧纱幔，把横向空间全部留给立绘与舞台 */
+  .story-bg__curtain {
+    display: none;
+  }
+  .story-sprite__plate {
+    right: 2px;
+    bottom: 66px;
+    padding: 3px 6px;
+  }
+  .story-offstage {
+    top: -52px;
+    right: 10px;
+  }
+  .story-hud__meta {
+    padding: 4px 10px 5px;
+    border-radius: 12px;
+  }
+  .story-hud__progress {
+    padding: 4px 7px 6px;
+    border-radius: 12px;
+  }
+  .story-dialogue {
+    box-shadow: 0 18px 40px rgba(40, 20, 80, 0.32), inset 0 1px 0 #fff;
+  }
+  .story-ctrl {
+    background: rgba(255, 255, 255, 0.78);
+  }
+}
+
+/* ───────────── 4. 暗场舞台主题跟随本体 ───────────── */
+
+html[data-theme='dark'] .cinema-screen {
+  --cin-surface: var(--d-surface);
+  --cin-line: var(--d-line);
+  --cin-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --cin-title: var(--ink);
+  --cin-sub: var(--ink-soft);
+  --cin-muted: var(--muted);
+  --cin-accent: #ff8fb8;
+}
+
+html[data-theme='dark'] .cinema-top {
+  background: rgba(30, 20, 52, 0.86);
+  border-bottom-color: var(--d-line);
+  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme='dark'] .cinema-top .ghost-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--d-line);
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .cinema-top .builder-title strong {
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .cinema-top .builder-title small {
+  color: #ff9cc2;
+}
+
+html[data-theme='dark'] .cinema-top__stat {
+  background: var(--d-surface);
+  border-color: var(--d-line);
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .cinema-top__stat b {
+  color: #ffb3d0;
+}
+
+html[data-theme='dark'] .cinema-top__badge {
+  background: transparent;
+  border-color: rgba(255, 150, 200, 0.5);
+  color: #ffb3d0;
+}
+
+html[data-theme='dark'] .cinema-section-tab__text strong,
+html[data-theme='dark'] .cinema-aside-head,
+html[data-theme='dark'] .cinema-agency-head__text h2,
+html[data-theme='dark'] .cinema-block__head h3,
+html[data-theme='dark'] .cinema-idol__text strong,
+html[data-theme='dark'] .cinema-episode__info h4,
+html[data-theme='dark'] .cinema-next-episode strong {
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .cinema-agency-tab {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--d-line);
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .cinema-agency-tab:hover {
+  background: var(--d-surface-2);
+  border-color: rgba(255, 150, 200, 0.5);
+}
+
+html[data-theme='dark'] .cinema-agency-tab__mark {
+  color: #ffb3d0;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--d-line);
+}
+
+html[data-theme='dark'] .cinema-agency-tab__text small,
+html[data-theme='dark'] .cinema-agency-tab__text em,
+html[data-theme='dark'] .cinema-agency-tab__no,
+html[data-theme='dark'] .cinema-agency-tab__arrow {
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .cinema-agency-soon {
+  background: transparent;
+  border-color: var(--d-line);
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .cinema-agency-soon strong {
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .cinema-section-tab--soon,
+html[data-theme='dark'] .cinema-section-tab--soon .cinema-section-tab__text strong,
+html[data-theme='dark'] .cinema-section-tab--soon .cinema-section-tab__icon {
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .cinema-idol__status,
+html[data-theme='dark'] .cinema-idol__count,
+html[data-theme='dark'] .cinema-block__head p,
+html[data-theme='dark'] .cinema-next-episode p {
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .cinema-order-note {
+  background: rgba(255, 206, 146, 0.08);
+  border-color: rgba(255, 206, 146, 0.2);
+}
+
+html[data-theme='dark'] .cinema-order-note p {
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .cinema-order-note strong {
+  color: #ffd9a8;
+}
+
+html[data-theme='dark'] .cinema-agency-head {
+  background:
+    radial-gradient(ellipse at 92% 10%, rgba(255, 143, 180, 0.16), transparent 46%),
+    radial-gradient(ellipse at 0 100%, rgba(176, 124, 255, 0.14), transparent 50%),
+    var(--d-surface);
+}
+
+html[data-theme='dark'] .cinema-agency-head__stats,
+html[data-theme='dark'] .cinema-agency-head__stats > div + div {
+  border-color: var(--d-line);
+}
+
+html[data-theme='dark'] .cinema-agency-head__stats dd {
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .cinema-agency-head__stats dd.is-date {
+  color: #ffb3d0;
+}
+
+html[data-theme='dark'] .cinema-idol__status {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--d-line);
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .cinema-episode__summary,
+html[data-theme='dark'] .cinema-idol__text small {
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .cinema-cast__chip {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--d-line);
+}
+
+html[data-theme='dark'] .cinema-cast__text strong {
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .cinema-next-episode {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--d-line);
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .cinema-episode__tagline {
+  background: rgba(255, 111, 165, 0.1);
+  color: #ffb3d0;
+}
+
+/* 播放器在暗场主题下沿用本体的深色玻璃面板 */
+html[data-theme='dark'] .story-hud__meta,
+html[data-theme='dark'] .story-hud__progress,
+html[data-theme='dark'] .story-exit,
+html[data-theme='dark'] .story-sprite__plate,
+html[data-theme='dark'] .story-offstage,
+html[data-theme='dark'] .story-empty-stage__line {
+  background: var(--d-surface);
+  border-color: var(--d-line);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme='dark'] .story-hud__meta strong,
+html[data-theme='dark'] .story-hud__count span,
+html[data-theme='dark'] .story-sprite__name,
+html[data-theme='dark'] .story-offstage strong,
+html[data-theme='dark'] .story-nameplate__text strong {
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .story-hud__scene,
+html[data-theme='dark'] .story-offstage small,
+html[data-theme='dark'] .story-empty-stage__line {
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .story-dialogue {
+  border-color: var(--d-line);
+  background: linear-gradient(165deg, rgba(52, 36, 84, 0.96) 0%, rgba(40, 27, 66, 0.95) 100%);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme='dark'] .story-nameplate {
+  background: var(--d-surface-3);
+  border-color: var(--d-line);
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .story-dialogue--mio .story-nameplate,
+html[data-theme='dark'] .story-dialogue--narrator .story-nameplate {
+  background: var(--d-surface-3);
+  border-color: var(--d-line);
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .story-line,
+html[data-theme='dark'] .story-dialogue--narrator .story-line,
+html[data-theme='dark'] .story-dialogue--producer .story-line {
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .story-dialogue__foot {
+  border-top-color: var(--d-line);
+}
+
+html[data-theme='dark'] .story-ctrl {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--d-line);
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .story-ctrl:hover:not(:disabled) {
+  background: var(--d-surface-2);
+  border-color: rgba(255, 150, 200, 0.5);
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .story-ctrl.is-active,
+html[data-theme='dark'] .story-ctrl--next {
+  background: linear-gradient(135deg, #ff6fa5 0%, #ff86b8 42%, #b07cff 100%);
+  border-color: transparent;
+  color: #fff;
+}
+
+html[data-theme='dark'] .story-endcard__inner {
+  border-color: var(--d-line);
+  background: linear-gradient(165deg, rgba(52, 36, 84, 0.97) 0%, rgba(40, 27, 66, 0.96) 100%);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .story-endcard h2 {
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .story-endcard blockquote {
+  color: var(--ink-soft);
+}
+
+html[data-theme='dark'] .story-endcard__ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--d-line);
+  color: var(--ink);
+}

@@ -1,0 +1,42 @@
+{
+  "name": "stage-intertwine-original",
+  "private": true,
+  "version": "1.18.0",
+  "description": "舞台交织 · 原创版：共演 TCG / 巡演 / 21 点 / 远程联机",
+  "author": "Stage Intertwine",
+  "productName": "舞台交织 原创版",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "build:single": "npm run build && node scripts/build-single.mjs",
+    "server:build": "node scripts/build-server.mjs",
+    "server": "npm run server:build && node server/dist/index.mjs --dist dist",
+    "online": "npm run build && npm run server",
+    "typecheck:server": "tsc --noEmit -p tsconfig.server.json",
+    "desktop:relay": "node scripts/build-desktop.mjs",
+    "desktop": "npm run build && npm run desktop:relay && electron .",
+    "desktop:dir": "npm run build && npm run desktop:relay && node scripts/package-desktop.mjs",
+    "desktop:pack": "npm run build && npm run desktop:relay && node scripts/package-desktop.mjs"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/ws": "^8.18.2",
+    "electron": "^39.8.10",
+    "@vitejs/plugin-react": "^4.4.1",
+    "playwright-core": "^1.66.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}

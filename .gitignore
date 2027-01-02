@@ -1,0 +1,16 @@
+node_modules
+dist
+_testlogs
+*.local
+.vite
+
+server/dist
+回放
+.workbuddy-edge
+
+# 发布产物与本地便携包（协作仓库仅维护源码；Pages 发布见 gh-pages 分支）
+分享包
+桌面版
+舞台交织.html
+desktop/bin
+promo

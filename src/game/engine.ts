@@ -885,6 +885,9 @@ function beginTurn(state: GameState, player: PlayerIndex, first: boolean): void 
   p.extraSummonsUsed = 0;
   p.instantCopyQueue = [];
   p.spellsCastThisTurn = 0;
+  p.cardsPlayedThisTurn = 0;
+  p.instantIdsThisTurn = [];
+  p.relaysThisTurn = 0;
   p.heroSkillUsed = false;
   p.fieldUsedThisTurn = false;
 
@@ -895,6 +898,11 @@ function beginTurn(state: GameState, player: PlayerIndex, first: boolean): void 
       unit.positionChanged = false;
       unit.tempAtk = 0;
       unit.tempDef = 0;
+      if (unit.tempKeywords && unit.tempKeywords.length > 0) {
+        const tmp = unit.tempKeywords;
+        unit.keywords = unit.keywords.filter((k) => !tmp.includes(k));
+        unit.tempKeywords = undefined;
+      }
     }
   }
 
@@ -1357,7 +1365,7 @@ function instantUsable(state: GameState, player: PlayerIndex, cardId: string): s
       return friendly.some((u) => u.marks < maxMarksOf(u.cardId)) ? null : '没有可接收喝彩标记的友方角色';
     }
     case 'red_counter_bloom':
-      return cheerCountersOf(state, player) >= 2 ? null : '己方场上节目的喝彩指示物不足 2 个';
+      return friendly.length > 0 ? null : '己方场上没有角色';
     case 'yellow_temp_troupe':
       return findEmptySlot(p) >= 0 ? null : '角色位已满，无法召唤临时单位';
     case 'purple_backstage_offer':
@@ -1372,6 +1380,14 @@ function instantUsable(state: GameState, player: PlayerIndex, cardId: string): s
       return p.backstage.some((c) => CARD_MAP[c.cardId]?.type === 'character' && !CARD_MAP[c.cardId]?.key)
         ? null
         : '后台中没有非 KEY 的角色卡';
+    case 'yellow_sr_sac_heal':
+    case 'yellow_sr_sac_def':
+      return friendly.length > 0 ? null : '己方场上没有可送入后台的角色';
+    case 'neutral_grant_clearflow':
+      return friendly.length + enemies.length > 0 ? null : '场上没有角色';
+    case 'neutral_destroy_max_atk':
+    case 'neutral_destroy_min_atk':
+      return enemies.length > 0 ? null : '对方场上没有角色';
     default:
       return null;
   }
@@ -1452,6 +1468,7 @@ function handleSummon(state: GameState, action: Extract<GameAction, { type: 'SUM
     addLog(state, `额外登场：本回合已额外登场 ${p.extraSummonsUsed} 次`, 'system');
   }
   p.normalSummonUsed = true;
+  p.cardsPlayedThisTurn = (p.cardsPlayedThisTurn ?? 0) + 1;
 
   // 水下舞台：先消耗喝彩标记 / 喝彩指示物（可优先用即将交接角色身上的标记），再进行角色交接
   if (relayCheerSubs > 0) {
@@ -1494,10 +1511,17 @@ function handleSummon(state: GameState, action: Extract<GameAction, { type: 'SUM
 
   triggerFieldOnDefenseEnter(state, active);
   if (state.phase === 'ended') return null;
-  if ((def.relay ?? 0) > 0 && p.programs.some((c) => c?.cardId === 'purple_relay_echo')) {
-    addLog(state, `节目「交接回响」：以交接登场角色，抽 1 张牌`, 'effect');
-    drawOne(state, active);
-    if (isEnded(state)) return null;
+  const isRelaySummon = (def.relay ?? 0) > 0 || relayUids.length > 0 || relayCheerSubs > 0;
+  if (isRelaySummon) {
+    if ((p.relaysThisTurn ?? 0) === 0 && p.programs.some((c) => c?.cardId === 'purple_relay_echo')) {
+      p.extraSummonsLeft = (p.extraSummonsLeft ?? 0) + 1;
+      addLog(
+        state,
+        `节目「交接回响」：本回合第一次交接，本回合额外获得 1 次召唤角色的机会（当前剩余额外登场 ${p.extraSummonsLeft} 次）`,
+        'effect',
+      );
+    }
+    p.relaysThisTurn = (p.relaysThisTurn ?? 0) + 1;
   }
   triggerOnPlay(state, unit);
   return null;
@@ -1624,16 +1648,21 @@ function triggerOnPlay(state: GameState, unit: Unit): void {
       break;
     }
     case 'purple_finale_witch': {
-      const ids = unitsOf(state, opponent)
-        .filter((u) => u.position === 'defense')
-        .map((u) => u.uid);
-      setTargetPending(
+      const foes = unitsOf(state, opponent);
+      if (foes.length === 0) break;
+      let topAtk = foes[0];
+      let topDef = foes[0];
+      for (const u of foes) {
+        if (atkOf(u) > atkOf(topAtk)) topAtk = u;
+        if (defOf(u) > defOf(topDef)) topDef = u;
+      }
+      const targets = topAtk.uid === topDef.uid ? [topAtk] : [topAtk, topDef];
+      addLog(
         state,
-        owner,
-        '终幕魔女：选择要破坏的敌方守备表示角色',
-        ids,
-        { op: 'destroy' },
+        `「终幕魔女」登场：锁定舞台能力最高「${topAtk.name}」与舞台经验最高「${topDef.name}」，直接破坏`,
+        'effect',
       );
+      destroyUnits(state, targets, 'effect');
       break;
     }
     case 'white_guest_star': {
@@ -2278,15 +2307,12 @@ function handleDeclareAttack(
   triggerFieldOnAttack(state, active);
   if (state.phase === 'ended') return null;
 
-  const activeP = state.players[active];
-  if (
-    attacker.keywords.includes('haste') &&
-    activeP.field?.cardId === 'ritsu_center_stage' &&
-    !activeP.fieldUsedThisTurn
-  ) {
-    activeP.fieldUsedThisTurn = true;
-    grantUnitStats(state, attacker, 500, 0, { temp: true });
-    addLog(state, `场地「律·全场焦点」：速演角色攻击，本回合舞台能力 +500`, 'effect');
+  if (attacker.keywords.includes('haste') || attacker.keywords.includes('flash')) {
+    for (const fp of [0, 1] as const) {
+      if (state.players[fp].field?.cardId !== 'ritsu_center_stage') continue;
+      grantUnitStats(state, attacker, 1000, 0, { temp: true });
+      addLog(state, `场地「律·全场焦点」：速演/快闪角色「${attacker.name}」攻击，本回合舞台能力 +1000`, 'effect');
+    }
   }
 
   const a = atkOf(attacker);
@@ -2317,6 +2343,10 @@ function handleDeclareAttack(
           'battle',
         );
         destroyUnits(state, [target], 'battle');
+        damageHero(state, foe, a - t, `击破攻击表示的差值战斗伤害（${a} − ${t} = ${a - t}）`);
+        if (attacker.keywords.includes('charm')) {
+          healHero(state, active, a - t, `「${attacker.name}」的迷人`);
+        }
       } else if (a < t) {
         addLog(
           state,
@@ -2347,14 +2377,18 @@ function handleDeclareAttack(
           'battle',
         );
         destroyUnits(state, [target], 'battle');
-        if (attacker.keywords.includes('pierce')) {
+        const hasPierce = attacker.keywords.includes('pierce');
+        const hasClear = attacker.keywords.includes('clearflow');
+        if (hasPierce || hasClear) {
           const hurt = a - d;
           const foeBefore = state.players[foe].aura;
-          damageHero(state, foe, hurt, `「${attacker.name}」的破防效果造成 ${hurt} 点战斗伤害`);
-          // 迷人：破防造成的战斗伤害同样属于该单位的攻击伤害
-          const dealt = Math.min(hurt, foeBefore);
-          if (attacker.keywords.includes('charm') && dealt > 0) {
-            healHero(state, active, dealt, `「${attacker.name}」的迷人`);
+          const kwLabel = hasPierce && hasClear ? '破防与清透' : hasPierce ? '破防' : '清透';
+          if (hurt > 0) {
+            damageHero(state, foe, hurt, `「${attacker.name}」的${kwLabel}效果造成 ${hurt} 点战斗伤害`);
+            const dealt = Math.min(hurt, foeBefore);
+            if (attacker.keywords.includes('charm') && dealt > 0) {
+              healHero(state, active, dealt, `「${attacker.name}」的迷人`);
+            }
           }
         }
       } else if (a < d) {
@@ -2402,6 +2436,7 @@ function handleCastSpell(
   if (err) return err;
 
   p.hand = p.hand.filter((c) => c.uid !== card.uid);
+  p.cardsPlayedThisTurn = (p.cardsPlayedThisTurn ?? 0) + 1;
 
   if (def.type === 'program') {
     if (def.duration !== undefined) card.duration = def.duration;
@@ -2438,6 +2473,7 @@ function handleCastSpell(
   }
   // 「旧事与海风」：记录本局对战中使用过的即兴法术
   p.usedInstantIds = [...(p.usedInstantIds ?? []), def.id];
+  p.instantIdsThisTurn = [...(p.instantIdsThisTurn ?? []), def.id];
   p.spellsCastThisTurn = (p.spellsCastThisTurn ?? 0) + 1;
   // 「完美谢幕-桐生茜」：在手牌中时，每当你使用 1 张即兴法术，获得 +100/+100
   let finaleBuffed = 0;
@@ -3224,23 +3260,65 @@ function resolveInstant(
       break;
     }
     case 'red_counter_bloom': {
-      let remain = 2;
-      for (const prog of p.programs) {
-        if (remain <= 0) break;
-        if (!prog || (prog.cheerCounters ?? 0) <= 0) continue;
-        const take = Math.min(remain, prog.cheerCounters ?? 0);
-        prog.cheerCounters = (prog.cheerCounters ?? 0) - take;
-        remain -= take;
+      setTargetPending(state, player, '荧光花海：选择自己场上 1 个角色获得标记/指示物合计 ×200 舞台能力与迷人', unitsOf(state, player).map((u) => u.uid), {
+        op: 'bloom_charm_buff',
+      });
+      break;
+    }
+    case 'yellow_sr_sac_heal':
+    case 'yellow_sr_sac_def': {
+      const isHeal = cardId === 'yellow_sr_sac_heal';
+      setTargetPending(
+        state,
+        player,
+        isHeal
+          ? '激昂共鸣：选择己方场上 1 个角色送入后台，恢复其原本舞台能力的点数气场'
+          : '同频共振：选择己方场上 1 个角色送入后台，提升己方角色舞台经验',
+        unitsOf(state, player).map((u) => u.uid),
+        { op: isHeal ? 'sac_heal_base' : 'sac_def_base' },
+      );
+      break;
+    }
+    case 'blue_rain_blade': {
+      loseAura(state, other(player), 300, '「冷雨锋刃」的效果伤害');
+      break;
+    }
+    case 'blue_frost_recoil': {
+      loseAura(state, other(player), 400, '「寒霜反震」的效果伤害');
+      if (!isEnded(state)) loseAura(state, player, 100, '「寒霜反震」的自身代价');
+      break;
+    }
+    case 'blue_tide_siphon': {
+      loseAura(state, other(player), 200, '「潮息回流」的效果伤害');
+      if (!isEnded(state)) healHero(state, player, 200, '「潮息回流」的回复');
+      break;
+    }
+    case 'blue_ripple_draw': {
+      loseAura(state, other(player), 200, '「涟漪余波」的效果伤害');
+      if (!isEnded(state)) drawOne(state, player);
+      break;
+    }
+    case 'neutral_grant_clearflow': {
+      const ids = [...unitsOf(state, player), ...unitsOf(state, other(player))].map((u) => u.uid);
+      setTargetPending(state, player, '澄音加持：选择 1 个要获得「清透」的角色', ids, { op: 'grant_clearflow' });
+      break;
+    }
+    case 'neutral_destroy_max_atk':
+    case 'neutral_destroy_min_atk': {
+      const isMax = cardId === 'neutral_destroy_max_atk';
+      const foes = unitsOf(state, other(player));
+      if (foes.length === 0) break;
+      let pickU = foes[0];
+      for (const u of foes) {
+        if (isMax ? atkOf(u) > atkOf(pickU) : atkOf(u) < atkOf(pickU)) pickU = u;
       }
-      const ownUnits = unitsOf(state, player);
-      for (const u of ownUnits) grantUnitStats(state, u, 400, 0, { temp: true });
-      addLog(state, `「荧光花海」：移除 2 个喝彩指示物，己方 ${ownUnits.length} 个角色本回合舞台能力 +400，并抽 1 张牌`, 'effect');
-      drawOne(state, player);
+      addLog(state, `「${CARD_MAP[cardId]?.name ?? ''}」：破坏对方舞台能力最${isMax ? '高' : '低'}的角色「${pickU.name}」（${atkOf(pickU)}）`, 'effect');
+      destroyUnits(state, [pickU], 'effect');
       break;
     }
     case 'yellow_temp_troupe': {
-      for (let i = 0; i < 2; i++) {
-        if (findEmptySlot(p) < 0) break;
+      const summonOne = () => {
+        if (findEmptySlot(p) < 0) return false;
         const t = summonToken(state, player, 'token_sub', {
           atk: 1500,
           def: 500,
@@ -3248,30 +3326,36 @@ function resolveInstant(
           keywords: ['haste'],
           text: '临时单位：速演。在你的下个回合结束时退场消失（非破坏）。',
         });
-        if (!t) break;
+        if (!t) return false;
         t.position = 'attack';
         t.fixedPosition = false;
         t.tempLeaveAt = state.turnNumber + 2;
-        addLog(state, `「临时班底」：「伴舞替身」（1500/500，速演）攻击表示登场，将在你的下个回合结束时退场`, 'effect');
+        addLog(state, `「临时班底」：「伴舞替身」（1500/500，速演）攻击表示登场`, 'effect');
+        return true;
+      };
+      summonOne();
+      if (unitsOf(state, player).length === 1) {
+        summonOne();
       }
       break;
     }
     case 'blue_spell_pulse': {
-      const count = p.spellsCastThisTurn ?? 1;
+      const pos = p.cardsPlayedThisTurn ?? 1;
       const opp = other(player);
-      if (count >= 2) {
-        addLog(state, `「苍蓝脉冲」：本回合第 ${count} 张即兴法术触发连击，减少对方 800 点气场并抽 1 张牌`, 'effect');
-        loseAura(state, opp, 800, '「苍蓝脉冲」的连击效果伤害');
+      if (pos === 2 || pos === 3 || pos === 5) {
+        addLog(state, `「苍蓝脉冲」：本回合打出的第 ${pos} 张牌（命中 2/3/5），减少对方 500 点气场并抽 1 张牌`, 'effect');
+        loseAura(state, opp, 500, '「苍蓝脉冲」的强化效果伤害');
         if (!isEnded(state)) drawOne(state, player);
       } else {
-        loseAura(state, opp, 400, '「苍蓝脉冲」的效果伤害');
+        loseAura(state, opp, 200, '「苍蓝脉冲」的效果伤害');
       }
       break;
     }
     case 'blue_arcane_burst': {
-      const count = Math.max(1, p.spellsCastThisTurn ?? 1);
-      const amount = 400 * count;
-      addLog(state, `「苍蓝轰鸣」：本回合已使用 ${count} 张即兴法术，造成 ${amount} 点效果伤害！`, 'effect');
+      const kinds = new Set(p.instantIdsThisTurn ?? []).size;
+      const count = Math.max(1, kinds);
+      const amount = 300 * count;
+      addLog(state, `「苍蓝轰鸣」：本回合使用了 ${count} 种即兴法术，造成 ${amount} 点效果伤害！`, 'effect');
       loseAura(state, other(player), amount, '「苍蓝轰鸣」的连锁效果伤害');
       break;
     }
@@ -3360,7 +3444,7 @@ export function getActivateError(state: GameState, sourceUid: string): string | 
   const active = state.active;
   const src = locateActivateSource(state, sourceUid);
   if (!src) return '找不到要发动的卡牌';
-  if (src.player !== active) return '只能发动自己的卡牌效果';
+  if (src.player !== active && src.cardId !== 'purple_mystery_duel_stage') return '只能发动自己的卡牌效果';
   const def = CARD_MAP[src.cardId];
   if (!def?.activate) return '这张卡没有「发动」效果';
   if (src.usedTurn === state.turnNumber) return '这张卡的发动效果本回合已经使用过了';
@@ -3455,9 +3539,12 @@ function handleActivate(
       else prog.dormantUntilTurn = dormantUntil;
     }
   }
-  if (p.field && p.field.uid === action.sourceUid) {
-    p.field.usedTurn = state.turnNumber;
-    p.field.dormantUntilTurn = dormantUntil;
+  for (const pi of [0, 1] as const) {
+    const f = state.players[pi].field;
+    if (f && f.uid === action.sourceUid) {
+      f.usedTurn = state.turnNumber;
+      f.dormantUntilTurn = f.cardId === 'purple_mystery_duel_stage' ? undefined : dormantUntil;
+    }
   }
   for (const unit of unitsOf(state, active)) {
     if (unit.uid === action.sourceUid) {
@@ -3466,7 +3553,20 @@ function handleActivate(
     }
   }
   addLog(state, `发动「${cardName}」的「发动」效果`, 'effect');
-  if (src.cardId === 'rinne_thunder_echo') {
+  if (src.cardId === 'purple_mystery_duel_stage') {
+    const roll = Math.floor(rand(state) * 6) + 1;
+    if (roll <= 2) {
+      addLog(state, `场地「神秘对决式舞台」：掷出 ${roll} 点（1–2），发动方失去 1000 点气场`, 'effect');
+      loseAura(state, active, 1000, '「神秘对决式舞台」骰子效果');
+    } else if (roll <= 4) {
+      addLog(state, `场地「神秘对决式舞台」：掷出 ${roll} 点（3–4），双方偶像各失去 600 点气场`, 'effect');
+      loseAura(state, 0, 600, '「神秘对决式舞台」骰子效果');
+      if (!isEnded(state)) loseAura(state, 1, 600, '「神秘对决式舞台」骰子效果');
+    } else {
+      addLog(state, `场地「神秘对决式舞台」：掷出 ${roll} 点（5–6），发动方的对手失去 1500 点气场`, 'effect');
+      loseAura(state, other(active), 1500, '「神秘对决式舞台」骰子效果');
+    }
+  } else if (src.cardId === 'rinne_thunder_echo') {
     const candidates = p.deck
       .filter((c) => {
         const d = CARD_MAP[c.cardId];
@@ -3828,6 +3928,51 @@ function applyPendingOp(
         `「编曲家·奏太」：解除「${target.name}」的休止状态（原冷却至 ${prevUntil}，当前回合 ${state.turnNumber}），本回合舞台能力 +200（当前 ${atkOf(target)}）`,
         'effect',
       );
+      break;
+    }
+    case 'bloom_charm_buff': {
+      const markSum = unitsOf(state, player).reduce((sum, u) => sum + u.marks, 0);
+      const counterSum = cheerCountersOf(state, player);
+      const total = markSum + counterSum;
+      const buff = total * 200;
+      if (buff > 0) grantUnitStats(state, target, buff, 0, { temp: true });
+      if (!target.keywords.includes('charm')) {
+        target.keywords.push('charm');
+        target.tempKeywords = [...(target.tempKeywords ?? []), 'charm'];
+      }
+      addLog(
+        state,
+        `「荧光花海」：「${target.name}」获得 (${markSum}+${counterSum}) × 200 = ${buff} 点本回合舞台能力${target.keywords.includes('charm') ? '与迷人' : ''}`,
+        'effect',
+      );
+      break;
+    }
+    case 'sac_heal_base':
+    case 'sac_def_base': {
+      const loc = findUnit(state, target.uid);
+      if (!loc || loc.player !== player) break;
+      const rawAtk = CARD_MAP[target.cardId]?.atk ?? target.baseAtk;
+      const pl = state.players[loc.player];
+      pl.units[loc.slot] = null;
+      if (target.isToken) {
+        addLog(state, `送入后台：Token「${target.name}」退场消失（非破坏）`, 'system');
+      } else {
+        pl.backstage.push({ uid: target.uid, cardId: target.cardId, owner: loc.player });
+        addLog(state, `「${target.name}」被送入后台（非破坏，不触发谢幕），原本舞台能力 ${rawAtk}`, 'system');
+      }
+      if (op === 'sac_heal_base') {
+        healHero(state, player, rawAtk, `「激昂共鸣」恢复气场`);
+      } else {
+        const gain = Math.floor(rawAtk / 2);
+        const remainUnits = unitsOf(state, player);
+        for (const u of remainUnits) grantUnitStats(state, u, 0, gain);
+        addLog(state, `「同频共振」：己方场上 ${remainUnits.length} 个角色舞台经验永久 +${gain}`, 'effect');
+      }
+      break;
+    }
+    case 'grant_clearflow': {
+      if (!target.keywords.includes('clearflow')) target.keywords.push('clearflow');
+      addLog(state, `「澄音加持」：「${target.name}」获得「清透」`, 'effect');
       break;
     }
     case 'retire_unit_backstage': {
@@ -5033,7 +5178,8 @@ function triggerEndTurn(state: GameState, player: PlayerIndex): void {
         break;
       case 'red_ribbon_stage':
         if (friendly.some((u) => u.marks >= 2)) {
-          addLog(state, `节目「彩带舞台」：有带 2 枚喝彩标记的角色，抽 1 张牌`, 'effect');
+          program.cheerCounters = (program.cheerCounters ?? 0) + 1;
+          addLog(state, `节目「彩带舞台」：有带 2 枚喝彩标记的角色，抽 1 张牌并为这张卡放置 1 个喝彩指示物（当前 ${program.cheerCounters} 个）`, 'effect');
           drawOne(state, player);
         }
         break;

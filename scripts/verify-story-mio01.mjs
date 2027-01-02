@@ -39,13 +39,13 @@ try {
   await page.reload({ waitUntil: 'load' });
   await page.waitForTimeout(700);
 
-  // 1. 图鉴：未解锁新卡存在（165 张），详情提示「剧情卡牌未解锁」，且绑定预存卡图渲染
+  // 1. 图鉴：未解锁新卡存在（175 张），详情提示「剧情卡牌未解锁」，且绑定预存卡图渲染
   await page.locator('.menu-tile--cinema').first().click();
   await page.waitForTimeout(350);
   await page.locator('.cinema-section-tab').filter({ hasText: '卡池图鉴' }).first().click();
   await page.waitForTimeout(450);
   const totalCards = await page.locator('.collection-item:not(.collection-item--ensemble)').count();
-  assert('共演图鉴共 165 张卡（含剧情解锁新卡）', totalCards === 165, `count=${totalCards}`);
+  assert('共演图鉴共 175 张卡（含剧情解锁新卡）', totalCards === 175, `count=${totalCards}`);
 
   const trialBtn = page.locator('button[data-card-id="mio_trial_song"]').first();
   assert('图鉴中存在【试唱-月城澪】卡片', (await trialBtn.count()) === 1);

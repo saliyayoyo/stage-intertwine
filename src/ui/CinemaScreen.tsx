@@ -123,7 +123,7 @@ export function CinemaScreen({
             <>
               <span className="cinema-top__stat">
                 <i aria-hidden="true" />
-                共演 / 巡演 <b>165</b> 张 · 合演 <b>60</b> 张
+                共演 / 巡演 <b>175</b> 张 · 合演 <b>60</b> 张
               </span>
               <span className="cinema-top__badge">CARD ARCHIVE</span>
             </>
@@ -156,7 +156,7 @@ export function CinemaScreen({
             <div className="cinema-marquee__ticket" aria-hidden="true">
               <div className="cinema-marquee__ticket-head">
                 <span>CARD ARCHIVE</span>
-                <small>165 + 60</small>
+                <small>175 + 60</small>
               </div>
               <strong>卡池图鉴</strong>
               <div className="cinema-marquee__ticket-foot">

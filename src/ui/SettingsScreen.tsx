@@ -628,9 +628,9 @@ export function SettingsScreen({
                 <div className="settings-about__logo">✦</div>
                 <div>
                   <strong>舞台交织 · Stage Intertwine</strong>
-                  <span>V1.18.0 · 共演 + 巡演 + 合演 + 放映馆 + 联机</span>
+                  <span>V1.19.0 · 共演 + 巡演 + 合演 + 放映馆 + 联机</span>
                   <ul>
-                    <li>165 张卡牌（中立 60 / 颜色通用 64 / 角色专属 41）· 5 位偶像英雄</li>
+                    <li>175 张卡牌（中立 63 / 颜色通用 71 / 角色专属 41）· 5 位偶像英雄</li>
                     <li>规则：无费用 · 攻击 / 守备表示 · 每回合 1 次常规登场 · 气场 8000</li>
                     <li>存档：卡组 `stage-intertwine:decks:v1` · 大厅选择 `stage-intertwine:lobby:v1` · 设置 `stage-intertwine:settings:v1`</li>
                   </ul>

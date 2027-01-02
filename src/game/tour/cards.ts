@@ -727,10 +727,14 @@ export const TOUR_FACES: Record<string, TourCardFace> = {
     V('失去 500 点气场，抽 2 张牌，本回合获得 2 层高扬。', [play(lose(500), draw(2), mood(2))]),
   ),
   purple_finale_witch: F(
-    'vi',
-    V('登场：使敌方获得 2 层破防与 1 层虚弱。', [play(brk(2), weak(1))], { atk: 1500, def: 2000 }),
-    V('登场：使敌方获得 3 层破防与 2 层虚弱。', [play(brk(3), weak(2))], { atk: 1500, def: 2000 }),
-    1,
+    'vo',
+    V('交接 2。登场：对敌方造成 1500 点声势伤害并施加 2 层破防。', [
+      play(dmg(1500), brk(2)),
+    ], { atk: 1600, def: 2000 }),
+    V('交接 2。登场：对敌方造成 2200 点声势伤害并施加 3 层破防。', [
+      play(dmg(2200), brk(3)),
+    ], { atk: 2000, def: 2400 }),
+    2,
   ),
   purple_twin_stand_in: F(
     'vi',
@@ -1427,14 +1431,15 @@ export const TOUR_FACES: Record<string, TourCardFace> = {
   ),
   yellow_overdrive_queen: F(
     'vo',
-    V('登场：召唤 1 个「替补」Token（500/1000，受空位限制），本场战斗中此卡舞台能力 +500。', [
+    V('交接 1。登场：召唤 1 个「替补」Token（500/1000，受空位限制），本场战斗中此卡舞台能力 +500。', [
       play({ k: 'summonTokens', token: 'sub', n: 1 }),
       play({ k: 'buffSelf', atk: 500 }),
     ], { atk: 1700, def: 2000 }),
-    V('登场：召唤最多 2 个「替补」Token（各 500/1000，受空位限制），本场战斗中此卡舞台能力 +800。', [
+    V('交接 1。登场：召唤最多 2 个「替补」Token（各 500/1000，受空位限制），本场战斗中此卡舞台能力 +800。', [
       play({ k: 'summonTokens', token: 'sub', n: 2 }),
       play({ k: 'buffSelf', atk: 800 }),
     ], { atk: 2000, def: 2400 }),
+    1,
   ),
   blue_spell_pulse: F(
     'vo',
@@ -1484,6 +1489,60 @@ export const TOUR_FACES: Record<string, TourCardFace> = {
       play(heal(800)),
       { trigger: 'play', cond: { k: 'backstageAtLeast', n: 4 }, ops: [dmg(1400)] },
     ], { atk: 1700, def: 1900 }),
+  ),
+  blue_rain_blade: F(
+    'vi',
+    V('对敌方造成 800 点声势伤害。', [play(dmg(800))]),
+    V('对敌方造成 1200 点声势伤害。', [play(dmg(1200))]),
+  ),
+  blue_frost_recoil: F(
+    'vo',
+    V('对敌方造成 1100 点声势伤害，己方失去 200 点气场。', [play(dmg(1100), lose(200))]),
+    V('对敌方造成 1600 点声势伤害，己方失去 150 点气场。', [play(dmg(1600), lose(150))]),
+  ),
+  blue_tide_siphon: F(
+    'da',
+    V('回复 400 点气场，并对敌方造成 600 点声势伤害。', [play(heal(400), dmg(600))]),
+    V('回复 600 点气场，并对敌方造成 900 点声势伤害。', [play(heal(600), dmg(900))]),
+  ),
+  blue_ripple_draw: F(
+    'vi',
+    V('对敌方造成 700 点声势伤害并抽 1 张牌。', [play(dmg(700), draw(1))]),
+    V('对敌方造成 1000 点声势伤害并抽 1 张牌。', [play(dmg(1000), draw(1))]),
+  ),
+  yellow_sr_sac_heal: F(
+    'vo',
+    V('回复 800 点气场，并对敌方造成 900 点声势伤害。', [play(heal(800), dmg(900))]),
+    V('回复 1200 点气场，并对敌方造成 1400 点声势伤害。', [play(heal(1200), dmg(1400))]),
+  ),
+  yellow_sr_sac_def: F(
+    'da',
+    V('对敌方造成 700 点声势伤害、抽 1 张牌并获得 1 层高扬。', [play(dmg(700), draw(1), mood(1))]),
+    V('对敌方造成 1000 点声势伤害、抽 1 张牌并获得 2 层高扬。', [play(dmg(1000), draw(1), mood(2))]),
+  ),
+  neutral_grant_clearflow: F(
+    'vo',
+    V('对敌方造成 1400 点声势伤害，并施加 2 层破防。', [play(dmg(1400), brk(2))]),
+    V('对敌方造成 2000 点声势伤害，并施加 2 层破防。', [play(dmg(2000), brk(2))]),
+  ),
+  neutral_destroy_max_atk: F(
+    'vo',
+    V('对敌方造成 1800 点声势伤害，并施加 1 层破防。', [play(dmg(1800), brk(1))]),
+    V('对敌方造成 2500 点声势伤害，并施加 2 层破防。', [play(dmg(2500), brk(2))]),
+  ),
+  neutral_destroy_min_atk: F(
+    'da',
+    V('对敌方造成 1300 点声势伤害并抽 1 张牌。', [play(dmg(1300), draw(1))]),
+    V('对敌方造成 1800 点声势伤害并抽 1 张牌。', [play(dmg(1800), draw(1))]),
+  ),
+  purple_mystery_duel_stage: F(
+    'vi',
+    V('发动：对敌方造成 1500 点声势伤害，己方回复 800 点气场。', [
+      onActivate(dmg(1500), heal(800)),
+    ]),
+    V('发动：对敌方造成 2200 点声势伤害，己方回复 1200 点气场并获得 1 层高扬。', [
+      onActivate(dmg(2200), heal(1200), mood(1)),
+    ]),
   ),
   purple_revive_encore: F(
     'vo',

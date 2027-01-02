@@ -220,7 +220,7 @@ export function TourSetupScreen({
                   {lockedSR.length > 0 && `（本 Center 尚有 ${lockedSR.length} 张 SR 巡演面待解锁）`}
                 </>
               ) : (
-                <>已达成最高档案「传说」——全部 165 张巡演面与 29 件道具均已解锁。</>
+                <>已达成最高档案「传说」——全部 175 张巡演面与 29 件道具均已解锁。</>
               )}
             </p>
           </div>

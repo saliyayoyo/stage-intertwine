@@ -331,13 +331,14 @@ describe('关键词：迷人（攻击伤害打到对方气场后回复等量气�
     expect(state.players[0].aura).toBe(7000);
   });
 
-  it('未打到对方气场（如击破攻击表示单位）或没有迷人关键词时不回复气场', () => {
+  it('未打到对方气场（如攻击守备相抵未破防）或没有迷人关键词时不回复气场', () => {
     let state = blank();
     state.players[0].aura = 6000;
     const a = customUnit(state, 0, 0, 2000, 1000, 'attack', { keywords: ['charm'] });
-    const target = customUnit(state, 1, 0, 1000, 1000, 'attack');
+    const target = customUnit(state, 1, 0, 1000, 2000, 'defense');
     state = expectOk(state, { type: 'DECLARE_ATTACK', attackerUid: a.uid, targetUid: target.uid });
-    expect(state.players[1].units[0]).toBeNull();
+    expect(state.players[1].units[0]).not.toBeNull();
+    expect(state.players[1].aura).toBe(MAX_AURA);
     expect(state.players[0].aura).toBe(6000);
 
     let s2 = blank();
@@ -352,7 +353,7 @@ describe('关键词：迷人（攻击伤害打到对方气场后回复等量气�
 // ───────────────────────── 攻击 / 守备表示 / 战斗结算 ─────────────────────────
 
 describe('攻 / 守式战斗结算（百/千制）', () => {
-  it('攻击表示 vs 攻击表示：攻方高则破坏目标，无战斗伤害', () => {
+  it('攻击表示 vs 攻击表示：攻方高则破坏目标并造成差值战斗伤害', () => {
     let state = blank();
     const a = customUnit(state, 0, 0, 1500, 1000);
     const t = customUnit(state, 1, 0, 1000, 1000);
@@ -361,7 +362,7 @@ describe('攻 / 守式战斗结算（百/千制）', () => {
     expect(state.players[0].units[0]?.uid).toBe(a.uid);
     expect(state.players[1].backstage.map((c) => c.uid)).toContain(t.uid);
     expect(state.players[0].aura).toBe(MAX_AURA);
-    expect(state.players[1].aura).toBe(MAX_AURA);
+    expect(state.players[1].aura).toBe(MAX_AURA - 500);
   });
 
   it('攻击表示 vs 攻击表示：攻方低则攻方被破坏，攻方英雄吃差值战斗伤害', () => {
@@ -988,25 +989,33 @@ describe('补全：其余卡牌与英雄技能', () => {
     expect(atkOf(s5.players[0].units[0]!)).toBe(2000);
   });
 
-  it('终幕魔女（KEY · 交接 1）：登场破坏敌方守备表示角色', () => {
-    let state = blank();
-    const fodder = putUnit(state, 0, 1, 'white_trainee_rin');
-    const enemy = putUnit(state, 1, 0, 'white_trainee_rin', { position: 'defense' });
-    const key = addHand(state, 'purple_finale_witch');
-    state = expectOk(state, {
-      type: 'SUMMON',
-      handUid: key.uid,
-      slot: 1,
-      position: 'attack',
-      relayUids: [fodder.uid],
-    });
-    expect(state.players[0].units[1]?.name).toBe('终幕魔女');
-    expect(atkOf(state.players[0].units[1]!)).toBe(1500);
-    expect(defOf(state.players[0].units[1]!)).toBe(2000);
-    expect(state.pending?.candidates).toEqual([enemy.uid]);
-    state = expectOk(state, { type: 'RESOLVE_PENDING', uid: enemy.uid });
-    expect(state.players[1].units[0]).toBeNull();
-    expect(state.players[1].backstage.map((c) => c.uid)).toContain(enemy.uid);
+  it('终幕魔女（KEY · 交接 2）：登场自动破坏敌方舞台能力最高与舞台经验最高角色（同一人只破一次）', () => {
+    let s1 = blank();
+    const f1 = putUnit(s1, 0, 0, 'white_trainee_rin');
+    const f2 = putUnit(s1, 0, 2, 'white_trainee_rin');
+    const hiAtk = putUnit(s1, 1, 0, 'white_trainee_rin', { baseAtk: 2500, baseDef: 800, position: 'attack' });
+    const hiDef = putUnit(s1, 1, 1, 'white_trainee_rin', { baseAtk: 600, baseDef: 3000, position: 'defense' });
+    const low = putUnit(s1, 1, 2, 'white_trainee_rin', { baseAtk: 500, baseDef: 500, position: 'attack' });
+    const key1 = addHand(s1, 'purple_finale_witch');
+    s1 = expectOk(s1, { type: 'SUMMON', handUid: key1.uid, slot: 1, position: 'attack', relayUids: [f1.uid, f2.uid] });
+    expect(s1.pending).toBeNull();
+    expect(s1.players[1].units.filter(Boolean).map((u) => u!.uid)).toEqual([low.uid]);
+    expect(s1.players[1].backstage.map((c) => c.uid)).toEqual(expect.arrayContaining([hiAtk.uid, hiDef.uid]));
+    expect(s1.players[0].units[1]?.name).toBe('终幕魔女');
+    expect(atkOf(s1.players[0].units[1]!)).toBe(1500);
+    expect(defOf(s1.players[0].units[1]!)).toBe(2000);
+
+    let s2 = blank();
+    const g1 = putUnit(s2, 0, 0, 'white_trainee_rin');
+    const g2 = putUnit(s2, 0, 2, 'white_trainee_rin');
+    const both = putUnit(s2, 1, 0, 'white_trainee_rin', { baseAtk: 2500, baseDef: 3000, position: 'attack' });
+    const other = putUnit(s2, 1, 1, 'white_trainee_rin', { baseAtk: 500, baseDef: 800, position: 'defense' });
+    const key2 = addHand(s2, 'purple_finale_witch');
+    s2 = expectOk(s2, { type: 'SUMMON', handUid: key2.uid, slot: 1, position: 'attack', relayUids: [g1.uid, g2.uid] });
+    expect(s2.pending).toBeNull();
+    expect(s2.players[1].units[0]).toBeNull();
+    expect(s2.players[1].units[1]?.uid).toBe(other.uid);
+    expect(s2.players[1].backstage.map((c) => c.uid)).toEqual([both.uid]);
   });
 
   it('紫英雄神宫寺其方「雾气弥漫」：为敌方添加 1 层雾气；敌方达到 22 层时直接获胜；每回合 1 次', () => {

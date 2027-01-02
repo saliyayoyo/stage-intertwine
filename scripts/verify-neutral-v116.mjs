@@ -39,8 +39,8 @@ try {
 
   // 1. 首页版本与卡池
   const homeText = await page.locator('body').innerText();
-  assert('首页显示版本号 V1.18.0', homeText.includes('V1.18.0'));
-  assert('首页含 165 张卡池口径', homeText.includes('165'));
+  assert('首页显示版本号 V1.19.0', homeText.includes('V1.19.0'));
+  assert('首页含 175 张卡池口径', homeText.includes('175'));
 
   // 2. 进入放映馆 → 卡池图鉴
   await page.locator('.menu-tile--cinema').first().click();
@@ -49,7 +49,7 @@ try {
   await page.waitForTimeout(450);
 
   const duelCount = await page.locator('.collection-item:not(.collection-item--ensemble)').count();
-  assert('共演图鉴全量渲染 165 张卡', duelCount === 165, `count=${duelCount}`);
+  assert('共演图鉴全量渲染 175 张卡', duelCount === 175, `count=${duelCount}`);
 
   const search = page.locator('input[placeholder*="搜索卡名"]').first();
   const NEW_IDS = [
@@ -110,11 +110,11 @@ try {
   assert('图鉴搜索「奏太」命中编曲家·奏太', (await page.locator('.collection-item:not(.collection-item--ensemble)').count()) === 1);
   await search.fill('');
 
-  // 5. 巡演面图鉴总数 165
+  // 5. 巡演面图鉴总数 175
   await page.locator('.collection-face-toggle button').filter({ hasText: '巡演面' }).first().click();
   await page.waitForTimeout(350);
   const tourCount = await page.locator('.collection-item:not(.collection-item--ensemble)').count();
-  assert('巡演面图鉴全量 165 张', tourCount === 165, `count=${tourCount}`);
+  assert('巡演面图鉴全量 175 张', tourCount === 175, `count=${tourCount}`);
 
   // 6. 手机端 390×844 无横向溢出与详情弹窗适配
   await page.locator('.collection-face-toggle button').filter({ hasText: '共演' }).first().click();

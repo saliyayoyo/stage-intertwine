@@ -38,8 +38,8 @@ try {
   await page.waitForTimeout(600);
 
   const homeText = await page.locator('body').innerText();
-  assert('首页显示版本号 V1.18.0', homeText.includes('V1.18.0'));
-  assert('首页显示 165 张卡池口径', homeText.includes('165'));
+  assert('首页显示版本号 V1.19.0', homeText.includes('V1.19.0'));
+  assert('首页显示 175 张卡池口径', homeText.includes('175'));
 
   await page.locator('.menu-tile--cinema').first().click();
   await page.waitForTimeout(350);
@@ -47,7 +47,7 @@ try {
   await page.waitForTimeout(450);
 
   const duelCount = await page.locator('.collection-item:not(.collection-item--ensemble)').count();
-  assert('共演图鉴全量渲染 165 张卡', duelCount === 165, `count=${duelCount}`);
+  assert('共演图鉴全量渲染 175 张卡', duelCount === 175, `count=${duelCount}`);
 
   const NEW_IDS = [
     'neutral_retire_order', 'neutral_temp_exit',
@@ -103,12 +103,12 @@ try {
   await checkCard('neutral_temp_exit', [], '弹回持有者的手牌', '抽 1 张牌', null);
   await checkCard('red_maestro_rio', ['发动'], '喝彩指示物合计不少于 4', '回复 600 点气场', null);
   await checkCard('yellow_flash_star', ['速演'], '1700', '速演', 'v117-flash-star-detail.png');
-  await checkCard('blue_arcane_burst', [], '400 × 你本回合使用过的即兴法术数量', '1700 点声势伤害', 'v117-arcane-burst-detail.png');
+  await checkCard('blue_arcane_burst', [], '300 × 你本回合使用过的即兴法术种类', '1700 点声势伤害', 'v117-arcane-burst-detail.png');
   await checkCard('purple_revive_encore', [], '特殊登场', '后台选择 1 张角色卡', null);
 
   await page.locator('.collection-face-toggle button').filter({ hasText: '巡演面' }).first().click();
   await page.waitForTimeout(350);
-  assert('巡演面图鉴全量 165 张', (await page.locator('.collection-item:not(.collection-item--ensemble)').count()) === 165);
+  assert('巡演面图鉴全量 175 张', (await page.locator('.collection-item:not(.collection-item--ensemble)').count()) === 175);
 
   // 构筑页走查：从首页进构筑，搜索新卡能看到
   await page.goto(fileUrl, { waitUntil: 'load' });

@@ -13,7 +13,7 @@ import sys
 from docx import Document
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-DEFAULT_DOCX = os.path.join(ROOT, 'docs', '剧情剧本', '月城澪篇01-完整剧本（手动修改稿）.docx')
+DEFAULT_DOCX = os.path.join(ROOT, 'docs', '剧情剧本', '月城澪篇01-完整剧本（修正版-无乱码）.docx')
 STORY_TS = os.path.join(ROOT, 'src', 'game', 'story.ts')
 
 NAME_TO_SPK = {'旁白': 'narrator', '制作人': 'producer', '月城澪': 'mio', '桐生茜': 'akane'}

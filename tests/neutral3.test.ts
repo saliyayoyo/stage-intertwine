@@ -148,17 +148,17 @@ describe('星见风物与群像批次：整体规格与构筑范围', () => {
     ]);
   });
 
-  it('扩充后卡池总量与分类数字精确匹配（164 张 / 中立 60 / 高稀有度 71 / 见习 93）', () => {
-    expect(CARDS).toHaveLength(165);
+  it('扩充后卡池总量与分类数字精确匹配（175 张 / 中立 63 / 高稀有度 78 / 见习 97）', () => {
+    expect(CARDS).toHaveLength(175);
     const neutral = CARDS.filter((c) => c.scope === 'neutral');
-    expect(neutral).toHaveLength(60);
+    expect(neutral).toHaveLength(63);
     expect(neutral.filter((c) => c.type === 'field')).toHaveLength(8);
     expect(neutral.filter((c) => c.type === 'character')).toHaveLength(19);
     expect(CARDS.filter((c) => c.rarity === 'N')).toHaveLength(36);
-    expect(CARDS.filter((c) => c.rarity === 'R')).toHaveLength(57);
-    expect(CARDS.filter((c) => c.rarity === 'SR')).toHaveLength(46);
-    expect(CARDS.filter((c) => c.rarity === 'UR')).toHaveLength(26);
-    expect(CARDS.filter((c) => c.rarity === 'SR' || c.rarity === 'UR')).toHaveLength(72);
+    expect(CARDS.filter((c) => c.rarity === 'R')).toHaveLength(61);
+    expect(CARDS.filter((c) => c.rarity === 'SR')).toHaveLength(51);
+    expect(CARDS.filter((c) => c.rarity === 'UR')).toHaveLength(27);
+    expect(CARDS.filter((c) => c.rarity === 'SR' || c.rarity === 'UR')).toHaveLength(78);
     for (const hero of ['hero_nagisa', 'hero_rinne', 'hero_mio', 'hero_kihou', 'hero_akane']) {
       expect(cardsForHero(hero).filter((c) => c.scope === 'neutral').length).toBeGreaterThanOrEqual(53);
     }

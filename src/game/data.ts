@@ -18,7 +18,7 @@ export const FIELD_UNIT_SLOTS = 4;
 export const PROGRAM_SLOTS = 4;
 /** 巡演模式玩家侧节目位数量：与共演同步为 4 格 */
 export const TOUR_PROGRAM_SLOTS = 4;
-export const MAX_MARKS = 2;
+export const MAX_MARKS = 3;
 export const PLAYER_LABEL: [string, string] = ['先手', '后手'];
 
 export const COLOR_META: Record<Color, { label: string }> = {
@@ -56,6 +56,7 @@ export const KEYWORD_LABEL: Record<Keyword, string> = {
   pierce: '破防',
   charm: '迷人',
   flash: '快闪',
+  clearflow: '清透',
 };
 
 export const CARDS: CardDef[] = [
@@ -69,7 +70,7 @@ export const CARDS: CardDef[] = [
     rarity: 'R',
     atk: 1000,
     def: 1000,
-    text: '登场：给 1 个友方角色放置 1 枚喝彩标记（每枚 +500 舞台能力，最多 2 枚）。',
+    text: '登场：给 1 个友方角色放置 1 枚喝彩标记（每枚 +500 舞台能力，最多 3 枚）。',
     flavor: '要把心意，唱到最后一排！',
     icon: '♡',
   },
@@ -104,7 +105,7 @@ export const CARDS: CardDef[] = [
     scope: 'color',
     type: 'instant',
     rarity: 'N',
-    text: '气场回复 1000 点，并给 1 个友方角色放置 1 枚喝彩标记（最多 2 枚）。',
+    text: '气场回复 1000 点，并给 1 个友方角色放置 1 枚喝彩标记（最多 3 枚）。',
     flavor: '这份心意，请一定收下。',
     icon: '♥',
   },
@@ -119,7 +120,7 @@ export const CARDS: CardDef[] = [
     relay: 1,
     atk: 2000,
     def: 1500,
-    text: '登场：给其他友方角色各放置 1 枚喝彩标记（不超过 2 枚）。',
+    text: '登场：给其他友方角色各放置 1 枚喝彩标记（不超过 3 枚）。',
     flavor: '站到最中间，就不能让任何人失望。',
     icon: '✧',
   },
@@ -281,10 +282,10 @@ export const CARDS: CardDef[] = [
     type: 'character',
     rarity: 'SR',
     key: true,
-    relay: 1,
+    relay: 2,
     atk: 1500,
     def: 2000,
-    text: '登场：破坏 1 个敌方守备表示角色。',
+    text: '交接 2。登场：分别破坏对方场上舞台能力最高和舞台经验最高的角色（若为同一角色，只破坏其 1 个）。',
     flavor: '谢幕不是结束，是下一场怪演的开场。',
     icon: '☽',
   },
@@ -537,7 +538,7 @@ export const CARDS: CardDef[] = [
     scope: 'color',
     type: 'program',
     rarity: 'R',
-    text: '你的回合结束时：若你有带 2 枚喝彩标记的角色，抽 1 张牌。',
+    text: '你的回合结束时：若你有带 2 枚喝彩标记的角色，抽 1 张牌并为这张卡放置 1 个喝彩指示物。',
     flavor: '每一根彩带，都系着一句没说出口的加油。',
     icon: '✧',
   },
@@ -552,7 +553,7 @@ export const CARDS: CardDef[] = [
     rarity: 'R',
     atk: 1500,
     def: 1000,
-    text: '登场：给自己放置 1 枚喝彩标记（每名角色最多 2 枚）。',
+    text: '登场：给自己放置 1 枚喝彩标记（每名角色最多 3 枚）。',
     flavor: '“聚光灯只打在我一个人身上……那也不能输！”',
     icon: '♡',
   },
@@ -622,7 +623,7 @@ export const CARDS: CardDef[] = [
     scope: 'color',
     type: 'instant',
     rarity: 'R',
-    text: '移除己方场上合计 2 个喝彩指示物（不足 2 个不能施放）：本回合己方场上所有角色舞台能力 +400，并抽 1 张牌。',
+    text: '选择自己场上 1 个角色，使其直到回合结束获得等同于你场上喝彩标记与喝彩指示物合计数量 × 200 的舞台能力，并直到回合结束获得迷人。',
     flavor: '积蓄了整晚的荧光色浪，在这一小节一齐盛放。',
     icon: '❀',
   },
@@ -697,11 +698,11 @@ export const CARDS: CardDef[] = [
     key: true,
     relay: 3,
     relayCheerSubstitute: true,
-    maxMarks: 4,
+    maxMarks: 5,
     keywords: ['charm'],
     atk: 3000,
     def: 3000,
-    text: '迷人。交接 3（也可以将 2 枚喝彩标记或喝彩指示物当作 1 个交接素材使用）。这张卡可以被放置最多 4 个喝彩标记。',
+    text: '迷人。交接 3（也可以将 2 枚喝彩标记或喝彩指示物当作 1 个交接素材使用）。这张卡可以被放置最多 5 个喝彩标记。',
     flavor: '“灯光沉入水底，喝彩却浮上来——这一次，换我来回应大家。”',
     icon: '❖',
   },
@@ -838,7 +839,7 @@ export const CARDS: CardDef[] = [
     scope: 'color',
     type: 'field',
     rarity: 'SR',
-    text: '你的速演角色攻击时，本回合其舞台能力 +500（每回合 1 次）。',
+    text: '双方场上的速演或快闪角色攻击时，该角色本回合舞台能力 +1000。',
     flavor: '只要她站上去，整个会场的节拍都会跟着她走。',
     icon: '☀',
   },
@@ -865,7 +866,7 @@ export const CARDS: CardDef[] = [
     scope: 'color',
     type: 'instant',
     rarity: 'R',
-    text: '在己方空的角色位召唤最多 2 个「伴舞替身」临时单位（各 1500/500，速演，攻击表示登场；它们在你的下个回合结束时退场消失，非破坏）。',
+    text: '在己方空的角色位召唤 1 个「伴舞替身」临时单位（1500/500，速演，攻击表示登场，在你的下个回合结束时退场消失，非破坏）；若召唤后你场上仅有这 1 个单位，再召唤 1 个。',
     flavor: '“尽管上台！前排动作替你们排好了！”',
     icon: '♯',
   },
@@ -889,12 +890,36 @@ export const CARDS: CardDef[] = [
     scope: 'color',
     type: 'character',
     rarity: 'SR',
+    relay: 1,
     activate: true,
-    atk: 1600,
-    def: 1700,
-    text: '登场：在己方空的角色位召唤 1 个 500/800「伴舞替身」临时单位（聚光、守备表示，在你的下个回合结束时退场消失）。发动：将己方场上另 1 个角色送入后台（非破坏，不触发谢幕），本回合此卡舞台能力 +1500 并可额外攻击 1 次。',
+    atk: 2000,
+    def: 2100,
+    text: '交接 1。登场：在己方空的角色位召唤 1 个 500/800「伴舞替身」临时单位（聚光、守备表示，在你的下个回合结束时退场消失）。发动：将己方场上另 1 个角色送入后台（非破坏，不触发谢幕），本回合此卡舞台能力 +1500 并可额外攻击 1 次。',
     flavor: '“把灯光再推高两档——我的小宇宙还远远没有到极限！”',
     icon: '✪',
+  },
+  // ───────────── 橙 通用再扩充：献祭换气场与团队舞台经验（2 张 SR） ─────────────
+  {
+    id: 'yellow_sr_sac_heal',
+    name: '激昂共鸣',
+    color: 'yellow',
+    scope: 'color',
+    type: 'instant',
+    rarity: 'SR',
+    text: '将自己场上 1 个角色送入后台（非破坏，不触发谢幕），为己方偶像恢复等同于其原本舞台能力数值的气场（不超过上限；原本数值取卡片定义数值，不含加成）。',
+    flavor: '把积蓄在嗓子里的热度，全部交还给舞台下的人。',
+    icon: '♪',
+  },
+  {
+    id: 'yellow_sr_sac_def',
+    name: '同频共振',
+    color: 'yellow',
+    scope: 'color',
+    type: 'instant',
+    rarity: 'SR',
+    text: '将自己场上 1 个角色送入后台（非破坏，不触发谢幕），己方场上所有角色的舞台经验增加等同于其原本舞台能力一半（向下取整）的数值（永久加成；原本数值取卡片定义数值，不含加成）。',
+    flavor: '一个人退后半步，整支队伍的节拍反而更稳了。',
+    icon: '♫',
   },
 
   // ───────────── 苍 通用（3） ─────────────
@@ -992,7 +1017,7 @@ export const CARDS: CardDef[] = [
     scope: 'color',
     type: 'instant',
     rarity: 'N',
-    text: '减少对方偶像 400 点气场。若这是你本回合使用的第 2 张或以上的即兴法术，改为减少 800 点气场并抽 1 张牌。',
+    text: '减少对方 200 点气场。若这张牌是你本回合自己打出的第 2、3 或 5 张牌，改为减少对方 500 点气场并抽 1 张牌。',
     flavor: '第一道声波试探水面，第二道便会激起回响。',
     icon: '≈',
   },
@@ -1027,9 +1052,54 @@ export const CARDS: CardDef[] = [
     scope: 'color',
     type: 'instant',
     rarity: 'SR',
-    text: '减少对方偶像「400 × 你本回合使用过的即兴法术数量」点气场（包含刚施放的这张卡）。',
+    text: '减少对方偶像「300 × 你本回合使用过的即兴法术种类数（同名只计 1 张，含刚施放的这张）」点气场。',
     flavor: '所有铺垫过的乐句，都只为最后这一声轰鸣。',
     icon: '◉',
+  },
+  // ───────────── 苍 通用再扩充：效果伤害 4 张 R ─────────────
+  {
+    id: 'blue_rain_blade',
+    name: '冷雨锋刃',
+    color: 'blue',
+    scope: 'color',
+    type: 'instant',
+    rarity: 'R',
+    text: '减少对方 300 点气场。',
+    flavor: '冷雨落在肩头，像刀锋一样清醒。',
+    icon: '❄',
+  },
+  {
+    id: 'blue_frost_recoil',
+    name: '寒霜反震',
+    color: 'blue',
+    scope: 'color',
+    type: 'instant',
+    rarity: 'R',
+    text: '减少对方 400 点气场并使自己失去 100 点气场。',
+    flavor: '震碎冰面的力量，也会震疼自己的手腕。',
+    icon: '◇',
+  },
+  {
+    id: 'blue_tide_siphon',
+    name: '潮息回流',
+    color: 'blue',
+    scope: 'color',
+    type: 'instant',
+    rarity: 'R',
+    text: '减少对方 200 点气场，为己方偶像回复 200 点气场。',
+    flavor: '退潮的海水会把贝壳送回岸边。',
+    icon: '∽',
+  },
+  {
+    id: 'blue_ripple_draw',
+    name: '涟漪余波',
+    color: 'blue',
+    scope: 'color',
+    type: 'instant',
+    rarity: 'R',
+    text: '减少对方 200 点气场并抽 1 张牌。',
+    flavor: '水面的涟漪散开时，新的灵感也跟着浮了上来。',
+    icon: '≋',
   },
 
   // ───────────── 苍 月城 澪 专属（8 张） ─────────────
@@ -1194,7 +1264,7 @@ export const CARDS: CardDef[] = [
     scope: 'color',
     type: 'program',
     rarity: 'R',
-    text: '你以交接登场角色时，抽 1 张牌。',
+    text: '当你本回合第一次进行交接后，本回合额外获得 1 次召唤角色的机会。',
     flavor: '把话筒递出去的那一刻，故事还在继续。',
     icon: '♪',
   },
@@ -1295,6 +1365,20 @@ export const CARDS: CardDef[] = [
     text: '失去 500 点气场，选择你的后台中 1 张非 KEY 角色卡，在己方空角色位以守备表示特殊登场（不占用常规登场次数；若其带有登场效果则正常触发）。',
     flavor: '“观众喊安可的声音还没停——把刚才退场的她，再请回舞台！”',
     icon: '❖',
+  },
+  // ───────────── 堇 通用再扩充：UR KEY 场地「双方可发动的骰子对决」（1 张） ─────────────
+  {
+    id: 'purple_mystery_duel_stage',
+    name: '神秘对决式舞台',
+    color: 'purple',
+    scope: 'color',
+    type: 'field',
+    rarity: 'UR',
+    key: true,
+    activate: true,
+    text: '双方玩家均可在自己的回合使用这张卡的发动效果（每回合限 1 次）。发动：掷 1 次骰子——1 和 2 点：发动方失去 1000 点气场；3 和 4 点：双方偶像各失去 600 点气场；5 和 6 点：发动方的对手失去 1500 点气场。',
+    flavor: '大幕拉开时，没人知道骰子会停在哪一面。',
+    icon: '⚄',
   },
 
   // ───────────── 堇 神宫寺 其方 专属（8） ─────────────
@@ -2084,6 +2168,40 @@ export const CARDS: CardDef[] = [
     flavor: '“先回候场室调整一下状态，下一曲再从容登场。”',
     icon: '↩',
   },
+  // ───────────── 中立扩充：清透与定点除去 3 张 SR 即兴 ─────────────
+  {
+    id: 'neutral_grant_clearflow',
+    name: '澄音加持',
+    color: 'white',
+    scope: 'neutral',
+    type: 'instant',
+    rarity: 'SR',
+    text: '选择场上 1 个角色，使其获得「清透」（持续至离场）。',
+    flavor: '清澈透亮的高音落下时，再厚重的幕布也挡不住了。',
+    icon: '✧',
+  },
+  {
+    id: 'neutral_destroy_max_atk',
+    name: '破峰强音',
+    color: 'white',
+    scope: 'neutral',
+    type: 'instant',
+    rarity: 'SR',
+    text: '破坏对方场上舞台能力最高的 1 个角色（触发谢幕）。',
+    flavor: '最高的那面旗，最先被风折断。',
+    icon: '⚡',
+  },
+  {
+    id: 'neutral_destroy_min_atk',
+    name: '断弦弱音',
+    color: 'white',
+    scope: 'neutral',
+    type: 'instant',
+    rarity: 'SR',
+    text: '破坏对方场上舞台能力最低的 1 个角色（触发谢幕）。',
+    flavor: '最细的那根弦，最先绷断。',
+    icon: '✂',
+  },
   // ───────────── 苍 桐生茜 专属（8 张） ─────────────
   {
     id: 'akane_memory_moonlight',
@@ -2227,7 +2345,7 @@ export function discoverBlueInstantForAkanePool(): CardDef[] {
   );
 }
 
-/** 喝彩标记上限：默认 MAX_MARKS（2），「水下舞台-和泉渚」等卡可在 CardDef.maxMarks 单独覆写。 */
+/** 喝彩标记上限：默认 MAX_MARKS（3），「水下舞台-和泉渚」等卡可在 CardDef.maxMarks 单独覆写。 */
 export function maxMarksOf(cardId: string): number {
   return CARD_MAP[cardId]?.maxMarks ?? MAX_MARKS;
 }

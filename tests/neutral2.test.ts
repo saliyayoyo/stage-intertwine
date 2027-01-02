@@ -246,12 +246,12 @@ describe('星见幕间 · N / R 中立卡（共演）', () => {
     s = expectOk(s, { type: 'DECLARE_ATTACK', attackerUid: guitar.uid, targetUid: s.players[1].units[0]!.uid });
     expect(s.players[1].units[0]).toBeNull();
     expect(s.players[1].aura).toBe(8000 - 700); // 1500 - 800 = 700 破防伤害
-    // 攻击表示仍走常规对比（与 pierce 无关）
+    // 攻击表示按新底层规则扣攻击差值（1500 - 500 = 1000，与 pierce 无关）
     let s2 = blank();
     const g2 = putUnit(s2, 0, 0, 'neutral_rock_guitar', { position: 'attack' });
     putUnit(s2, 1, 0, 'white_trainee_rin', { baseAtk: 500, baseDef: 500, position: 'attack' });
     s2 = expectOk(s2, { type: 'DECLARE_ATTACK', attackerUid: g2.uid, targetUid: s2.players[1].units[0]!.uid });
-    expect(s2.players[1].aura).toBe(8000); // 攻对攻破坏守方无战斗伤害
+    expect(s2.players[1].aura).toBe(8000 - 1000); // 攻对攻击破扣差值 1000
   });
 
   it('深夜便利店：R 即兴二选一——回复 1000 气场，或抽 2 张再弃置 1 张手牌入后台', () => {

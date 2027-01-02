@@ -565,7 +565,7 @@ describe('巡演战斗：登场 / 交接 / 谢幕 / 速演 / 休止 / 切换', (
     expect(hit.battle!.enemy.momentum).toBe(hit.battle!.enemy.maxMomentum - 1500);
   });
 
-  it('喝彩标记：每枚 +500 舞台能力、上限 2 枚；达到 2 枚触发条件抽牌', () => {
+  it('喝彩标记：每枚 +500 舞台能力、上限 3 枚；达到 2 枚触发条件抽牌', () => {
     const run = freshBattle({ hand: ['red_cute_declaration'] });
     putUnit(run, 0, makeUnit('u1', 'white_stage_novice', false, 'attack', { marks: 0 }));
     putUnit(run, 1, makeUnit('u2', 'white_stage_novice', false, 'attack', { marks: 1 }));
@@ -578,7 +578,7 @@ describe('巡演战斗：登场 / 交接 / 谢幕 / 速演 / 休止 / 切换', (
     expect(atkOf(after, after.battle!, after.battle!.units[1]!)).toBe(2500);
     // 已达上限不再增加
     const capped = freshBattle({ hand: ['red_cute_declaration'] });
-    putUnit(capped, 0, makeUnit('u1', 'white_stage_novice', false, 'attack', { marks: 2 }));
+    putUnit(capped, 0, makeUnit('u1', 'white_stage_novice', false, 'attack', { marks: 3 }));
     expect(getTourSpellError(capped, capped.battle!, 'h0')).toContain('没有可以放置喝彩标记的友方角色');
   });
 
@@ -1642,14 +1642,19 @@ describe('巡演战斗：桃 和泉渚与专属 8 卡（喝彩指示物 / 休止
     expect(doneCounter.battle!.programs[0]!.cheerCounters).toBe(0);
     expect(doneCounter.battle!.units[2]?.cardId).toBe('nagisa_underwater_stage');
 
-    // 最多 4 枚标记
-    const four = freshBattle({ heroId: 'hero_nagisa', hand: ['red_cute_declaration', 'red_cute_declaration'], deck: ['basic_haruchun'] });
-    putUnit(four, 0, makeUnit('u1', 'nagisa_underwater_stage', false, 'defense', { marks: 3 }));
-    // 只有 1 个合法目标：openChoose 自动结算，标记从 3 枚增加到 4 枚
-    const done4 = act(four, { type: 'CAST_SPELL', handUid: 'h0' });
+    // 最多 5 枚标记（4 枚时仍可继续放置第 5 枚）
+    const five = freshBattle({ heroId: 'hero_nagisa', hand: ['red_cute_declaration', 'red_cute_declaration'], deck: ['basic_haruchun'] });
+    putUnit(five, 0, makeUnit('u1', 'nagisa_underwater_stage', false, 'defense', { marks: 3 }));
+    const done4 = act(five, { type: 'CAST_SPELL', handUid: 'h0' });
     expect(done4.battle!.pending).toBeNull();
     expect(done4.battle!.units[0]!.marks).toBe(4);
-    expect(getTourSpellError(done4, done4.battle!, 'h1')).toContain('没有可以放置喝彩标记');
+    expect(getTourSpellError(done4, done4.battle!, 'h1')).toBeNull();
+    const done5 = act(done4, { type: 'CAST_SPELL', handUid: 'h1' });
+    expect(done5.battle!.pending).toBeNull();
+    expect(done5.battle!.units[0]!.marks).toBe(5);
+    const full = freshBattle({ heroId: 'hero_nagisa', hand: ['red_cute_declaration'] });
+    putUnit(full, 0, makeUnit('u1', 'nagisa_underwater_stage', false, 'defense', { marks: 5 }));
+    expect(getTourSpellError(full, full.battle!, 'h0')).toContain('没有可以放置喝彩标记');
   });
 
   it('月下潭-和泉渚：被添加标记额外 +100/+100；喝彩指示物增益翻倍；温柔的相遇回复气场（可超过上限）', () => {

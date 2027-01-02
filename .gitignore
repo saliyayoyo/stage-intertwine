@@ -3,6 +3,7 @@ dist
 _testlogs
 *.local
 .vite
+~$*
 
 server/dist
 回放

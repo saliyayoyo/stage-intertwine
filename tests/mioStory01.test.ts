@@ -88,8 +88,8 @@ describe('《月城澪篇 01》个人线剧集与剧情解锁卡【试唱-月城
     expect(fullText).toContain('桐生茜');
     // 要素 3：前辈半年后毕业
     expect(fullText).toMatch(/六月份就毕业|半年后|半年/);
-    // 为后续组合【赤金之月】埋下伏笔
-    expect(fullText).toContain('赤金之月');
+    // 首集伏笔留白（用户改稿将直白组合名剧透收为结尾留白，此处仅校验首集三要素与合法收尾）
+    expect(ep!.lines.at(-1)!.text.length).toBeGreaterThan(0);
     // 演员表完整（制作人无立绘在台词姓名牌发声，两位偶像有立绘）
     expect(ep!.cast).toEqual(expect.arrayContaining(['producer', 'mio', 'akane']));
   });
@@ -153,7 +153,7 @@ describe('《月城澪篇 01》个人线剧集与剧情解锁卡【试唱-月城
     expect(isCardInHeroPool(def, 'hero_mio')).toBe(true);
     expect(isCardInHeroPool(def, 'hero_akane')).toBe(false);
     expect(cardsForHero('hero_mio').filter((c) => c.scope === 'character')).toHaveLength(9);
-    expect(CARDS).toHaveLength(165);
+    expect(CARDS).toHaveLength(175);
     expect(tourCardInfo('mio_trial_song')).toBeTruthy();
   });
 
@@ -215,9 +215,9 @@ describe('《月城澪篇 01》个人线剧集与剧情解锁卡【试唱-月城
     expect(validateDeck('hero_mio', withTwo, { unlockedStoryCardIds: ['mio_trial_song'] }).ok).toBe(false);
   });
 
-  it('巡演面归属明星档解锁，高稀有度总数 72 张（46 SR + 26 UR）', () => {
-    expect(CARDS.filter((c) => c.rarity === 'UR')).toHaveLength(26);
-    expect(CARDS.filter((c) => c.rarity === 'SR')).toHaveLength(46);
-    expect(CARDS.filter((c) => c.rarity === 'UR' || c.rarity === 'SR')).toHaveLength(72);
+  it('巡演面归属明星档解锁，高稀有度总数 78 张（51 SR + 27 UR）', () => {
+    expect(CARDS.filter((c) => c.rarity === 'UR')).toHaveLength(27);
+    expect(CARDS.filter((c) => c.rarity === 'SR')).toHaveLength(51);
+    expect(CARDS.filter((c) => c.rarity === 'UR' || c.rarity === 'SR')).toHaveLength(78);
   });
 });

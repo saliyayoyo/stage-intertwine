@@ -885,31 +885,31 @@ describe('巡演档案：结算与解锁（A+B 轻量解锁）', () => {
     return run;
   }
 
-  it('首次击败第 1 幕 Boss（即使随后中止）→ 新人档：+21 张 SR / 企划案 6 / 道具 19 / 事件 7', () => {
+  it('首次击败第 1 幕 Boss（即使随后中止）→ 新人档：+23 张 SR / 企划案 6 / 道具 19 / 事件 7', () => {
     const run = resultRun('hero_nagisa', 'defeat', { act: 2 });
     const s = settleTourRun(emptyArchive(), run, 5000);
     expect(s.record.bossesDefeated).toEqual([1]);
     expect(s.record.result).toBe('defeat');
     expect(s.record.durationMs).toBe(4000);
     expect(s.newlyUnlockedTiers).toEqual(['rookie']);
-    expect(s.newSRCards.sort()).toEqual(['akari_heart_stage', 'nagisa_cook', 'nagisa_turn_light', 'mio_tuning_fork', 'mio_moon_shadow', 'ritsu_opening_dance', 'yoru_curtain_call', 'rinne_swift_thunder', 'rinne_homecoming', 'neutral_clear_tea', 'neutral_after_school', 'neutral_shopping_street', 'neutral_camp_breakfast', 'neutral_care', 'akane_hype_peak', 'neutral_lighting_director', 'neutral_chief_director', 'neutral_old_port_depot', 'neutral_stage_foreman', 'neutral_retire_order', 'yellow_overdrive_queen'].sort());
+    expect(s.newSRCards.sort()).toEqual(['akari_heart_stage', 'nagisa_cook', 'nagisa_turn_light', 'mio_tuning_fork', 'mio_moon_shadow', 'ritsu_opening_dance', 'yoru_curtain_call', 'rinne_swift_thunder', 'rinne_homecoming', 'neutral_clear_tea', 'neutral_after_school', 'neutral_shopping_street', 'neutral_camp_breakfast', 'neutral_care', 'akane_hype_peak', 'neutral_lighting_director', 'neutral_chief_director', 'neutral_old_port_depot', 'neutral_stage_foreman', 'neutral_retire_order', 'yellow_overdrive_queen', 'neutral_grant_clearflow', 'yellow_sr_sac_heal'].sort());
     expect(s.unlocksAfter.tier).toBe('rookie');
     expect(s.unlocksAfter.maxDifficulty).toBe(0);
     expect(s.unlocksAfter.plans).toHaveLength(6);
     expect(s.unlocksAfter.items).toHaveLength(19);
     expect(s.unlocksAfter.events).toHaveLength(7);
-    expect(s.unlocksAfter.srCards).toHaveLength(21);
+    expect(s.unlocksAfter.srCards).toHaveLength(23);
   });
 
-  it('首次通关 0 级 → 巡演者档：+16 张 SR、难度 1–2 解锁；第二位 Center 通关 → 明星档：+35 张高稀有度（UR/KEY 解锁）', () => {
+  it('首次通关 0 级 → 巡演者档：+18 张 SR、难度 1–2 解锁；第二位 Center 通关 → 明星档：+37 张高稀有度（UR/KEY 解锁）', () => {
     // 见习 → 新人 → 巡演者
     const s1 = settleTourRun(emptyArchive(), resultRun('hero_nagisa', 'defeat', { act: 2 }));
     const s2 = settleTourRun(s1.archive, resultRun('hero_nagisa', 'clear', { act: 3, difficulty: 0 }));
     expect(s2.newlyUnlockedTiers).toEqual(['trouper']);
-    expect(s2.newSRCards.sort()).toEqual(['akari_first_live', 'nagisa_moonlit_pool', 'mio_etude', 'mio_sunset_longing', 'mio_deep_sea_palace', 'ritsu_center_stage', 'yellow_encore_beat', 'rinne_electro_beat', 'neutral_wake_up', 'neutral_agency_leisure', 'neutral_sea_fog', 'neutral_current_ionize', 'akane_midnight_overtime', 'neutral_song_request', 'neutral_composer_kanade', 'blue_arcane_burst'].sort());
+    expect(s2.newSRCards.sort()).toEqual(['akari_first_live', 'nagisa_moonlit_pool', 'mio_etude', 'mio_sunset_longing', 'mio_deep_sea_palace', 'ritsu_center_stage', 'yellow_encore_beat', 'rinne_electro_beat', 'neutral_wake_up', 'neutral_agency_leisure', 'neutral_sea_fog', 'neutral_current_ionize', 'akane_midnight_overtime', 'neutral_song_request', 'neutral_composer_kanade', 'blue_arcane_burst', 'yellow_sr_sac_def', 'neutral_destroy_min_atk'].sort());
     expect(s2.unlocksAfter.tier).toBe('trouper');
     expect(s2.unlocksAfter.maxDifficulty).toBe(2);
-    expect(s2.unlocksAfter.srCards).toHaveLength(37);
+    expect(s2.unlocksAfter.srCards).toHaveLength(41);
     expect(s2.unlocksAfter.plans).toHaveLength(9);
     expect(s2.unlocksAfter.items).toHaveLength(25);
     expect(s2.unlocksAfter.events).toHaveLength(9);
@@ -953,10 +953,12 @@ describe('巡演档案：结算与解锁（A+B 轻量解锁）', () => {
       'mio_desire',
       'akane_old_tales_sea',
       'mio_trial_song',
+      'neutral_destroy_max_atk',
+      'purple_mystery_duel_stage',
     ].sort());
     expect(s3.unlocksAfter.tier).toBe('star');
     expect(s3.unlocksAfter.maxDifficulty).toBe(4);
-    expect(s3.unlocksAfter.srCards).toHaveLength(72);
+    expect(s3.unlocksAfter.srCards).toHaveLength(78);
     expect(s3.unlocksAfter.plans).toHaveLength(11);
     expect(s3.unlocksAfter.items).toHaveLength(29);
     expect(s3.unlocksAfter.events).toHaveLength(10);
@@ -981,7 +983,7 @@ describe('巡演档案：结算与解锁（A+B 轻量解锁）', () => {
     expect(legend.newlyUnlockedTiers).toEqual(['legend']);
     expect(legend.unlocksAfter.tier).toBe('legend');
     expect(legend.unlocksAfter.maxDifficulty).toBe(5);
-    expect(legend.unlocksAfter.srCards).toHaveLength(72);
+    expect(legend.unlocksAfter.srCards).toHaveLength(78);
   });
 
   it('以巡演等级 3 通关也可解锁传说档', () => {

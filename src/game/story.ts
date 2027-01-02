@@ -227,7 +227,7 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "campus_winter",
         "speaker": "narrator",
-        "text": "我把羽绒服拉链拉到最上面，抱着电脑绕过中庭的社团招新大道。今天是招新周最后一天，大半帐篷已经在收折叠椅了。"
+        "text": "制作人把羽绒服拉链拉到最上面，提着电脑绕过中庭的社团招新大道。今天是招新周最后一天，大半帐篷已经在收折叠椅了。"
       },
       {
         "scene": "campus_winter",
@@ -237,7 +237,7 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "campus_winter",
         "speaker": "narrator",
-        "text": "主路尽头还剩一盏暖黄的小灯。三块舞台板临时拼成的小台子上，竖着块手写的牌子：「音乐社团 · 入社试唱（最后一场）」。风一吹，纸板边角轻轻晃。"
+        "text": "主路尽头还剩一盏暖黄的小灯。三块舞台板临时拼成的小台子上，竖着块手写的牌子：「音乐社团 · 入社试唱」。风一吹，纸板边角轻轻晃。"
       },
       {
         "scene": "campus_winter",
@@ -247,29 +247,29 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "campus_winter",
         "speaker": "producer",
-        "text": "（明年六月毕业……半年都不到啊。跟我这个在制作人科写谱子的人倒也没关系，去看一眼就要迟到了。）"
+        "text": "（明年六月毕业……半年都不到啊。不过跟我这个在制作人科写谱子的人倒也没关系，时间紧张，去看一眼就要迟到了。）"
       },
       {
         "scene": "campus_winter",
         "speaker": "narrator",
-        "text": "我刚抬脚要走，台上的音箱「滋」地响了一下电流声。一个抱着谱夹的女生走到立麦前，伸手把被风吹歪的谱架轻轻扶正。"
+        "text": "制作人刚抬脚要走，台上的音箱「滋」地响了一下电流声。一个抱着谱夹的女生走到立麦前，伸手把被风吹歪的谱架轻轻扶正。"
       },
       {
         "scene": "campus_winter",
         "speaker": "mio",
-        "expr": "gentle",
-        "text": "「不好意思，麻烦调音台那边稍微等一下……风有点大，会把伴奏吹散的。」"
+        "text": "「不好意思，麻烦调音台那边稍微等一下……风有点大，会把伴奏吹走的。」",
+        "expr": "gentle"
       },
       {
         "scene": "campus_winter",
         "speaker": "narrator",
-        "text": "她的声音不大，温温柔柔的，甚至带着点笑意，可刚才还在各自聊天的人群，就这么自然而然地静了下来。"
+        "text": "她的声音不大，温温柔柔的，甚至带着点笑意，刚才还在各自聊天的人群，就这么自然而然地静了下来。"
       },
       {
         "scene": "campus_winter",
         "speaker": "mio",
-        "expr": "smile",
-        "text": "「把伴奏关掉吧。清唱就好——这样，我站在哪里，大家都能听清楚。」"
+        "text": "「把伴奏关掉吧，清唱就好。」",
+        "expr": "smile"
       },
       {
         "scene": "campus_winter",
@@ -279,13 +279,13 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "campus_winter",
         "speaker": "narrator",
-        "text": "调音台那边关掉了伴奏推子。世界忽然空下来一块，只剩舞台上那束不太亮的追光落在她肩头。"
+        "text": "调音台那边关掉了伴奏推子。声音的世界忽然空下来一块，只剩舞台上那束不太亮的追光落在她肩头。"
       },
       {
         "scene": "campus_winter",
         "speaker": "mio",
-        "expr": "soft",
-        "text": "「那……我开始唱了。」"
+        "text": "「那……我开始唱了。」",
+        "expr": "soft"
       },
       {
         "scene": "campus_winter",
@@ -295,70 +295,70 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "campus_winter",
         "speaker": "producer",
-        "text": "（——就听一句。迟到一分钟也是迟到，先听一句再去想作业的事。）"
+        "text": "（就听一句。迟到一分钟也是迟到，反正都迟到了，先听一句再去想作业的事也一样。）"
       },
       {
         "scene": "audition_stage",
         "speaker": "narrator",
-        "text": "第一句旋律出来的时候，我愣了很久。那声音一点也不冷，也不锋利，像冬夜里落在窗台上的月光——不烫手，却让人忍不住想靠近一点暖着。"
+        "text": "第一句旋律出来的时候，制作人愣了很久。那声音清亮却又柔和，像冬夜里落在窗台上的月光——有着让人忍不住想靠近一点的魔力。"
       },
       {
         "scene": "audition_stage",
         "speaker": "mio",
-        "expr": "sing",
-        "text": "（轻声唱着）「……要是夜路太黑，就先借一点月光走吧……」"
+        "text": "（轻声唱着）「……要是夜路太黑，就先借一点月光走吧……」",
+        "expr": "sing"
       },
       {
         "scene": "audition_stage",
         "speaker": "narrator",
-        "text": "是一首我没听过的歌。旋律很简单，起句低低的，像怕吵醒谁似的贴着耳边唱。原本缩着脖子路过的人一个个停住了，端着热饮的人停在原地，连隔壁收摊的推车声都停了。"
+        "text": "那是一首制作人没听过的歌。旋律很简单，但是很好听。原本缩着脖子路过的人一个个停住了，端着热饮的人停在原地，连隔壁收摊的推车声都停了。"
       },
       {
         "scene": "audition_stage",
         "speaker": "producer",
-        "text": "（好温柔的声音……明明台下这么吵，可她一开口，所有人都跟着她慢下来了。）"
+        "text": "（好温柔的声音……明明刚刚台下这么吵，可她一开口，所有人都跟着她慢下来了。）"
       },
       {
         "scene": "audition_stage",
         "speaker": "producer",
-        "text": "（编曲上那句副歌可以再垫一层弦乐……不对，先别改，先让她唱完。）"
+        "text": "（编曲上那句副歌可以再垫一层弦乐……先让她唱完。）"
       },
       {
         "scene": "audition_stage",
         "speaker": "narrator",
-        "text": "我下意识摸进口袋想找笔，指尖碰到冰凉的笔帽又停住了。台上的人抱着谱夹边缘，睫毛垂着，每一句尾音都收得很轻、很软，像怕碰碎听的人心里什么东西。"
+        "text": "制作人下意识摸进口袋想找笔记下来，指尖碰到冰凉的笔帽又停住了。台上的人抱着谱夹边缘，睫毛垂着，每一句尾音都收得恰到好处的轻柔。"
       },
       {
         "scene": "audition_stage",
         "speaker": "mio",
-        "expr": "sing",
-        "text": "（轻声唱着）「……等天亮了再还，也不迟呀……」"
+        "text": "（轻声唱着）「……等天亮了再还，也不迟呀……」",
+        "expr": "sing"
       },
       {
         "scene": "audition_stage",
         "speaker": "narrator",
-        "text": "音箱又不合时宜地发出一点细碎的杂音。她甚至没看音箱一眼，只是顺着那句尾音轻轻吸了口气，把下一句接得更稳了。"
+        "text": "音箱又不合时宜地发出一点细碎的杂音。她甚至没看音箱一眼，只是顺着那句尾音轻轻吸了口气，就顺利的接上了下一句。"
       },
       {
         "scene": "audition_stage",
         "speaker": "producer",
-        "text": "（设备出问题，风那么大，她一点都没乱……她不是在跟设备较劲，她只是在认真地唱给台下的人听。）"
+        "text": "（设备出问题，风那么大，她一点都没乱……唱的好认真。）"
       },
       {
         "scene": "audition_stage",
         "speaker": "narrator",
-        "text": "最后一句她没有往上拔高音，而是把声音收成一缕很细的线，在空气里停了两秒才散开。掌声过了两秒才响起来，比先前任何一阵都响。"
+        "text": "最后一句她的声音就像被收成一缕很细的线，在空气里停了两秒才散开。掌声过了两秒才响起来，周围人都对刚刚的歌唱非常认可。"
       },
       {
         "scene": "audition_stage",
         "speaker": "narrator",
-        "text": "她像是被掌声吓了一跳，睫毛轻轻抖了一下，随后弯起眼睛笑了，对着台下认认真真鞠了一躬。"
+        "text": "她弯起眼睛笑了，对着台下认认真真鞠了一躬。"
       },
       {
         "scene": "audition_stage",
         "speaker": "mio",
-        "expr": "shy",
-        "text": "「谢谢大家……我叫月城澪。今天来，是想加入音乐社团。」"
+        "text": "「谢谢大家……我叫月城澪。今天来，是想加入音乐社团的。」",
+        "expr": "shy"
       },
       {
         "scene": "audition_stage",
@@ -373,17 +373,17 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "audition_stage",
         "speaker": "narrator",
-        "text": "我摸出手机，屏幕亮起来：18 点 07 分。制作人科的编曲作业截止时间，18 点整。"
+        "text": "我摸出手机，屏幕亮起来：18 点 07 分。而制作人科的编曲作业截止时间，是18 点整。"
       },
       {
         "scene": "audition_stage",
         "speaker": "producer",
-        "text": "（……迟了整整七分钟。可是我现在一点都不慌，满脑子都在回放刚才那句「借一点月光」。）"
+        "text": "（……迟到了啊。但我现在反而没有一点慌乱的想法了，满脑子都在回放刚刚的歌曲。）"
       },
       {
         "scene": "audition_stage",
         "speaker": "narrator",
-        "text": "舞台上，学长正踩着凳子去摘那块手写的「音乐社团」牌子。我看看牌子，又看看台侧正低头整理琴包的那个背影，忽然往前迈了一步。"
+        "text": "舞台上，学长正踩着凳子去摘那块手写的「音乐社团」牌子，准备收拾社团摊位了。我看看牌子，又看看台侧正低头整理琴包的那个背影，忽然往前迈了一步。"
       },
       {
         "scene": "audition_stage",
@@ -393,12 +393,12 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "audition_stage",
         "speaker": "narrator",
-        "text": "负责登记的学长从围巾里探出头，看了看我怀里的电脑：「同学，你是哪个科的？先说好，我们社团可管不了编曲作业延期啊。」"
+        "text": "负责登记的学长从围巾里探出头，看了看我怀里的电脑：「同学，你是哪个科的？」"
       },
       {
         "scene": "audition_stage",
         "speaker": "producer",
-        "text": "「我是制作人科的。作业……作业我回头自己跟助教解释。这张表，让我填一张吧。」"
+        "text": "「我是制作人科的。这张表，让我填一张吧。」"
       },
       {
         "scene": "audition_stage",
@@ -413,19 +413,19 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "audition_stage",
         "speaker": "mio",
-        "expr": "smile",
-        "text": "「你也是……刚才台下的人吗？」"
+        "text": "「你也是……刚才台下的人吗？」",
+        "expr": "smile"
       },
       {
         "scene": "audition_stage",
         "speaker": "producer",
-        "text": "「我在最后一排。你唱的那句『借一点月光』——特别好听，听了就觉得心里暖和。」"
+        "text": "「我在最后一排。你唱得特别好听，听了就觉得心里暖和。」"
       },
       {
         "scene": "audition_stage",
         "speaker": "mio",
-        "expr": "shy",
-        "text": "「……谢谢。你不怕冷的话，以后欢迎来活动室听。」"
+        "text": "「……谢谢，你也填了入社申请吗，以后我在活动室唱给你听。」",
+        "expr": "shy"
       },
       {
         "scene": "audition_stage",
@@ -435,7 +435,7 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "audition_stage",
         "speaker": "producer",
-        "text": "（下周三下午五点……第一次社团活动。回去得先把刚才那段旋律记下来，不然又要忘了。）"
+        "text": "（下周三……第一次社团活动。回去得先把刚才那段旋律记下来，不然又要忘了。）"
       },
       {
         "scene": "club_room",
@@ -450,20 +450,20 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "plain",
-        "text": "「琴键缝里全是灰，上一届的人到底是怎么保养乐器的。」"
+        "text": "「琴键缝里全是灰，上一届的人到底是怎么保养乐器的。」",
+        "expr": "plain"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "gentle",
-        "text": "「慢慢来总会干净的。你看，擦完之后，音色听着都清亮了一点。」"
+        "text": "「辛苦了。你看，擦完之后，音色听着都清亮了一点。」",
+        "expr": "gentle"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "plain",
-        "text": "「心理作用罢了。……不过，确实比刚才顺眼了一点。」"
+        "text": "「心理作用罢了。」",
+        "expr": "plain"
       },
       {
         "scene": "club_room",
@@ -473,7 +473,7 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "narrator",
-        "text": "学长说：「今天算是把你们都正式交到一起了。我们这一届六月份就毕业，下学期实习招聘根本抽不开身，这半年，社团就靠你们撑着了。」"
+        "text": "学长说：「今天算是把你们都正式交到一起了。我们这一届六月份就毕业，下学期实习招聘根本抽不开身，这半年，社团就交给你们了。」"
       },
       {
         "scene": "club_room",
@@ -488,8 +488,8 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "calm",
-        "text": "「还有我，桐生茜。」"
+        "text": "「还有我，桐生茜。」",
+        "expr": "calm"
       },
       {
         "scene": "club_room",
@@ -499,8 +499,8 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "calm",
-        "text": "「不用数了，桌上就三份表。算上刚才走掉的前辈，这屋里现在只剩三个新生。」"
+        "text": "「不用数了，桌上就三份表。算上刚才走掉的前辈，这屋里现在只剩我们三个了。」",
+        "expr": "calm"
       },
       {
         "scene": "club_room",
@@ -510,20 +510,20 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "tsun",
-        "text": "「怎么了，嫌人少？我刚才进门时就看了公告板，去年还有九个新人——九个里面八个是冲着前部长那张脸来的，前部长一毕业全跑光，那种热闹留着也没用。」"
+        "text": "「怎么了，嫌人少？我刚才进门时就看了公告板，去年还有九个新人——九个里面八个是冲着前部长那张脸来的，前部长一毕业全跑光，那种热闹留着也没用。」",
+        "expr": "tsun"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "bright",
-        "text": "「可是留下来的三个人，都是真的想唱歌呀。」"
+        "text": "「可是我真的想唱歌呀。」",
+        "expr": "bright"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "calm",
-        "text": "「……切。就你会替人说话。」"
+        "text": "「……切。就你会替人说话。」",
+        "expr": "calm"
       },
       {
         "scene": "club_room",
@@ -533,8 +533,8 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "calm",
-        "text": "「先自我介绍，省得站在这儿互相打量。我叫桐生茜，商学院一年级。」"
+        "text": "「先自我介绍，省得站在这儿互相打量。我叫桐生茜，商学院一年级。」",
+        "expr": "calm"
       },
       {
         "scene": "club_room",
@@ -544,8 +544,8 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "plain",
-        "text": "「外面的琴房一小时八十块，走廊还吵。这里的琴至少音板没裂，勉强配得上我练声。再加上一张社团证明能抵公共选修的实践学分——条件合适罢了。」"
+        "text": "「外面的琴房一小时八十块，走廊还吵。这里的琴至少勉强配得上我练声，条件合适罢了。」",
+        "expr": "plain"
       },
       {
         "scene": "club_room",
@@ -555,37 +555,37 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "tsun",
-        "text": "「不然呢？难道你以为我是专程来报名当偶像的？」"
+        "text": "「不然呢？」",
+        "expr": "tsun"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "soft",
-        "text": "「可是她上周来听过两次排练呢。每次都站在后门，听到最后才走。」"
+        "text": "「可是她上周来听过两次排练呢。每次都站在后门，听到最后才走。」",
+        "expr": "soft"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "shy",
-        "text": "「月、城、澪！那只是我顺路经过！再说，前部长弹得也就那样，我是替他看看社团有没有白拿经费。」"
+        "text": "「月、城、澪！那只是我顺路经过！再说，前部长弹得也就那样，我是替他看看社团有没有白拿经费。」",
+        "expr": "shy"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "bright",
-        "text": "「嗯，顺路。那下周五你也能『顺路』来吗？」"
+        "text": "「嗯，顺路。那下周五你也会『顺路』来吗？」",
+        "expr": "bright"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "sigh",
-        "text": "「……随你。有琴弹的地方我自然会来，行了吧？」"
+        "text": "「……随你。有琴弹的地方我自然会来，行了吧？」",
+        "expr": "sigh"
       },
       {
         "scene": "club_room",
         "speaker": "narrator",
-        "text": "我在旁边听得忍不住笑，被她一道冷静的眼刀扫过来，赶紧举手投降做自我介绍。"
+        "text": "制作人在旁边听得忍不住笑，被她一道冷静的眼刀扫过来，赶紧举手投降做自我介绍。"
       },
       {
         "scene": "club_room",
@@ -595,19 +595,19 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "plain",
-        "text": "「制作人科的人跑音乐社团做什么？想在我们这儿找免费的歌姬给你的编曲作业当模特？」"
+        "text": "「制作人科的人跑音乐社团做什么？想在我们这儿找免费的歌姬给你当毕设？」",
+        "expr": "plain"
       },
       {
         "scene": "club_room",
         "speaker": "producer",
-        "text": "「不是！上周四在招新台上，我听了一位女生的清唱。我回去之后把旋律记下来了，那首歌写得真好，唱得也很好……我站在台下的时候就特别想，以后能不能由我来帮她把这首歌唱到更大的舞台上。」"
+        "text": "「不是！上周四在招新台上，我听了一位女生的清唱。我回去之后把旋律记下来了，那首歌写得真好，唱得也很好……我站在台下的时候就特别想，能不能让这首歌更完善，我想听到那样的歌曲。」"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "tsun",
-        "text": "「口气倒是不小。那说这话的人，作业交了吗？」"
+        "text": "「口气倒是不小。那说这话的人，编曲作业交了吗？」",
+        "expr": "tsun"
       },
       {
         "scene": "club_room",
@@ -617,14 +617,14 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "shy",
-        "text": "「啊。」"
+        "text": "「啊。」",
+        "expr": "shy"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "soft",
-        "text": "「对不起……是不是因为我唱得太久了，害你没赶上交作业？」"
+        "text": "「对不起……是不是因为我唱得太久了，害你没赶上交作业？」",
+        "expr": "soft"
       },
       {
         "scene": "club_room",
@@ -634,8 +634,8 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "smile",
-        "text": "「这样啊……那，谢谢你愿意听我把歌唱完。」"
+        "text": "「谢谢你愿意听我把歌唱完。」",
+        "expr": "smile"
       },
       {
         "scene": "club_room",
@@ -645,59 +645,59 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "tsun",
-        "text": "「哼。什么『听入迷了』，制作人科夸人的台词都这么标准吗？我在台下怎么没注意到你还掏本子记了。」"
+        "text": "「哼。什么『听入迷了』，制作人科夸人的台词都这么标准吗？我在台下怎么没注意到你还掏本子记了。」",
+        "expr": "tsun"
       },
       {
         "scene": "club_room",
         "speaker": "producer",
-        "text": "「我是说真的。副歌前那个换气位置特别自然，比录音棚里一句句剪出来的还好听。」"
+        "text": "「我是说真的。换气啊，节奏啊，比录音棚里一句句剪出来的还好听。」"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "soft",
-        "text": "「换气……你也听出来了吗？」"
+        "text": "「换气……你也听出来了吗？」",
+        "expr": "soft"
       },
       {
         "scene": "club_room",
         "speaker": "producer",
-        "text": "「嗯。老师常说，好的歌手不是不换气，是每一口气都换在听的人心里。那天风那么大，你的气口还是很稳。」"
+        "text": "「嗯。老师常说，好的歌手的换气也会融入的很自然，那天风很大，设备也不稳，但是完全没有影响听感，好厉害。」"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "shy",
-        "text": "「那天其实有一点点紧张……风把谱子吹乱了两页，我怕忘记后面的词。」"
+        "text": "「那天其实有一点点紧张……风把谱子吹乱了两页，我怕忘记后面的词。」",
+        "expr": "shy"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "smile",
-        "text": "「不过，听你这么一说，忽然觉得那天吹乱谱子的风，好像也没那么讨厌了。」"
+        "text": "「不过，听你这么一说，忽然觉得那天的风，好像也没那么讨厌。」",
+        "expr": "smile"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "sigh",
-        "text": "「……你们两个站在风口聊天不嫌冷吗。」"
+        "text": "「……你们两个站在风口聊天不嫌冷吗。」",
+        "expr": "sigh"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "tsun",
-        "text": "「制作人，既然你说要把她的歌唱到更大的舞台，光会掏本子可不够。刚才那首副歌的和弦走向，你现在弹得出来吗？」"
+        "text": "「制作人，既然你说要把她的歌唱到更大的舞台，光会掏本子可不够。刚才那首副歌的和弦走向，你现在弹得出来吗？」",
+        "expr": "tsun"
       },
       {
         "scene": "club_room",
         "speaker": "producer",
-        "text": "「能弹个大概！而且我有个想法——如果副歌第二遍把四级和弦换成小六级，会不会让『借一点月光』那句听起来更暖一点？」"
+        "text": "「能弹个大概！而且我有个想法——如果副歌第二遍把四级和弦换成小六级的话，那句听起来会更好一点。」"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "bright",
-        "text": "「小六级……」"
+        "text": "「小六级……」",
+        "expr": "bright"
       },
       {
         "scene": "club_room",
@@ -707,25 +707,25 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "bright",
-        "text": "「比原来的好听。这一小节好像真的亮起来了。」"
+        "text": "「比原来的好听。这一小节好像真的亮起来了。」",
+        "expr": "bright"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "soft",
-        "text": "「……勉强吧。比那种一成不变的流行和弦稍微顺耳一点。」"
+        "text": "「……勉强吧。比那种一成不变的流行和弦稍微顺耳一点。」",
+        "expr": "soft"
       },
       {
         "scene": "club_room",
         "speaker": "producer",
-        "text": "「你刚才头都跟着点了一下，别假装只是勉强在听。」"
+        "text": "「你刚才头都跟着点了一下吧。」"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "tsun",
-        "text": "「我在看拍子准不准！谁点头了？」"
+        "text": "「我在看拍子准不准！谁点头了？」",
+        "expr": "tsun"
       },
       {
         "scene": "club_room",
@@ -735,47 +735,47 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "gentle",
-        "text": "「对了，离锁门还有二十分钟。刚才那首没写完的歌，我们再唱一次吧？这次茜也一起来。」"
+        "text": "「对了，离锁门还有二十分钟。刚才那首没写完的歌，我们再唱一次吧？这次茜也一起来。」",
+        "expr": "gentle"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "plain",
-        "text": "「我？我在旁边听着就行，还没答应要合唱。」"
+        "text": "「我？我可还没答应要合唱。」",
+        "expr": "plain"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "smile",
-        "text": "「没关系，先听一遍。要是哪一段觉得好听，再进来也可以的。」"
+        "text": "「没关系，先听一遍也好。要是哪一段觉得好听，再合进来也可以的。」",
+        "expr": "smile"
       },
       {
         "scene": "club_room",
         "speaker": "narrator",
-        "text": "电钢琴的琴声又响起来。只有二十分钟的暖场灯、三个人围着的一小方地毯，连空气里都是旧木头被灯光晒暖的味道。月城澪唱得很轻，像在给这个不大的房间唱歌。"
+        "text": "电钢琴的琴声又响起来。只有二十分钟的暖场灯、三个人围着的一小方地毯，连空气里都是旧木头被灯光晒暖的味道。月城澪唱得很轻，很柔，很美。"
       },
       {
         "scene": "club_room",
         "speaker": "narrator",
-        "text": "第二遍到副歌时，旁边多了一个声音——桐生茜抱着手臂站在那里，下巴还是微微抬着的，可声音放得很低、很稳，恰好垫在月城澪旋律下面的那条低音线上，一丝都没有抢。"
+        "text": "第二遍到副歌时，旁边多了一个声音——桐生茜抱着手臂站在那里，下巴还是微微抬着的，可声音放得很低、很稳，恰好垫在月城澪旋律下面的那条低音线上。"
       },
       {
         "scene": "club_room",
         "speaker": "producer",
-        "text": "（……这声部贴上去的瞬间，好听得起了一身鸡皮疙瘩。）"
+        "text": "（……好厉害，声音，好合适。）"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "tsun",
-        "text": "「……看什么看？继续弹你的，后面两小节别断了拍子。」"
+        "text": "「……看什么看？继续弹你的，后面两小节别断了拍子。」",
+        "expr": "tsun"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "gentle",
-        "text": "「嗯！」"
+        "text": "「嗯！」",
+        "expr": "gentle"
       },
       {
         "scene": "club_room",
@@ -785,79 +785,79 @@ export const STORY_EPISODES: StoryEpisode[] = [
       {
         "scene": "club_room",
         "speaker": "narrator",
-        "text": "锁门铃响的时候，我们仨是被楼下管理员的钥匙串声赶下楼的。推开门，外面已经飘起了很细的雪粒。"
+        "text": "锁门铃响的时候，三人是被楼下管理员的钥匙串声赶下楼的。推开门，外面已经飘起了很细的雪粒。"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "plain",
-        "text": "「先说好，我可不是每周都有空陪你们耗着。周三和周五傍晚我排开晚班，别的时间看心情。」"
+        "text": "「先说好，我可不是每周都有空陪你们耗着。除了周三和周五，其他时间看心情。」",
+        "expr": "plain"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "smile",
-        "text": "「嗯，周三周五见。别的晚上你想来了，也随时都可以来。」"
+        "text": "「嗯，周三周五见。其他时候也随时都欢迎你来。」",
+        "expr": "smile"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "tsun",
-        "text": "「我才不会随便来。我是怕你们两个没人管，把社团仅有的这点好东西都练荒废了。」"
+        "text": "「我才不会随便来。我是怕你们两个没人管，把社团仅有的这点好东西都练荒废了。」",
+        "expr": "tsun"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "bright",
-        "text": "「好，那就拜托你管着我们啦。」"
+        "text": "「好，那就拜托你管着我们啦。」",
+        "expr": "bright"
       },
       {
         "scene": "club_room",
         "speaker": "producer",
-        "text": "「回去我就把今晚这首的和弦谱整理出来，下周三之前把伴奏前半首写完——这次我定三个闹钟，作业和谱子一起按时交。」"
+        "text": "「回去我就把今晚这首的和弦谱整理出来，下周三之前把伴奏前半首写完——。」"
       },
       {
         "scene": "club_room",
         "speaker": "mio",
-        "expr": "bright",
-        "text": "「那我等你的谱子。」"
+        "text": "「那我等你的谱子。」",
+        "expr": "bright"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "soft",
-        "text": "「……写得太烂的话，我可是要改谱的。」"
+        "text": "「……写得太烂的话，我可是要改谱的。」",
+        "expr": "soft"
       },
       {
         "scene": "club_room",
         "speaker": "narrator",
-        "text": "路灯下，三个人互道了再见。月城澪撑着伞站在雪粒里朝我们挥了挥手；桐生茜先走出几步，又停下来，隔着落雪朝我晃了晃手机。"
+        "text": "路灯下，三个人互道了再见。月城澪撑着伞站在雪粒里朝其他二人挥了挥手；桐生茜先走出几步，又停下来，隔着落雪朝制作人晃了晃手机。"
       },
       {
         "scene": "club_room",
         "speaker": "akane",
-        "expr": "plain",
-        "text": "「别愣在那儿吹冷风了，制作人。谱子写完先发群里一份，我先验货。」"
+        "text": "「别愣在那儿吹冷风了，制作人。谱子写完先发群里一份，我先验货。」",
+        "expr": "plain"
       },
       {
         "scene": "club_room",
         "speaker": "narrator",
-        "text": "她说完转身走进公交站台的灯光里，背影挺得笔直。我低头看手机屏幕——刚建好的三人群聊，系统默认的名字还叫「月城、桐生和 1 位群成员」。"
+        "text": "她说完转身走进公交站台的灯光里，背影挺得笔直。我低头看手机屏幕——刚建好的三人群聊，系统默认的名字还叫「月城、桐生和 制作人」。"
       },
       {
         "scene": "club_room",
         "speaker": "narrator",
-        "text": "那时我们谁都不知道，这间只剩下三个人的活动室，后来会送两个人站上真正的舞台，拥有一个叫【赤金之月】的名字；也不知道三个人能一起这样排练的日子，其实过得比冬天还快。"
+        "text": "那时我们谁都不知道，这间只剩下三个人的活动室，后来会送两个人站上真正的舞台，也不知道三个人能一起这样排练的日子，其实过得比冬天还快。"
       },
       {
         "scene": "club_room",
         "speaker": "narrator",
-        "text": "但就在那晚的雪里，我把群名改了。删删改改好几次，最后留下的是一行很朴素的名字——「下周三，把剩下的半首写完」。"
+        "text": "但就在那晚的雪里，生活似乎真的不一样了"
       },
       {
         "scene": "club_room",
         "speaker": "narrator",
-        "text": "那是我们的第一首歌，也是我们三个人故事的第一页。至于后来的四年大学、毕业、【赤金之月】和 990 事务所——那些故事，就留到下一页再慢慢讲吧。"
+        "text": "那是她们的第一首歌，也是他们三个人的故事的第一页。"
       }
     ]
   }

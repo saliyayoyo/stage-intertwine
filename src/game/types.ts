@@ -6,7 +6,7 @@ export type UnitTag = 'unsettled weather' | 'starlit overture';
 export type PerfType = 'vo' | 'da' | 'vi';
 export type CardType = 'character' | 'instant' | 'program' | 'field';
 export type Position = 'attack' | 'defense';
-export type Keyword = 'spotlight' | 'haste' | 'pierce' | 'charm' | 'flash';
+export type Keyword = 'spotlight' | 'haste' | 'pierce' | 'charm' | 'flash' | 'clearflow';
 export type Rarity = 'N' | 'R' | 'SR' | 'UR';
 /**
  * 卡池归属：
@@ -37,7 +37,7 @@ export interface CardDef {
   dormant?: number;
   /** 关键词「休眠 X」：发动时不立即进入休眠，而是在回合结束按本回合额外登场次数获得等量休眠回合 */
   dormantX?: boolean;
-  /** 这张卡可以被放置的喝彩标记上限（默认 MAX_MARKS = 2） */
+  /** 这张卡可以被放置的喝彩标记上限（默认 MAX_MARKS = 3） */
   maxMarks?: number;
   /** 交接时可以将 2 枚喝彩标记 / 喝彩指示物当作 1 个交接素材使用 */
   relayCheerSubstitute?: boolean;
@@ -114,7 +114,7 @@ export interface Unit {
   defMod: number;
   tempAtk: number;
   tempDef: number;
-  /** 喝彩标记：每枚 +500 舞台能力（MARK_ATK_BONUS），每名角色默认最多 2 枚（水下舞台 4 枚） */
+  /** 喝彩标记：每枚 +500 舞台能力（MARK_ATK_BONUS），每名角色默认最多 3 枚（水下舞台 5 枚） */
   marks: number;
   position: Position;
   /** 进入战场时的全局回合数（用于召唤失调 / 休止判定） */
@@ -143,6 +143,8 @@ export interface Unit {
   kaikaBonus?: number;
   /** 临时单位 / 临时在场：全局回合数达到该值的回合结束时退场（非破坏、不触发谢幕；Token 直接消失） */
   tempLeaveAt?: number;
+  /** 本回合效果临时赋予的关键词（如「荧光花海」临时迷人）：下个回合开始时移除，不删原生关键词 */
+  tempKeywords?: Keyword[];
 }
 
 export interface PlayerState {
@@ -169,6 +171,12 @@ export interface PlayerState {
   usedInstantIds?: string[];
   /** 本回合使用过的即兴法术张数（你的回合开始时重置，供苍色法术连锁效果读取） */
   spellsCastThisTurn?: number;
+  /** 本回合自己从手牌打出的牌张数（角色登场与法术均计数，回合开始重置） */
+  cardsPlayedThisTurn?: number;
+  /** 本回合使用过的即兴法术 id 列表（苍蓝轰鸣按去重种类计算） */
+  instantIdsThisTurn?: string[];
+  /** 本回合已进行的交接次数（供「交接回响」判定本回合第一次交接） */
+  relaysThisTurn?: number;
   /** 「庆贺与慰藉」：本局对战中每个己方回合开始时需失去 500 点气场的份数 */
   griefCount?: number;
   heroSkillUsed: boolean;
@@ -209,7 +217,11 @@ export type PendingOp =
   | 'transfer_mark'
   | 'transfer_mark_dest'
   | 'maestro_transfer'
-  | 'queen_overdrive_sac';
+  | 'queen_overdrive_sac'
+  | 'bloom_charm_buff'
+  | 'sac_heal_base'
+  | 'sac_def_base'
+  | 'grant_clearflow';
 
 export interface PendingChoice {
   kind:

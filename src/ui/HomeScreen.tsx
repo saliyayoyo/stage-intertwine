@@ -74,7 +74,7 @@ export function HomeScreen({
         </div>
         <div className="home-top__mid">
           <span className="lobby-mode">共演 · 双人热座</span>
-          <span className="lobby-mode lobby-mode--ghost">V1.18.0 · 四色新声</span>
+          <span className="lobby-mode lobby-mode--ghost">V1.19.0 · 四色新声</span>
         </div>
         <div className="home-top__right">
           <button
@@ -252,7 +252,7 @@ export function HomeScreen({
       </main>
 
       <footer className="home-foot">
-          <span>STAGE INTERTWINE · V1.18.0 · 共演 + 巡演 + 合演 + 放映馆</span>
+          <span>STAGE INTERTWINE · V1.19.0 · 共演 + 巡演 + 合演 + 放映馆</span>
         <span>卡池 {CARDS.length} 张 · {HEROES.length} 位偶像 · 卡组 40 张 / 同名 ≤3 / KEY ≤1</span>
         <span className="home-foot__vol"><Icon name={settings.muted ? 'mute' : 'volume'} size={12} /> {settings.muted ? '已静音' : `主音量 ${settings.masterVolume}%`}</span>
       </footer>

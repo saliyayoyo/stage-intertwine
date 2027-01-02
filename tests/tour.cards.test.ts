@@ -121,7 +121,7 @@ describe('巡演面数据完整性（164 张，一卡两面）', () => {
     const ids = CARDS.map((c) => c.id).sort();
     const faceIds = Object.keys(TOUR_FACES).sort();
     expect(faceIds).toEqual(ids);
-    expect(CARDS).toHaveLength(165);
+    expect(CARDS).toHaveLength(175);
   });
 
   it('每张巡演面都有演出类型、类型一致的卡面、升级差异与合法数值', () => {
@@ -204,31 +204,31 @@ describe('巡演面数据完整性（164 张，一卡两面）', () => {
     expect(cardAuraCost('red_sweet_singer', false)).toBe(0);
   });
 
-  it('见习档案 93 张 N/R，各 Center 可用 46–49 张；明星档全部 164 张（5 位 Center 可构筑 84 / 84 / 77 / 84 / 77 张）', () => {
+  it('见习档案 97 张 N/R，各 Center 可用 46–52 张；明星档全部 175 张（5 位 Center 可构筑 87 / 89 / 85 / 88 / 84 张）', () => {
     const trainee = computeUnlocks(emptyArchive());
     const highIds = CARDS.filter((c) => c.rarity === 'SR' || c.rarity === 'UR').map((c) => c.id);
-    expect(CARDS.filter((c) => c.rarity === 'SR')).toHaveLength(46);
-    expect(CARDS.filter((c) => c.rarity === 'UR')).toHaveLength(26);
-    expect(highIds).toHaveLength(72);
+    expect(CARDS.filter((c) => c.rarity === 'SR')).toHaveLength(51);
+    expect(CARDS.filter((c) => c.rarity === 'UR')).toHaveLength(27);
+    expect(highIds).toHaveLength(78);
     const lockedHigh = highIds.filter((id) => !isCardUnlocked(trainee, id));
-    expect(lockedHigh).toHaveLength(72);
+    expect(lockedHigh).toHaveLength(78);
     for (const hero of HEROES) {
       const pool = cardsForHero(hero.id);
       const available = pool.filter((c) => isCardUnlocked(trainee, c.id));
-      const expected: Record<string, number> = { hero_nagisa: 48, hero_rinne: 46, hero_mio: 47, hero_kihou: 49, hero_akane: 48 };
-      const expectedPools: Record<string, number> = { hero_nagisa: 84, hero_rinne: 84, hero_mio: 78, hero_kihou: 84, hero_akane: 77 };
+      const expected: Record<string, number> = { hero_nagisa: 48, hero_rinne: 46, hero_mio: 51, hero_kihou: 49, hero_akane: 52 };
+      const expectedPools: Record<string, number> = { hero_nagisa: 87, hero_rinne: 89, hero_mio: 85, hero_kihou: 88, hero_akane: 84 };
       expect(pool, hero.id).toHaveLength(expectedPools[hero.id]);
       expect(available.length, hero.id).toBe(expected[hero.id]);
     }
     const totalAvailable = CARDS.filter((c) => isCardUnlocked(trainee, c.id));
-    expect(totalAvailable).toHaveLength(93);
+    expect(totalAvailable).toHaveLength(97);
     expect(totalAvailable.filter((c) => c.rarity === 'N')).toHaveLength(36);
-    expect(totalAvailable.filter((c) => c.rarity === 'R')).toHaveLength(57);
+    expect(totalAvailable.filter((c) => c.rarity === 'R')).toHaveLength(61);
 
     // 逐档累积解锁
     const idsByTier: Record<string, string[]> = {
-      rookie: ['akari_heart_stage', 'nagisa_cook', 'nagisa_turn_light', 'ritsu_opening_dance', 'mio_tuning_fork', 'yoru_curtain_call', 'rinne_swift_thunder', 'rinne_homecoming', 'neutral_clear_tea', 'neutral_after_school', 'neutral_shopping_street', 'neutral_camp_breakfast', 'neutral_care', 'mio_moon_shadow', 'akane_hype_peak', 'neutral_lighting_director', 'neutral_chief_director', 'neutral_old_port_depot', 'neutral_stage_foreman', 'neutral_retire_order', 'yellow_overdrive_queen'],
-      trouper: ['akari_first_live', 'nagisa_moonlit_pool', 'yellow_encore_beat', 'ritsu_center_stage', 'mio_etude', 'rinne_electro_beat', 'neutral_wake_up', 'neutral_agency_leisure', 'neutral_sea_fog', 'neutral_current_ionize', 'mio_sunset_longing', 'mio_deep_sea_palace', 'akane_midnight_overtime', 'neutral_song_request', 'neutral_composer_kanade', 'blue_arcane_burst'],
+      rookie: ['akari_heart_stage', 'nagisa_cook', 'nagisa_turn_light', 'ritsu_opening_dance', 'mio_tuning_fork', 'yoru_curtain_call', 'rinne_swift_thunder', 'rinne_homecoming', 'neutral_clear_tea', 'neutral_after_school', 'neutral_shopping_street', 'neutral_camp_breakfast', 'neutral_care', 'mio_moon_shadow', 'akane_hype_peak', 'neutral_lighting_director', 'neutral_chief_director', 'neutral_old_port_depot', 'neutral_stage_foreman', 'neutral_retire_order', 'yellow_overdrive_queen', 'neutral_grant_clearflow', 'yellow_sr_sac_heal'],
+      trouper: ['akari_first_live', 'nagisa_moonlit_pool', 'yellow_encore_beat', 'ritsu_center_stage', 'mio_etude', 'rinne_electro_beat', 'neutral_wake_up', 'neutral_agency_leisure', 'neutral_sea_fog', 'neutral_current_ionize', 'mio_sunset_longing', 'mio_deep_sea_palace', 'akane_midnight_overtime', 'neutral_song_request', 'neutral_composer_kanade', 'blue_arcane_burst', 'yellow_sr_sac_def', 'neutral_destroy_min_atk'],
       star: [
         'red_center_sayo',
         'nagisa_thanks_day',
@@ -265,6 +265,8 @@ describe('巡演面数据完整性（164 张，一卡两面）', () => {
         'mio_desire',
         'akane_old_tales_sea',
         'mio_trial_song',
+        'neutral_destroy_max_atk',
+        'purple_mystery_duel_stage',
       ],
     };
     const expectSR = (tierId: string, list: string[]) => {
@@ -274,7 +276,7 @@ describe('巡演面数据完整性（164 张，一卡两面）', () => {
     expectSR('rookie', idsByTier.rookie);
     expectSR('trouper', idsByTier.trouper);
     expectSR('star', idsByTier.star);
-    // 三档高稀有度合并正好 72 张（46 SR + 26 UR）
+    // 三档高稀有度合并正好 78 张（51 SR + 27 UR）
     expect([...TIER_MAP.rookie.addSR, ...TIER_MAP.trouper.addSR, ...TIER_MAP.star.addSR].sort()).toEqual(highIds.sort());
   });
 
@@ -317,10 +319,10 @@ describe('巡演面数据完整性（164 张，一卡两面）', () => {
       return { sr: get('addSR'), plans: get('addPlans'), items: get('addItems'), events: get('addEvents') };
     };
     expect(cumulative(1)).toEqual({ sr: 0, plans: 3, items: 12, events: 6 });
-    expect(cumulative(2)).toEqual({ sr: 21, plans: 6, items: 19, events: 7 });
-    expect(cumulative(3)).toEqual({ sr: 37, plans: 9, items: 25, events: 9 });
-    expect(cumulative(4)).toEqual({ sr: 72, plans: 11, items: 29, events: 10 });
-    expect(cumulative(5)).toEqual({ sr: 72, plans: 11, items: 29, events: 10 });
+    expect(cumulative(2)).toEqual({ sr: 23, plans: 6, items: 19, events: 7 });
+    expect(cumulative(3)).toEqual({ sr: 41, plans: 9, items: 25, events: 9 });
+    expect(cumulative(4)).toEqual({ sr: 78, plans: 11, items: 29, events: 10 });
+    expect(cumulative(5)).toEqual({ sr: 78, plans: 11, items: 29, events: 10 });
     // 敌人数
     expect(Object.keys(ENEMIES)).toHaveLength(18);
     for (const act of [1, 2, 3]) {

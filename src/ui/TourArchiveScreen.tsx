@@ -58,7 +58,7 @@ export function TourArchiveScreen({
               <small>已解锁 SR / UR 巡演面</small>
               <b>
                 {unlocks.srCards.length} / 42
-                <span>{unlocks.srCards.length === 72 ? '全部 165 张可用' : '随档案逐档开放'}</span>
+                <span>{unlocks.srCards.length === 78 ? '全部 175 张可用' : '随档案逐档开放'}</span>
               </b>
             </div>
             <div>

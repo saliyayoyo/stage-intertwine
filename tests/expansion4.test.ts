@@ -104,19 +104,20 @@ export const EXP4_IDS = [
 // ───────────────────────── 批次规格与卡池总账 ─────────────────────────
 
 describe('扩池批次（2 中立解牌 + 四色各 4 通用）：规格与卡池总账', () => {
-  it('18 张卡归属、颜色与构筑范围正确；四色通用各 16 张、中立 60、总池 164', () => {
+  it('18 张卡归属、颜色与构筑范围正确；总池 175（中立 63 / 颜色通用 71 / 专属 41），四色通用 16/18/20/17', () => {
     expect(EXP4_IDS).toHaveLength(18);
-    expect(CARDS).toHaveLength(165);
-    expect(CARDS.filter((c) => c.scope === 'neutral')).toHaveLength(60);
-    expect(CARDS.filter((c) => c.scope === 'color')).toHaveLength(64);
+    expect(CARDS).toHaveLength(175);
+    expect(CARDS.filter((c) => c.scope === 'neutral')).toHaveLength(63);
+    expect(CARDS.filter((c) => c.scope === 'color')).toHaveLength(71);
     expect(CARDS.filter((c) => c.scope === 'character')).toHaveLength(41);
+    const colorCounts: Record<string, number> = { red: 16, yellow: 18, blue: 20, purple: 17 };
     for (const col of ['red', 'yellow', 'blue', 'purple']) {
-      expect(CARDS.filter((c) => c.scope === 'color' && c.color === col)).toHaveLength(16);
+      expect(CARDS.filter((c) => c.scope === 'color' && c.color === col)).toHaveLength(colorCounts[col]);
     }
     expect(CARDS.filter((c) => c.rarity === 'N')).toHaveLength(36);
-    expect(CARDS.filter((c) => c.rarity === 'R')).toHaveLength(57);
-    expect(CARDS.filter((c) => c.rarity === 'SR')).toHaveLength(46);
-    expect(CARDS.filter((c) => c.rarity === 'UR')).toHaveLength(26);
+    expect(CARDS.filter((c) => c.rarity === 'R')).toHaveLength(61);
+    expect(CARDS.filter((c) => c.rarity === 'SR')).toHaveLength(51);
+    expect(CARDS.filter((c) => c.rarity === 'UR')).toHaveLength(27);
 
     for (const id of EXP4_IDS) {
       const def = CARD_MAP[id];
@@ -138,11 +139,11 @@ describe('扩池批次（2 中立解牌 + 四色各 4 通用）：规格与卡�
     }
     expect(CARD_MAP.neutral_retire_order.scope).toBe('neutral');
     expect(CARD_MAP.neutral_temp_exit.scope).toBe('neutral');
-    expect(cardsForHero('hero_nagisa')).toHaveLength(84);
-    expect(cardsForHero('hero_rinne')).toHaveLength(84);
-    expect(cardsForHero('hero_mio')).toHaveLength(78);
-    expect(cardsForHero('hero_kihou')).toHaveLength(84);
-    expect(cardsForHero('hero_akane')).toHaveLength(77);
+    expect(cardsForHero('hero_nagisa')).toHaveLength(87);
+    expect(cardsForHero('hero_rinne')).toHaveLength(89);
+    expect(cardsForHero('hero_mio')).toHaveLength(85);
+    expect(cardsForHero('hero_kihou')).toHaveLength(88);
+    expect(cardsForHero('hero_akane')).toHaveLength(84);
   });
 
   it('UR KEY 限强：渴求与旧事与海风均为 UR KEY，构筑同名限 1 张（放 2 张校验不通过）', () => {
@@ -164,9 +165,9 @@ describe('扩池批次（2 中立解牌 + 四色各 4 通用）：规格与卡�
       expect(bad.ok).toBe(false);
       expect(bad.errors.join(' ')).toContain('最多带 1 张');
     }
-    expect(CARDS.filter((c) => c.rarity === 'SR')).toHaveLength(46);
-    expect(CARDS.filter((c) => c.rarity === 'UR')).toHaveLength(26);
-    expect(CARDS.filter((c) => c.rarity === 'SR' || c.rarity === 'UR')).toHaveLength(72);
+    expect(CARDS.filter((c) => c.rarity === 'SR')).toHaveLength(51);
+    expect(CARDS.filter((c) => c.rarity === 'UR')).toHaveLength(27);
+    expect(CARDS.filter((c) => c.rarity === 'SR' || c.rarity === 'UR')).toHaveLength(78);
   });
 
   it('词条自动标注：速演、发动、谢幕、KEY 等文本与字段一致', () => {
@@ -279,21 +280,31 @@ describe('桃色通用扩充（喝彩标记 marks 与节目喝彩指示物 cheer
     expect(s2.players[0].hand).toHaveLength(0); // 没归零不抽牌
   });
 
-  it('荧光花海：指示物不足 2 不可施放；移除合计 2 个指示物换全场本回合 +400 并抽 1 张', () => {
+  it('荧光花海：己方无角色不可施放；选 1 个己方角色获得（标记+指示物合计）×200 攻与临时迷人，下回合移除', () => {
     let s0 = blank();
-    s0.players[0].programs[0] = { ...inst(s0, 'red_counter_stage'), cheerCounters: 1 };
+    s0.players[0].programs[0] = { ...inst(s0, 'red_counter_stage'), cheerCounters: 5 };
     const c0 = addHand(s0, 'red_counter_bloom');
     expect(getSpellCastError(s0, c0.uid)).toBeTruthy();
 
     let s = blank();
-    s.players[0].programs[0] = { ...inst(s, 'red_counter_stage'), cheerCounters: 1 };
-    s.players[0].programs[1] = { ...inst(s, 'red_counter_stage'), cheerCounters: 3 };
-    putUnit(s, 0, 0, 'white_trainee_rin');
+    s.players[0].programs[0] = { ...inst(s, 'red_counter_stage'), cheerCounters: 2 };
+    const a = putUnit(s, 0, 0, 'white_trainee_rin', { marks: 1 });
+    const b = putUnit(s, 0, 1, 'white_trainee_rin', { marks: 2 });
+    const baseAtkB = atkOf(b);
     s = castInstant(s, 'red_counter_bloom');
-    expect(s.players[0].programs[0]!.cheerCounters).toBe(0);
-    expect(s.players[0].programs[1]!.cheerCounters).toBe(2); // 1+3=4 个扣掉 2 个剩 2 个
-    expect(s.players[0].units[0]!.tempAtk).toBe(400); // 本回合 temp +400
-    expect(s.players[0].hand).toHaveLength(1); // 抽 1 张
+    expect(s.pending?.candidates).toEqual(expect.arrayContaining([a.uid, b.uid]));
+    s = expectOk(s, { type: 'RESOLVE_PENDING', uid: b.uid });
+    expect(s.pending).toBeNull();
+    expect(s.players[0].programs[0]!.cheerCounters).toBe(2);
+    expect(s.players[0].units[1]!.tempAtk).toBe(1000);
+    expect(atkOf(s.players[0].units[1]!)).toBe(baseAtkB + 200 + 1000); // 另含 2 个指示物经 syncCheerBuffs 补上的 +200 常驻攻
+    expect(s.players[0].units[1]!.keywords).toContain('charm');
+    expect(s.players[0].units[0]!.tempAtk).toBe(0);
+    expect(s.players[0].units[0]!.keywords).not.toContain('charm');
+
+    s = expectOk(s, { type: 'END_TURN' });
+    expect(s.players[0].units[1]!.tempAtk).toBe(0);
+    expect(s.players[0].units[1]!.keywords).not.toContain('charm');
   });
 
   it('指挥家·梨绪（SR 发动）：摘角色 1 标记转为节目 1 指示物；指示物总数达 4 额外抽 1；无节目改抽 1', () => {
@@ -371,10 +382,13 @@ describe('橙色通用扩充（超模单卡与临时单位寿命管理）', () =
     expect(atkOf(s.players[0].units[0]!)).toBe(2000);
   });
 
-  it('超频主唱·煌：登场召聚光伴舞替身挡刀；发动吃掉另 1 个角色换 +1500 与额外攻击（可连续两刀）', () => {
+  it('超频主唱·煌：交接 1、2000/2100，登场召聚光伴舞替身挡刀；发动吃掉另 1 个角色换 +1500 与额外攻击', () => {
     let s = blank();
+    const fodder = putUnit(s, 0, 2, 'white_trainee_rin');
     const c = addHand(s, 'yellow_overdrive_queen');
-    s = expectOk(s, { type: 'SUMMON', handUid: c.uid, slot: 0, position: 'attack' });
+    s = expectOk(s, { type: 'SUMMON', handUid: c.uid, slot: 0, position: 'attack', relayUids: [fodder.uid] });
+    expect(atkOf(s.players[0].units[0]!)).toBe(2000);
+    expect(defOf(s.players[0].units[0]!)).toBe(2100);
     const tokens = s.players[0].units.filter((u) => u && u.isToken);
     expect(tokens).toHaveLength(1);
     const tok = tokens[0]!;
@@ -403,15 +417,27 @@ describe('橙色通用扩充（超模单卡与临时单位寿命管理）', () =
 // ───────────────────────── 苍：法术配合 × 效果伤害 ─────────────────────────
 
 describe('苍色通用扩充（法术连锁与效果伤害烧血）', () => {
-  it('苍蓝脉冲：第 1 张扣对方 400；同回合第 2 张触发连击扣 800 并抽 1 张', () => {
+  it('苍蓝脉冲：基础扣 200；作为本回合自己打出的第 2、3、5 张牌时扣 500 并抽 1', () => {
     let s = blank();
     s = castInstant(s, 'blue_spell_pulse');
-    expect(s.players[1].aura).toBe(MAX_AURA - 400);
+    expect(s.players[1].aura).toBe(MAX_AURA - 200);
     expect(s.players[0].hand).toHaveLength(0);
 
     s = castInstant(s, 'blue_spell_pulse');
-    expect(s.players[1].aura).toBe(MAX_AURA - 1200); // 400 + 800
-    expect(s.players[0].hand).toHaveLength(1); // 连击抽 1
+    expect(s.players[1].aura).toBe(MAX_AURA - 700);
+    expect(s.players[0].hand).toHaveLength(1);
+
+    s = castInstant(s, 'blue_spell_pulse');
+    expect(s.players[1].aura).toBe(MAX_AURA - 1200);
+    expect(s.players[0].hand).toHaveLength(2);
+
+    s = castInstant(s, 'blue_spell_pulse');
+    expect(s.players[1].aura).toBe(MAX_AURA - 1400);
+    expect(s.players[0].hand).toHaveLength(2); // 第 4 张不抽牌：手牌净数不变
+
+    s = castInstant(s, 'blue_spell_pulse');
+    expect(s.players[1].aura).toBe(MAX_AURA - 1900);
+    expect(s.players[0].hand).toHaveLength(3); // 第 5 张打出 1 张又抽回 1 张，在 2 张基础上 +1
   });
 
   it('咏唱者·涟：每使用 1 张即兴法术结算后额外对对方造成 200 效果伤害（2 个涟叠 400）', () => {
@@ -442,15 +468,15 @@ describe('苍色通用扩充（法术连锁与效果伤害烧血）', () => {
     expect(s2.players[0].hand).toHaveLength(1);
   });
 
-  it('苍蓝轰鸣：扣对方「400 × 本回合已使用即兴法术数」气场（第 1 张 400，第 4 张 1600）', () => {
+  it('苍蓝轰鸣：扣对方「300 × 本回合已使用即兴法术种类数」气场（同名只算一种，含本张）', () => {
     let s1 = blank();
     s1 = castInstant(s1, 'blue_arcane_burst');
-    expect(s1.players[1].aura).toBe(MAX_AURA - 400);
+    expect(s1.players[1].aura).toBe(MAX_AURA - 300);
 
     let s4 = blank();
-    s4.players[0].spellsCastThisTurn = 3; // 本回合已用 3 张，这张是第 4 张
+    s4.players[0].instantIdsThisTurn = ['blue_rain_blade', 'blue_rain_blade', 'blue_tide_siphon'];
     s4 = castInstant(s4, 'blue_arcane_burst');
-    expect(s4.players[1].aura).toBe(MAX_AURA - 1600);
+    expect(s4.players[1].aura).toBe(MAX_AURA - 900);
   });
 });
 

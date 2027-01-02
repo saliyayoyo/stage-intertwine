@@ -2198,6 +2198,16 @@ export function GameScreen({
                 onInspectCard={inspectFieldCard}
                 onLeave={() => setInspect(null)}
                 onOpenDetail={openFieldDetail}
+                activate={
+                  foeP.field && foeP.field.cardId === 'purple_mystery_duel_stage'
+                    ? {
+                        error: getActivateError(state, foeP.field.uid),
+                        onClick: () => {
+                          if (foeP.field) activateCard(foeP.field.uid);
+                        },
+                      }
+                    : undefined
+                }
               />
               <BackstageSlot
                 count={foeP.backstage.length}

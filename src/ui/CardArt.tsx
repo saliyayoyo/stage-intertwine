@@ -173,6 +173,16 @@ import neutralStageForeman from '../assets/cards/neutral_stage_foreman.jpg?inlin
 import neutralStarConductor from '../assets/cards/neutral_star_conductor.jpg?inline';
 import neutralRetireOrder from '../assets/cards/neutral_retire_order.jpg?inline';
 import neutralTempExit from '../assets/cards/neutral_temp_exit.jpg?inline';
+import yellowSrSacHeal from '../assets/cards/yellow_sr_sac_heal.jpg?inline';
+import yellowSrSacDef from '../assets/cards/yellow_sr_sac_def.jpg?inline';
+import blueRainBlade from '../assets/cards/blue_rain_blade.jpg?inline';
+import blueFrostRecoil from '../assets/cards/blue_frost_recoil.jpg?inline';
+import blueTideSiphon from '../assets/cards/blue_tide_siphon.jpg?inline';
+import blueRippleDraw from '../assets/cards/blue_ripple_draw.jpg?inline';
+import purpleMysteryDuelStage from '../assets/cards/purple_mystery_duel_stage.jpg?inline';
+import neutralGrantClearflow from '../assets/cards/neutral_grant_clearflow.jpg?inline';
+import neutralDestroyMaxAtk from '../assets/cards/neutral_destroy_max_atk.jpg?inline';
+import neutralDestroyMinAtk from '../assets/cards/neutral_destroy_min_atk.jpg?inline';
 /**
  * 自定义 / 预存卡图登记表（键为卡牌 id，与 `src/game/data.ts` 中的卡牌 id 一致）。
  * 后续新增时把素材（建议 16:9、宽约 960）放到 `src/assets/cards/` 并用 `?inline` 导入后
@@ -352,6 +362,16 @@ const CARD_ART_IMAGES: Record<string, string> = {
   neutral_star_conductor: neutralStarConductor,
   neutral_retire_order: neutralRetireOrder,
   neutral_temp_exit: neutralTempExit,
+  yellow_sr_sac_heal: yellowSrSacHeal,
+  yellow_sr_sac_def: yellowSrSacDef,
+  blue_rain_blade: blueRainBlade,
+  blue_frost_recoil: blueFrostRecoil,
+  blue_tide_siphon: blueTideSiphon,
+  blue_ripple_draw: blueRippleDraw,
+  purple_mystery_duel_stage: purpleMysteryDuelStage,
+  neutral_grant_clearflow: neutralGrantClearflow,
+  neutral_destroy_max_atk: neutralDestroyMaxAtk,
+  neutral_destroy_min_atk: neutralDestroyMinAtk,
 };
 
 /** 按卡牌名称兜底的卡图（衍生物 / 巡演特殊牌等 cardId 为空的 CardView）。 */

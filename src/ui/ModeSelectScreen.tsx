@@ -71,7 +71,7 @@ export function ModeSelectScreen({
         <div className="modes-heading">
           <span className="eyebrow">CHOOSE YOUR STAGE</span>
           <h1>选择模式</h1>
-          <p>共演与巡演共用 165 张双面卡牌，合演使用独立的 60 张卡池。</p>
+          <p>共演与巡演共用 175 张双面卡牌，合演使用独立的 60 张卡池。</p>
         </div>
 
         <div className="mobile-tabs modes-tabs" role="tablist" aria-label="模式分栏">
@@ -132,7 +132,7 @@ export function ModeSelectScreen({
                 <b>自选卡组</b>大厅内切换英雄与多套卡组，或随时进入构筑调整
               </li>
               <li>
-                <b>核心机制</b>攻守表示、聚光 / 速演 / 迷人、交接与谢幕；165 张双面卡池
+                <b>核心机制</b>攻守表示、聚光 / 速演 / 迷人、交接与谢幕；175 张双面卡池
               </li>
             </ul>
 
@@ -244,7 +244,7 @@ export function ModeSelectScreen({
             </p>
             <ul className="mode-card__features">
               <li>
-                <b>一卡两面</b>165 张卡各自拥有独立的巡演面效果 / 数值 / 演出类型，与共演面只读对照
+                <b>一卡两面</b>175 张卡各自拥有独立的巡演面效果 / 数值 / 演出类型，与共演面只读对照
               </li>
               <li>
                 <b>日程与构筑</b>3 幕 × 7 列分叉日程、2 次排练 / 1 次加演 / 1 次外景 / 休整事务所，9–12 场演出
@@ -292,7 +292,7 @@ export function ModeSelectScreen({
                   <b>4</b>位 Center
                 </li>
                 <li>
-                  <b>165</b>张巡演面
+                  <b>175</b>张巡演面
                 </li>
               </ul>
             </div>

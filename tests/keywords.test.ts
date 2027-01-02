@@ -59,6 +59,7 @@ describe('规则词条表与卡牌详情词条标注', () => {
       pierce: '破防',
       charm: '迷人',
       flash: '快闪',
+      clearflow: '清透',
     });
     expect(TERM_LABELS).toEqual({ marks: '喝彩标记', mood: '高扬' });
     expect(glossaryDesc(GLOSSARY_MAP.haste, 'duel')).toContain('不能直接攻击对方英雄');

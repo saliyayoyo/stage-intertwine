@@ -37,7 +37,7 @@ var HAND_LIMIT = 9;
 var DECK_SIZE = 40;
 var FIELD_UNIT_SLOTS = 4;
 var PROGRAM_SLOTS = 4;
-var MAX_MARKS = 2;
+var MAX_MARKS = 3;
 var PLAYER_LABEL = ["\u5148\u624B", "\u540E\u624B"];
 var UNSETTLED_WEATHER_MEMBERS = ["\u795E\u5BAB\u5BFA\u5176\u65B9", "\u5929\u9699\u51DB\u97F3", "\u548C\u6CC9\u6E1A"];
 var UNIT_META = {
@@ -56,7 +56,7 @@ var CARDS = [
     rarity: "R",
     atk: 1e3,
     def: 1e3,
-    text: "\u767B\u573A\uFF1A\u7ED9 1 \u4E2A\u53CB\u65B9\u89D2\u8272\u653E\u7F6E 1 \u679A\u559D\u5F69\u6807\u8BB0\uFF08\u6BCF\u679A +500 \u821E\u53F0\u80FD\u529B\uFF0C\u6700\u591A 2 \u679A\uFF09\u3002",
+    text: "\u767B\u573A\uFF1A\u7ED9 1 \u4E2A\u53CB\u65B9\u89D2\u8272\u653E\u7F6E 1 \u679A\u559D\u5F69\u6807\u8BB0\uFF08\u6BCF\u679A +500 \u821E\u53F0\u80FD\u529B\uFF0C\u6700\u591A 3 \u679A\uFF09\u3002",
     flavor: "\u8981\u628A\u5FC3\u610F\uFF0C\u5531\u5230\u6700\u540E\u4E00\u6392\uFF01",
     icon: "\u2661"
   },
@@ -91,7 +91,7 @@ var CARDS = [
     scope: "color",
     type: "instant",
     rarity: "N",
-    text: "\u6C14\u573A\u56DE\u590D 1000 \u70B9\uFF0C\u5E76\u7ED9 1 \u4E2A\u53CB\u65B9\u89D2\u8272\u653E\u7F6E 1 \u679A\u559D\u5F69\u6807\u8BB0\uFF08\u6700\u591A 2 \u679A\uFF09\u3002",
+    text: "\u6C14\u573A\u56DE\u590D 1000 \u70B9\uFF0C\u5E76\u7ED9 1 \u4E2A\u53CB\u65B9\u89D2\u8272\u653E\u7F6E 1 \u679A\u559D\u5F69\u6807\u8BB0\uFF08\u6700\u591A 3 \u679A\uFF09\u3002",
     flavor: "\u8FD9\u4EFD\u5FC3\u610F\uFF0C\u8BF7\u4E00\u5B9A\u6536\u4E0B\u3002",
     icon: "\u2665"
   },
@@ -106,7 +106,7 @@ var CARDS = [
     relay: 1,
     atk: 2e3,
     def: 1500,
-    text: "\u767B\u573A\uFF1A\u7ED9\u5176\u4ED6\u53CB\u65B9\u89D2\u8272\u5404\u653E\u7F6E 1 \u679A\u559D\u5F69\u6807\u8BB0\uFF08\u4E0D\u8D85\u8FC7 2 \u679A\uFF09\u3002",
+    text: "\u767B\u573A\uFF1A\u7ED9\u5176\u4ED6\u53CB\u65B9\u89D2\u8272\u5404\u653E\u7F6E 1 \u679A\u559D\u5F69\u6807\u8BB0\uFF08\u4E0D\u8D85\u8FC7 3 \u679A\uFF09\u3002",
     flavor: "\u7AD9\u5230\u6700\u4E2D\u95F4\uFF0C\u5C31\u4E0D\u80FD\u8BA9\u4EFB\u4F55\u4EBA\u5931\u671B\u3002",
     icon: "\u2727"
   },
@@ -265,10 +265,10 @@ var CARDS = [
     type: "character",
     rarity: "SR",
     key: true,
-    relay: 1,
+    relay: 2,
     atk: 1500,
     def: 2e3,
-    text: "\u767B\u573A\uFF1A\u7834\u574F 1 \u4E2A\u654C\u65B9\u5B88\u5907\u8868\u793A\u89D2\u8272\u3002",
+    text: "\u4EA4\u63A5 2\u3002\u767B\u573A\uFF1A\u5206\u522B\u7834\u574F\u5BF9\u65B9\u573A\u4E0A\u821E\u53F0\u80FD\u529B\u6700\u9AD8\u548C\u821E\u53F0\u7ECF\u9A8C\u6700\u9AD8\u7684\u89D2\u8272\uFF08\u82E5\u4E3A\u540C\u4E00\u89D2\u8272\uFF0C\u53EA\u7834\u574F\u5176 1 \u4E2A\uFF09\u3002",
     flavor: "\u8C22\u5E55\u4E0D\u662F\u7ED3\u675F\uFF0C\u662F\u4E0B\u4E00\u573A\u602A\u6F14\u7684\u5F00\u573A\u3002",
     icon: "\u263D"
   },
@@ -518,7 +518,7 @@ var CARDS = [
     scope: "color",
     type: "program",
     rarity: "R",
-    text: "\u4F60\u7684\u56DE\u5408\u7ED3\u675F\u65F6\uFF1A\u82E5\u4F60\u6709\u5E26 2 \u679A\u559D\u5F69\u6807\u8BB0\u7684\u89D2\u8272\uFF0C\u62BD 1 \u5F20\u724C\u3002",
+    text: "\u4F60\u7684\u56DE\u5408\u7ED3\u675F\u65F6\uFF1A\u82E5\u4F60\u6709\u5E26 2 \u679A\u559D\u5F69\u6807\u8BB0\u7684\u89D2\u8272\uFF0C\u62BD 1 \u5F20\u724C\u5E76\u4E3A\u8FD9\u5F20\u5361\u653E\u7F6E 1 \u4E2A\u559D\u5F69\u6307\u793A\u7269\u3002",
     flavor: "\u6BCF\u4E00\u6839\u5F69\u5E26\uFF0C\u90FD\u7CFB\u7740\u4E00\u53E5\u6CA1\u8BF4\u51FA\u53E3\u7684\u52A0\u6CB9\u3002",
     icon: "\u2727"
   },
@@ -532,7 +532,7 @@ var CARDS = [
     rarity: "R",
     atk: 1500,
     def: 1e3,
-    text: "\u767B\u573A\uFF1A\u7ED9\u81EA\u5DF1\u653E\u7F6E 1 \u679A\u559D\u5F69\u6807\u8BB0\uFF08\u6BCF\u540D\u89D2\u8272\u6700\u591A 2 \u679A\uFF09\u3002",
+    text: "\u767B\u573A\uFF1A\u7ED9\u81EA\u5DF1\u653E\u7F6E 1 \u679A\u559D\u5F69\u6807\u8BB0\uFF08\u6BCF\u540D\u89D2\u8272\u6700\u591A 3 \u679A\uFF09\u3002",
     flavor: "\u201C\u805A\u5149\u706F\u53EA\u6253\u5728\u6211\u4E00\u4E2A\u4EBA\u8EAB\u4E0A\u2026\u2026\u90A3\u4E5F\u4E0D\u80FD\u8F93\uFF01\u201D",
     icon: "\u2661"
   },
@@ -601,7 +601,7 @@ var CARDS = [
     scope: "color",
     type: "instant",
     rarity: "R",
-    text: "\u79FB\u9664\u5DF1\u65B9\u573A\u4E0A\u5408\u8BA1 2 \u4E2A\u559D\u5F69\u6307\u793A\u7269\uFF08\u4E0D\u8DB3 2 \u4E2A\u4E0D\u80FD\u65BD\u653E\uFF09\uFF1A\u672C\u56DE\u5408\u5DF1\u65B9\u573A\u4E0A\u6240\u6709\u89D2\u8272\u821E\u53F0\u80FD\u529B +400\uFF0C\u5E76\u62BD 1 \u5F20\u724C\u3002",
+    text: "\u9009\u62E9\u81EA\u5DF1\u573A\u4E0A 1 \u4E2A\u89D2\u8272\uFF0C\u4F7F\u5176\u76F4\u5230\u56DE\u5408\u7ED3\u675F\u83B7\u5F97\u7B49\u540C\u4E8E\u4F60\u573A\u4E0A\u559D\u5F69\u6807\u8BB0\u4E0E\u559D\u5F69\u6307\u793A\u7269\u5408\u8BA1\u6570\u91CF \xD7 200 \u7684\u821E\u53F0\u80FD\u529B\uFF0C\u5E76\u76F4\u5230\u56DE\u5408\u7ED3\u675F\u83B7\u5F97\u8FF7\u4EBA\u3002",
     flavor: "\u79EF\u84C4\u4E86\u6574\u665A\u7684\u8367\u5149\u8272\u6D6A\uFF0C\u5728\u8FD9\u4E00\u5C0F\u8282\u4E00\u9F50\u76DB\u653E\u3002",
     icon: "\u2740"
   },
@@ -675,11 +675,11 @@ var CARDS = [
     key: true,
     relay: 3,
     relayCheerSubstitute: true,
-    maxMarks: 4,
+    maxMarks: 5,
     keywords: ["charm"],
     atk: 3e3,
     def: 3e3,
-    text: "\u8FF7\u4EBA\u3002\u4EA4\u63A5 3\uFF08\u4E5F\u53EF\u4EE5\u5C06 2 \u679A\u559D\u5F69\u6807\u8BB0\u6216\u559D\u5F69\u6307\u793A\u7269\u5F53\u4F5C 1 \u4E2A\u4EA4\u63A5\u7D20\u6750\u4F7F\u7528\uFF09\u3002\u8FD9\u5F20\u5361\u53EF\u4EE5\u88AB\u653E\u7F6E\u6700\u591A 4 \u4E2A\u559D\u5F69\u6807\u8BB0\u3002",
+    text: "\u8FF7\u4EBA\u3002\u4EA4\u63A5 3\uFF08\u4E5F\u53EF\u4EE5\u5C06 2 \u679A\u559D\u5F69\u6807\u8BB0\u6216\u559D\u5F69\u6307\u793A\u7269\u5F53\u4F5C 1 \u4E2A\u4EA4\u63A5\u7D20\u6750\u4F7F\u7528\uFF09\u3002\u8FD9\u5F20\u5361\u53EF\u4EE5\u88AB\u653E\u7F6E\u6700\u591A 5 \u4E2A\u559D\u5F69\u6807\u8BB0\u3002",
     flavor: "\u201C\u706F\u5149\u6C89\u5165\u6C34\u5E95\uFF0C\u559D\u5F69\u5374\u6D6E\u4E0A\u6765\u2014\u2014\u8FD9\u4E00\u6B21\uFF0C\u6362\u6211\u6765\u56DE\u5E94\u5927\u5BB6\u3002\u201D",
     icon: "\u2756"
   },
@@ -814,7 +814,7 @@ var CARDS = [
     scope: "color",
     type: "field",
     rarity: "SR",
-    text: "\u4F60\u7684\u901F\u6F14\u89D2\u8272\u653B\u51FB\u65F6\uFF0C\u672C\u56DE\u5408\u5176\u821E\u53F0\u80FD\u529B +500\uFF08\u6BCF\u56DE\u5408 1 \u6B21\uFF09\u3002",
+    text: "\u53CC\u65B9\u573A\u4E0A\u7684\u901F\u6F14\u6216\u5FEB\u95EA\u89D2\u8272\u653B\u51FB\u65F6\uFF0C\u8BE5\u89D2\u8272\u672C\u56DE\u5408\u821E\u53F0\u80FD\u529B +1000\u3002",
     flavor: "\u53EA\u8981\u5979\u7AD9\u4E0A\u53BB\uFF0C\u6574\u4E2A\u4F1A\u573A\u7684\u8282\u62CD\u90FD\u4F1A\u8DDF\u7740\u5979\u8D70\u3002",
     icon: "\u2600"
   },
@@ -840,7 +840,7 @@ var CARDS = [
     scope: "color",
     type: "instant",
     rarity: "R",
-    text: "\u5728\u5DF1\u65B9\u7A7A\u7684\u89D2\u8272\u4F4D\u53EC\u5524\u6700\u591A 2 \u4E2A\u300C\u4F34\u821E\u66FF\u8EAB\u300D\u4E34\u65F6\u5355\u4F4D\uFF08\u5404 1500/500\uFF0C\u901F\u6F14\uFF0C\u653B\u51FB\u8868\u793A\u767B\u573A\uFF1B\u5B83\u4EEC\u5728\u4F60\u7684\u4E0B\u4E2A\u56DE\u5408\u7ED3\u675F\u65F6\u9000\u573A\u6D88\u5931\uFF0C\u975E\u7834\u574F\uFF09\u3002",
+    text: "\u5728\u5DF1\u65B9\u7A7A\u7684\u89D2\u8272\u4F4D\u53EC\u5524 1 \u4E2A\u300C\u4F34\u821E\u66FF\u8EAB\u300D\u4E34\u65F6\u5355\u4F4D\uFF081500/500\uFF0C\u901F\u6F14\uFF0C\u653B\u51FB\u8868\u793A\u767B\u573A\uFF0C\u5728\u4F60\u7684\u4E0B\u4E2A\u56DE\u5408\u7ED3\u675F\u65F6\u9000\u573A\u6D88\u5931\uFF0C\u975E\u7834\u574F\uFF09\uFF1B\u82E5\u53EC\u5524\u540E\u4F60\u573A\u4E0A\u4EC5\u6709\u8FD9 1 \u4E2A\u5355\u4F4D\uFF0C\u518D\u53EC\u5524 1 \u4E2A\u3002",
     flavor: "\u201C\u5C3D\u7BA1\u4E0A\u53F0\uFF01\u524D\u6392\u52A8\u4F5C\u66FF\u4F60\u4EEC\u6392\u597D\u4E86\uFF01\u201D",
     icon: "\u266F"
   },
@@ -864,12 +864,36 @@ var CARDS = [
     scope: "color",
     type: "character",
     rarity: "SR",
+    relay: 1,
     activate: true,
-    atk: 1600,
-    def: 1700,
-    text: "\u767B\u573A\uFF1A\u5728\u5DF1\u65B9\u7A7A\u7684\u89D2\u8272\u4F4D\u53EC\u5524 1 \u4E2A 500/800\u300C\u4F34\u821E\u66FF\u8EAB\u300D\u4E34\u65F6\u5355\u4F4D\uFF08\u805A\u5149\u3001\u5B88\u5907\u8868\u793A\uFF0C\u5728\u4F60\u7684\u4E0B\u4E2A\u56DE\u5408\u7ED3\u675F\u65F6\u9000\u573A\u6D88\u5931\uFF09\u3002\u53D1\u52A8\uFF1A\u5C06\u5DF1\u65B9\u573A\u4E0A\u53E6 1 \u4E2A\u89D2\u8272\u9001\u5165\u540E\u53F0\uFF08\u975E\u7834\u574F\uFF0C\u4E0D\u89E6\u53D1\u8C22\u5E55\uFF09\uFF0C\u672C\u56DE\u5408\u6B64\u5361\u821E\u53F0\u80FD\u529B +1500 \u5E76\u53EF\u989D\u5916\u653B\u51FB 1 \u6B21\u3002",
+    atk: 2e3,
+    def: 2100,
+    text: "\u4EA4\u63A5 1\u3002\u767B\u573A\uFF1A\u5728\u5DF1\u65B9\u7A7A\u7684\u89D2\u8272\u4F4D\u53EC\u5524 1 \u4E2A 500/800\u300C\u4F34\u821E\u66FF\u8EAB\u300D\u4E34\u65F6\u5355\u4F4D\uFF08\u805A\u5149\u3001\u5B88\u5907\u8868\u793A\uFF0C\u5728\u4F60\u7684\u4E0B\u4E2A\u56DE\u5408\u7ED3\u675F\u65F6\u9000\u573A\u6D88\u5931\uFF09\u3002\u53D1\u52A8\uFF1A\u5C06\u5DF1\u65B9\u573A\u4E0A\u53E6 1 \u4E2A\u89D2\u8272\u9001\u5165\u540E\u53F0\uFF08\u975E\u7834\u574F\uFF0C\u4E0D\u89E6\u53D1\u8C22\u5E55\uFF09\uFF0C\u672C\u56DE\u5408\u6B64\u5361\u821E\u53F0\u80FD\u529B +1500 \u5E76\u53EF\u989D\u5916\u653B\u51FB 1 \u6B21\u3002",
     flavor: "\u201C\u628A\u706F\u5149\u518D\u63A8\u9AD8\u4E24\u6863\u2014\u2014\u6211\u7684\u5C0F\u5B87\u5B99\u8FD8\u8FDC\u8FDC\u6CA1\u6709\u5230\u6781\u9650\uFF01\u201D",
     icon: "\u272A"
+  },
+  // ───────────── 橙 通用再扩充：献祭换气场与团队舞台经验（2 张 SR） ─────────────
+  {
+    id: "yellow_sr_sac_heal",
+    name: "\u6FC0\u6602\u5171\u9E23",
+    color: "yellow",
+    scope: "color",
+    type: "instant",
+    rarity: "SR",
+    text: "\u5C06\u81EA\u5DF1\u573A\u4E0A 1 \u4E2A\u89D2\u8272\u9001\u5165\u540E\u53F0\uFF08\u975E\u7834\u574F\uFF0C\u4E0D\u89E6\u53D1\u8C22\u5E55\uFF09\uFF0C\u4E3A\u5DF1\u65B9\u5076\u50CF\u6062\u590D\u7B49\u540C\u4E8E\u5176\u539F\u672C\u821E\u53F0\u80FD\u529B\u6570\u503C\u7684\u6C14\u573A\uFF08\u4E0D\u8D85\u8FC7\u4E0A\u9650\uFF1B\u539F\u672C\u6570\u503C\u53D6\u5361\u7247\u5B9A\u4E49\u6570\u503C\uFF0C\u4E0D\u542B\u52A0\u6210\uFF09\u3002",
+    flavor: "\u628A\u79EF\u84C4\u5728\u55D3\u5B50\u91CC\u7684\u70ED\u5EA6\uFF0C\u5168\u90E8\u4EA4\u8FD8\u7ED9\u821E\u53F0\u4E0B\u7684\u4EBA\u3002",
+    icon: "\u266A"
+  },
+  {
+    id: "yellow_sr_sac_def",
+    name: "\u540C\u9891\u5171\u632F",
+    color: "yellow",
+    scope: "color",
+    type: "instant",
+    rarity: "SR",
+    text: "\u5C06\u81EA\u5DF1\u573A\u4E0A 1 \u4E2A\u89D2\u8272\u9001\u5165\u540E\u53F0\uFF08\u975E\u7834\u574F\uFF0C\u4E0D\u89E6\u53D1\u8C22\u5E55\uFF09\uFF0C\u5DF1\u65B9\u573A\u4E0A\u6240\u6709\u89D2\u8272\u7684\u821E\u53F0\u7ECF\u9A8C\u589E\u52A0\u7B49\u540C\u4E8E\u5176\u539F\u672C\u821E\u53F0\u80FD\u529B\u4E00\u534A\uFF08\u5411\u4E0B\u53D6\u6574\uFF09\u7684\u6570\u503C\uFF08\u6C38\u4E45\u52A0\u6210\uFF1B\u539F\u672C\u6570\u503C\u53D6\u5361\u7247\u5B9A\u4E49\u6570\u503C\uFF0C\u4E0D\u542B\u52A0\u6210\uFF09\u3002",
+    flavor: "\u4E00\u4E2A\u4EBA\u9000\u540E\u534A\u6B65\uFF0C\u6574\u652F\u961F\u4F0D\u7684\u8282\u62CD\u53CD\u800C\u66F4\u7A33\u4E86\u3002",
+    icon: "\u266B"
   },
   // ───────────── 苍 通用（3） ─────────────
   {
@@ -964,7 +988,7 @@ var CARDS = [
     scope: "color",
     type: "instant",
     rarity: "N",
-    text: "\u51CF\u5C11\u5BF9\u65B9\u5076\u50CF 400 \u70B9\u6C14\u573A\u3002\u82E5\u8FD9\u662F\u4F60\u672C\u56DE\u5408\u4F7F\u7528\u7684\u7B2C 2 \u5F20\u6216\u4EE5\u4E0A\u7684\u5373\u5174\u6CD5\u672F\uFF0C\u6539\u4E3A\u51CF\u5C11 800 \u70B9\u6C14\u573A\u5E76\u62BD 1 \u5F20\u724C\u3002",
+    text: "\u51CF\u5C11\u5BF9\u65B9 200 \u70B9\u6C14\u573A\u3002\u82E5\u8FD9\u5F20\u724C\u662F\u4F60\u672C\u56DE\u5408\u81EA\u5DF1\u6253\u51FA\u7684\u7B2C 2\u30013 \u6216 5 \u5F20\u724C\uFF0C\u6539\u4E3A\u51CF\u5C11\u5BF9\u65B9 500 \u70B9\u6C14\u573A\u5E76\u62BD 1 \u5F20\u724C\u3002",
     flavor: "\u7B2C\u4E00\u9053\u58F0\u6CE2\u8BD5\u63A2\u6C34\u9762\uFF0C\u7B2C\u4E8C\u9053\u4FBF\u4F1A\u6FC0\u8D77\u56DE\u54CD\u3002",
     icon: "\u2248"
   },
@@ -999,9 +1023,54 @@ var CARDS = [
     scope: "color",
     type: "instant",
     rarity: "SR",
-    text: "\u51CF\u5C11\u5BF9\u65B9\u5076\u50CF\u300C400 \xD7 \u4F60\u672C\u56DE\u5408\u4F7F\u7528\u8FC7\u7684\u5373\u5174\u6CD5\u672F\u6570\u91CF\u300D\u70B9\u6C14\u573A\uFF08\u5305\u542B\u521A\u65BD\u653E\u7684\u8FD9\u5F20\u5361\uFF09\u3002",
+    text: "\u51CF\u5C11\u5BF9\u65B9\u5076\u50CF\u300C300 \xD7 \u4F60\u672C\u56DE\u5408\u4F7F\u7528\u8FC7\u7684\u5373\u5174\u6CD5\u672F\u79CD\u7C7B\u6570\uFF08\u540C\u540D\u53EA\u8BA1 1 \u5F20\uFF0C\u542B\u521A\u65BD\u653E\u7684\u8FD9\u5F20\uFF09\u300D\u70B9\u6C14\u573A\u3002",
     flavor: "\u6240\u6709\u94FA\u57AB\u8FC7\u7684\u4E50\u53E5\uFF0C\u90FD\u53EA\u4E3A\u6700\u540E\u8FD9\u4E00\u58F0\u8F70\u9E23\u3002",
     icon: "\u25C9"
+  },
+  // ───────────── 苍 通用再扩充：效果伤害 4 张 R ─────────────
+  {
+    id: "blue_rain_blade",
+    name: "\u51B7\u96E8\u950B\u5203",
+    color: "blue",
+    scope: "color",
+    type: "instant",
+    rarity: "R",
+    text: "\u51CF\u5C11\u5BF9\u65B9 300 \u70B9\u6C14\u573A\u3002",
+    flavor: "\u51B7\u96E8\u843D\u5728\u80A9\u5934\uFF0C\u50CF\u5200\u950B\u4E00\u6837\u6E05\u9192\u3002",
+    icon: "\u2744"
+  },
+  {
+    id: "blue_frost_recoil",
+    name: "\u5BD2\u971C\u53CD\u9707",
+    color: "blue",
+    scope: "color",
+    type: "instant",
+    rarity: "R",
+    text: "\u51CF\u5C11\u5BF9\u65B9 400 \u70B9\u6C14\u573A\u5E76\u4F7F\u81EA\u5DF1\u5931\u53BB 100 \u70B9\u6C14\u573A\u3002",
+    flavor: "\u9707\u788E\u51B0\u9762\u7684\u529B\u91CF\uFF0C\u4E5F\u4F1A\u9707\u75BC\u81EA\u5DF1\u7684\u624B\u8155\u3002",
+    icon: "\u25C7"
+  },
+  {
+    id: "blue_tide_siphon",
+    name: "\u6F6E\u606F\u56DE\u6D41",
+    color: "blue",
+    scope: "color",
+    type: "instant",
+    rarity: "R",
+    text: "\u51CF\u5C11\u5BF9\u65B9 200 \u70B9\u6C14\u573A\uFF0C\u4E3A\u5DF1\u65B9\u5076\u50CF\u56DE\u590D 200 \u70B9\u6C14\u573A\u3002",
+    flavor: "\u9000\u6F6E\u7684\u6D77\u6C34\u4F1A\u628A\u8D1D\u58F3\u9001\u56DE\u5CB8\u8FB9\u3002",
+    icon: "\u223D"
+  },
+  {
+    id: "blue_ripple_draw",
+    name: "\u6D9F\u6F2A\u4F59\u6CE2",
+    color: "blue",
+    scope: "color",
+    type: "instant",
+    rarity: "R",
+    text: "\u51CF\u5C11\u5BF9\u65B9 200 \u70B9\u6C14\u573A\u5E76\u62BD 1 \u5F20\u724C\u3002",
+    flavor: "\u6C34\u9762\u7684\u6D9F\u6F2A\u6563\u5F00\u65F6\uFF0C\u65B0\u7684\u7075\u611F\u4E5F\u8DDF\u7740\u6D6E\u4E86\u4E0A\u6765\u3002",
+    icon: "\u224B"
   },
   // ───────────── 苍 月城 澪 专属（8 张） ─────────────
   {
@@ -1164,7 +1233,7 @@ var CARDS = [
     scope: "color",
     type: "program",
     rarity: "R",
-    text: "\u4F60\u4EE5\u4EA4\u63A5\u767B\u573A\u89D2\u8272\u65F6\uFF0C\u62BD 1 \u5F20\u724C\u3002",
+    text: "\u5F53\u4F60\u672C\u56DE\u5408\u7B2C\u4E00\u6B21\u8FDB\u884C\u4EA4\u63A5\u540E\uFF0C\u672C\u56DE\u5408\u989D\u5916\u83B7\u5F97 1 \u6B21\u53EC\u5524\u89D2\u8272\u7684\u673A\u4F1A\u3002",
     flavor: "\u628A\u8BDD\u7B52\u9012\u51FA\u53BB\u7684\u90A3\u4E00\u523B\uFF0C\u6545\u4E8B\u8FD8\u5728\u7EE7\u7EED\u3002",
     icon: "\u266A"
   },
@@ -1263,6 +1332,20 @@ var CARDS = [
     text: "\u5931\u53BB 500 \u70B9\u6C14\u573A\uFF0C\u9009\u62E9\u4F60\u7684\u540E\u53F0\u4E2D 1 \u5F20\u975E KEY \u89D2\u8272\u5361\uFF0C\u5728\u5DF1\u65B9\u7A7A\u89D2\u8272\u4F4D\u4EE5\u5B88\u5907\u8868\u793A\u7279\u6B8A\u767B\u573A\uFF08\u4E0D\u5360\u7528\u5E38\u89C4\u767B\u573A\u6B21\u6570\uFF1B\u82E5\u5176\u5E26\u6709\u767B\u573A\u6548\u679C\u5219\u6B63\u5E38\u89E6\u53D1\uFF09\u3002",
     flavor: "\u201C\u89C2\u4F17\u558A\u5B89\u53EF\u7684\u58F0\u97F3\u8FD8\u6CA1\u505C\u2014\u2014\u628A\u521A\u624D\u9000\u573A\u7684\u5979\uFF0C\u518D\u8BF7\u56DE\u821E\u53F0\uFF01\u201D",
     icon: "\u2756"
+  },
+  // ───────────── 堇 通用再扩充：UR KEY 场地「双方可发动的骰子对决」（1 张） ─────────────
+  {
+    id: "purple_mystery_duel_stage",
+    name: "\u795E\u79D8\u5BF9\u51B3\u5F0F\u821E\u53F0",
+    color: "purple",
+    scope: "color",
+    type: "field",
+    rarity: "UR",
+    key: true,
+    activate: true,
+    text: "\u53CC\u65B9\u73A9\u5BB6\u5747\u53EF\u5728\u81EA\u5DF1\u7684\u56DE\u5408\u4F7F\u7528\u8FD9\u5F20\u5361\u7684\u53D1\u52A8\u6548\u679C\uFF08\u6BCF\u56DE\u5408\u9650 1 \u6B21\uFF09\u3002\u53D1\u52A8\uFF1A\u63B7 1 \u6B21\u9AB0\u5B50\u2014\u20141 \u548C 2 \u70B9\uFF1A\u53D1\u52A8\u65B9\u5931\u53BB 1000 \u70B9\u6C14\u573A\uFF1B3 \u548C 4 \u70B9\uFF1A\u53CC\u65B9\u5076\u50CF\u5404\u5931\u53BB 600 \u70B9\u6C14\u573A\uFF1B5 \u548C 6 \u70B9\uFF1A\u53D1\u52A8\u65B9\u7684\u5BF9\u624B\u5931\u53BB 1500 \u70B9\u6C14\u573A\u3002",
+    flavor: "\u5927\u5E55\u62C9\u5F00\u65F6\uFF0C\u6CA1\u4EBA\u77E5\u9053\u9AB0\u5B50\u4F1A\u505C\u5728\u54EA\u4E00\u9762\u3002",
+    icon: "\u2684"
   },
   // ───────────── 堇 神宫寺 其方 专属（8） ─────────────
   {
@@ -2045,6 +2128,40 @@ var CARDS = [
     flavor: "\u201C\u5148\u56DE\u5019\u573A\u5BA4\u8C03\u6574\u4E00\u4E0B\u72B6\u6001\uFF0C\u4E0B\u4E00\u66F2\u518D\u4ECE\u5BB9\u767B\u573A\u3002\u201D",
     icon: "\u21A9"
   },
+  // ───────────── 中立扩充：清透与定点除去 3 张 SR 即兴 ─────────────
+  {
+    id: "neutral_grant_clearflow",
+    name: "\u6F84\u97F3\u52A0\u6301",
+    color: "white",
+    scope: "neutral",
+    type: "instant",
+    rarity: "SR",
+    text: "\u9009\u62E9\u573A\u4E0A 1 \u4E2A\u89D2\u8272\uFF0C\u4F7F\u5176\u83B7\u5F97\u300C\u6E05\u900F\u300D\uFF08\u6301\u7EED\u81F3\u79BB\u573A\uFF09\u3002",
+    flavor: "\u6E05\u6F88\u900F\u4EAE\u7684\u9AD8\u97F3\u843D\u4E0B\u65F6\uFF0C\u518D\u539A\u91CD\u7684\u5E55\u5E03\u4E5F\u6321\u4E0D\u4F4F\u4E86\u3002",
+    icon: "\u2727"
+  },
+  {
+    id: "neutral_destroy_max_atk",
+    name: "\u7834\u5CF0\u5F3A\u97F3",
+    color: "white",
+    scope: "neutral",
+    type: "instant",
+    rarity: "SR",
+    text: "\u7834\u574F\u5BF9\u65B9\u573A\u4E0A\u821E\u53F0\u80FD\u529B\u6700\u9AD8\u7684 1 \u4E2A\u89D2\u8272\uFF08\u89E6\u53D1\u8C22\u5E55\uFF09\u3002",
+    flavor: "\u6700\u9AD8\u7684\u90A3\u9762\u65D7\uFF0C\u6700\u5148\u88AB\u98CE\u6298\u65AD\u3002",
+    icon: "\u26A1"
+  },
+  {
+    id: "neutral_destroy_min_atk",
+    name: "\u65AD\u5F26\u5F31\u97F3",
+    color: "white",
+    scope: "neutral",
+    type: "instant",
+    rarity: "SR",
+    text: "\u7834\u574F\u5BF9\u65B9\u573A\u4E0A\u821E\u53F0\u80FD\u529B\u6700\u4F4E\u7684 1 \u4E2A\u89D2\u8272\uFF08\u89E6\u53D1\u8C22\u5E55\uFF09\u3002",
+    flavor: "\u6700\u7EC6\u7684\u90A3\u6839\u5F26\uFF0C\u6700\u5148\u7EF7\u65AD\u3002",
+    icon: "\u2702"
+  },
   // ───────────── 苍 桐生茜 专属（8 张） ─────────────
   {
     id: "akane_memory_moonlight",
@@ -2480,7 +2597,14 @@ var GLOSSARY = [
     id: "marks",
     label: TERM_LABELS.marks,
     modes: ["duel", "tour"],
-    desc: "\u89D2\u8272\u8EAB\u4E0A\u7684\u6807\u8BB0\uFF1A\u6BCF\u679A\u4F7F\u8BE5\u89D2\u8272\u821E\u53F0\u80FD\u529B +500\uFF0C\u6BCF\u540D\u89D2\u8272\u6700\u591A 2 \u679A\uFF08\u300C\u6C34\u4E0B\u821E\u53F0-\u548C\u6CC9\u6E1A\u300D\u6700\u591A 4 \u679A\uFF09\uFF0C\u6C38\u4E45\u6709\u6548\uFF08\u4E0D\u4F1A\u968F\u56DE\u5408\u7ED3\u675F\u6E05\u9664\uFF09\u3002"
+    desc: "\u89D2\u8272\u8EAB\u4E0A\u7684\u6807\u8BB0\uFF1A\u6BCF\u679A\u4F7F\u8BE5\u89D2\u8272\u821E\u53F0\u80FD\u529B +500\uFF0C\u6BCF\u540D\u89D2\u8272\u9ED8\u8BA4\u6700\u591A 3 \u679A\uFF08\u300C\u6C34\u4E0B\u821E\u53F0-\u548C\u6CC9\u6E1A\u300D\u6700\u591A 5 \u679A\uFF09\uFF0C\u6C38\u4E45\u6709\u6548\uFF08\u4E0D\u4F1A\u968F\u56DE\u5408\u7ED3\u675F\u6E05\u9664\uFF09\u3002"
+  },
+  {
+    id: "clearflow",
+    label: "\u6E05\u900F",
+    modes: ["duel", "tour"],
+    desc: "\u5173\u952E\u8BCD\uFF1A\u5E26\u6709\u300C\u6E05\u900F\u300D\u7684\u89D2\u8272\u653B\u51FB\u5E76\u7834\u574F\u5B88\u5907\u8868\u793A\u7684\u89D2\u8272\u65F6\uFF0C\u4F7F\u5BF9\u65B9\u51CF\u5C11\u7B49\u540C\u4E8E\u300C\u8BE5\u653B\u51FB\u8005\u821E\u53F0\u80FD\u529B \u2212 \u88AB\u653B\u51FB\u89D2\u8272\u821E\u53F0\u7ECF\u9A8C\u300D\u5DEE\u503C\u7684\u6218\u6597\u4F24\u5BB3\uFF08\u5DEE\u503C \u22640 \u65F6\u4E0D\u6263\u51CF\uFF09\u3002",
+    tourDesc: "\u5173\u952E\u8BCD\uFF08\u5171\u6F14\u6218\u6597\u673A\u5236\uFF09\uFF1A\u5171\u6F14\u9762\u4E2D\uFF0C\u5E26\u300C\u6E05\u900F\u300D\u7684\u89D2\u8272\u653B\u51FB\u5E76\u7834\u574F\u5B88\u5907\u8868\u793A\u89D2\u8272\u65F6\uFF0C\u4EE5\u53CC\u65B9\u5DEE\u503C\u5BF9\u5BF9\u65B9\u9020\u6210\u6218\u6597\u4F24\u5BB3\uFF1B\u5DE1\u6F14\u9762\u6309\u8BE5\u5361\u72EC\u7ACB\u5DE1\u6F14\u9762\u6548\u679C\u7ED3\u7B97\u3002"
   },
   {
     id: "cheerCounter",
@@ -3173,6 +3297,9 @@ function beginTurn(state, player, first) {
   p.extraSummonsUsed = 0;
   p.instantCopyQueue = [];
   p.spellsCastThisTurn = 0;
+  p.cardsPlayedThisTurn = 0;
+  p.instantIdsThisTurn = [];
+  p.relaysThisTurn = 0;
   p.heroSkillUsed = false;
   p.fieldUsedThisTurn = false;
   for (const pi of [0, 1]) {
@@ -3182,6 +3309,11 @@ function beginTurn(state, player, first) {
       unit.positionChanged = false;
       unit.tempAtk = 0;
       unit.tempDef = 0;
+      if (unit.tempKeywords && unit.tempKeywords.length > 0) {
+        const tmp = unit.tempKeywords;
+        unit.keywords = unit.keywords.filter((k) => !tmp.includes(k));
+        unit.tempKeywords = void 0;
+      }
     }
   }
   addLog(
@@ -3526,7 +3658,7 @@ function instantUsable(state, player, cardId) {
       return friendly.some((u) => u.marks < maxMarksOf(u.cardId)) ? null : "\u6CA1\u6709\u53EF\u63A5\u6536\u559D\u5F69\u6807\u8BB0\u7684\u53CB\u65B9\u89D2\u8272";
     }
     case "red_counter_bloom":
-      return cheerCountersOf(state, player) >= 2 ? null : "\u5DF1\u65B9\u573A\u4E0A\u8282\u76EE\u7684\u559D\u5F69\u6307\u793A\u7269\u4E0D\u8DB3 2 \u4E2A";
+      return friendly.length > 0 ? null : "\u5DF1\u65B9\u573A\u4E0A\u6CA1\u6709\u89D2\u8272";
     case "yellow_temp_troupe":
       return findEmptySlot(p) >= 0 ? null : "\u89D2\u8272\u4F4D\u5DF2\u6EE1\uFF0C\u65E0\u6CD5\u53EC\u5524\u4E34\u65F6\u5355\u4F4D";
     case "purple_backstage_offer":
@@ -3537,6 +3669,14 @@ function instantUsable(state, player, cardId) {
       if (findEmptySlot(p) < 0) return "\u5DF1\u65B9\u573A\u4E0A\u6CA1\u6709\u7A7A\u7684\u89D2\u8272\u4F4D";
       if (p.aura <= 500) return "\u6C14\u573A\u4E0D\u8DB3\uFF08\u9700\u8981\u591A\u4E8E 500 \u70B9\u624D\u80FD\u652F\u4ED8 500 \u70B9\u4EE3\u4EF7\uFF09";
       return p.backstage.some((c) => CARD_MAP[c.cardId]?.type === "character" && !CARD_MAP[c.cardId]?.key) ? null : "\u540E\u53F0\u4E2D\u6CA1\u6709\u975E KEY \u7684\u89D2\u8272\u5361";
+    case "yellow_sr_sac_heal":
+    case "yellow_sr_sac_def":
+      return friendly.length > 0 ? null : "\u5DF1\u65B9\u573A\u4E0A\u6CA1\u6709\u53EF\u9001\u5165\u540E\u53F0\u7684\u89D2\u8272";
+    case "neutral_grant_clearflow":
+      return friendly.length + enemies.length > 0 ? null : "\u573A\u4E0A\u6CA1\u6709\u89D2\u8272";
+    case "neutral_destroy_max_atk":
+    case "neutral_destroy_min_atk":
+      return enemies.length > 0 ? null : "\u5BF9\u65B9\u573A\u4E0A\u6CA1\u6709\u89D2\u8272";
     default:
       return null;
   }
@@ -3600,6 +3740,7 @@ function handleSummon(state, action) {
     addLog(state, `\u989D\u5916\u767B\u573A\uFF1A\u672C\u56DE\u5408\u5DF2\u989D\u5916\u767B\u573A ${p.extraSummonsUsed} \u6B21`, "system");
   }
   p.normalSummonUsed = true;
+  p.cardsPlayedThisTurn = (p.cardsPlayedThisTurn ?? 0) + 1;
   if (relayCheerSubs > 0) {
     const used = consumeCheerTokens(state, active, relayCheerSubs * 2, relayUids);
     addLog(
@@ -3636,10 +3777,17 @@ function handleSummon(state, action) {
   );
   triggerFieldOnDefenseEnter(state, active);
   if (state.phase === "ended") return null;
-  if ((def.relay ?? 0) > 0 && p.programs.some((c) => c?.cardId === "purple_relay_echo")) {
-    addLog(state, `\u8282\u76EE\u300C\u4EA4\u63A5\u56DE\u54CD\u300D\uFF1A\u4EE5\u4EA4\u63A5\u767B\u573A\u89D2\u8272\uFF0C\u62BD 1 \u5F20\u724C`, "effect");
-    drawOne(state, active);
-    if (isEnded(state)) return null;
+  const isRelaySummon = (def.relay ?? 0) > 0 || relayUids.length > 0 || relayCheerSubs > 0;
+  if (isRelaySummon) {
+    if ((p.relaysThisTurn ?? 0) === 0 && p.programs.some((c) => c?.cardId === "purple_relay_echo")) {
+      p.extraSummonsLeft = (p.extraSummonsLeft ?? 0) + 1;
+      addLog(
+        state,
+        `\u8282\u76EE\u300C\u4EA4\u63A5\u56DE\u54CD\u300D\uFF1A\u672C\u56DE\u5408\u7B2C\u4E00\u6B21\u4EA4\u63A5\uFF0C\u672C\u56DE\u5408\u989D\u5916\u83B7\u5F97 1 \u6B21\u53EC\u5524\u89D2\u8272\u7684\u673A\u4F1A\uFF08\u5F53\u524D\u5269\u4F59\u989D\u5916\u767B\u573A ${p.extraSummonsLeft} \u6B21\uFF09`,
+        "effect"
+      );
+    }
+    p.relaysThisTurn = (p.relaysThisTurn ?? 0) + 1;
   }
   triggerOnPlay(state, unit);
   return null;
@@ -3750,14 +3898,21 @@ function triggerOnPlay(state, unit) {
       break;
     }
     case "purple_finale_witch": {
-      const ids = unitsOf(state, opponent).filter((u) => u.position === "defense").map((u) => u.uid);
-      setTargetPending(
+      const foes = unitsOf(state, opponent);
+      if (foes.length === 0) break;
+      let topAtk = foes[0];
+      let topDef = foes[0];
+      for (const u of foes) {
+        if (atkOf(u) > atkOf(topAtk)) topAtk = u;
+        if (defOf(u) > defOf(topDef)) topDef = u;
+      }
+      const targets = topAtk.uid === topDef.uid ? [topAtk] : [topAtk, topDef];
+      addLog(
         state,
-        owner,
-        "\u7EC8\u5E55\u9B54\u5973\uFF1A\u9009\u62E9\u8981\u7834\u574F\u7684\u654C\u65B9\u5B88\u5907\u8868\u793A\u89D2\u8272",
-        ids,
-        { op: "destroy" }
+        `\u300C\u7EC8\u5E55\u9B54\u5973\u300D\u767B\u573A\uFF1A\u9501\u5B9A\u821E\u53F0\u80FD\u529B\u6700\u9AD8\u300C${topAtk.name}\u300D\u4E0E\u821E\u53F0\u7ECF\u9A8C\u6700\u9AD8\u300C${topDef.name}\u300D\uFF0C\u76F4\u63A5\u7834\u574F`,
+        "effect"
       );
+      destroyUnits(state, targets, "effect");
       break;
     }
     case "white_guest_star": {
@@ -4320,11 +4475,12 @@ function handleDeclareAttack(state, action) {
   }
   triggerFieldOnAttack(state, active);
   if (state.phase === "ended") return null;
-  const activeP = state.players[active];
-  if (attacker.keywords.includes("haste") && activeP.field?.cardId === "ritsu_center_stage" && !activeP.fieldUsedThisTurn) {
-    activeP.fieldUsedThisTurn = true;
-    grantUnitStats(state, attacker, 500, 0, { temp: true });
-    addLog(state, `\u573A\u5730\u300C\u5F8B\xB7\u5168\u573A\u7126\u70B9\u300D\uFF1A\u901F\u6F14\u89D2\u8272\u653B\u51FB\uFF0C\u672C\u56DE\u5408\u821E\u53F0\u80FD\u529B +500`, "effect");
+  if (attacker.keywords.includes("haste") || attacker.keywords.includes("flash")) {
+    for (const fp of [0, 1]) {
+      if (state.players[fp].field?.cardId !== "ritsu_center_stage") continue;
+      grantUnitStats(state, attacker, 1e3, 0, { temp: true });
+      addLog(state, `\u573A\u5730\u300C\u5F8B\xB7\u5168\u573A\u7126\u70B9\u300D\uFF1A\u901F\u6F14/\u5FEB\u95EA\u89D2\u8272\u300C${attacker.name}\u300D\u653B\u51FB\uFF0C\u672C\u56DE\u5408\u821E\u53F0\u80FD\u529B +1000`, "effect");
+    }
   }
   const a = atkOf(attacker);
   if (action.targetHero) {
@@ -4351,6 +4507,10 @@ function handleDeclareAttack(state, action) {
           "battle"
         );
         destroyUnits(state, [target], "battle");
+        damageHero(state, foe, a - t, `\u51FB\u7834\u653B\u51FB\u8868\u793A\u7684\u5DEE\u503C\u6218\u6597\u4F24\u5BB3\uFF08${a} \u2212 ${t} = ${a - t}\uFF09`);
+        if (attacker.keywords.includes("charm")) {
+          healHero(state, active, a - t, `\u300C${attacker.name}\u300D\u7684\u8FF7\u4EBA`);
+        }
       } else if (a < t) {
         addLog(
           state,
@@ -4381,13 +4541,18 @@ function handleDeclareAttack(state, action) {
           "battle"
         );
         destroyUnits(state, [target], "battle");
-        if (attacker.keywords.includes("pierce")) {
+        const hasPierce = attacker.keywords.includes("pierce");
+        const hasClear = attacker.keywords.includes("clearflow");
+        if (hasPierce || hasClear) {
           const hurt = a - d;
           const foeBefore = state.players[foe].aura;
-          damageHero(state, foe, hurt, `\u300C${attacker.name}\u300D\u7684\u7834\u9632\u6548\u679C\u9020\u6210 ${hurt} \u70B9\u6218\u6597\u4F24\u5BB3`);
-          const dealt = Math.min(hurt, foeBefore);
-          if (attacker.keywords.includes("charm") && dealt > 0) {
-            healHero(state, active, dealt, `\u300C${attacker.name}\u300D\u7684\u8FF7\u4EBA`);
+          const kwLabel = hasPierce && hasClear ? "\u7834\u9632\u4E0E\u6E05\u900F" : hasPierce ? "\u7834\u9632" : "\u6E05\u900F";
+          if (hurt > 0) {
+            damageHero(state, foe, hurt, `\u300C${attacker.name}\u300D\u7684${kwLabel}\u6548\u679C\u9020\u6210 ${hurt} \u70B9\u6218\u6597\u4F24\u5BB3`);
+            const dealt = Math.min(hurt, foeBefore);
+            if (attacker.keywords.includes("charm") && dealt > 0) {
+              healHero(state, active, dealt, `\u300C${attacker.name}\u300D\u7684\u8FF7\u4EBA`);
+            }
           }
         }
       } else if (a < d) {
@@ -4425,6 +4590,7 @@ function handleCastSpell(state, action) {
   const err2 = getSpellCastError(state, action.handUid, slot);
   if (err2) return err2;
   p.hand = p.hand.filter((c) => c.uid !== card.uid);
+  p.cardsPlayedThisTurn = (p.cardsPlayedThisTurn ?? 0) + 1;
   if (def.type === "program") {
     if (def.duration !== void 0) card.duration = def.duration;
     if (def.id === "akane_hype_peak") card.hypeStep = 500;
@@ -4451,6 +4617,7 @@ function handleCastSpell(state, action) {
     addLog(state, `\u300C${nameOf(state, active)}\u300D\u65BD\u653E\u5373\u5174\u6CD5\u672F\u300C${def.name}\u300D`, "effect");
   }
   p.usedInstantIds = [...p.usedInstantIds ?? [], def.id];
+  p.instantIdsThisTurn = [...p.instantIdsThisTurn ?? [], def.id];
   p.spellsCastThisTurn = (p.spellsCastThisTurn ?? 0) + 1;
   let finaleBuffed = 0;
   for (const hc of p.hand) {
@@ -5184,23 +5351,63 @@ function resolveInstant(state, player, cardId, sourceUid) {
       break;
     }
     case "red_counter_bloom": {
-      let remain = 2;
-      for (const prog of p.programs) {
-        if (remain <= 0) break;
-        if (!prog || (prog.cheerCounters ?? 0) <= 0) continue;
-        const take = Math.min(remain, prog.cheerCounters ?? 0);
-        prog.cheerCounters = (prog.cheerCounters ?? 0) - take;
-        remain -= take;
+      setTargetPending(state, player, "\u8367\u5149\u82B1\u6D77\uFF1A\u9009\u62E9\u81EA\u5DF1\u573A\u4E0A 1 \u4E2A\u89D2\u8272\u83B7\u5F97\u6807\u8BB0/\u6307\u793A\u7269\u5408\u8BA1 \xD7200 \u821E\u53F0\u80FD\u529B\u4E0E\u8FF7\u4EBA", unitsOf(state, player).map((u) => u.uid), {
+        op: "bloom_charm_buff"
+      });
+      break;
+    }
+    case "yellow_sr_sac_heal":
+    case "yellow_sr_sac_def": {
+      const isHeal = cardId === "yellow_sr_sac_heal";
+      setTargetPending(
+        state,
+        player,
+        isHeal ? "\u6FC0\u6602\u5171\u9E23\uFF1A\u9009\u62E9\u5DF1\u65B9\u573A\u4E0A 1 \u4E2A\u89D2\u8272\u9001\u5165\u540E\u53F0\uFF0C\u6062\u590D\u5176\u539F\u672C\u821E\u53F0\u80FD\u529B\u7684\u70B9\u6570\u6C14\u573A" : "\u540C\u9891\u5171\u632F\uFF1A\u9009\u62E9\u5DF1\u65B9\u573A\u4E0A 1 \u4E2A\u89D2\u8272\u9001\u5165\u540E\u53F0\uFF0C\u63D0\u5347\u5DF1\u65B9\u89D2\u8272\u821E\u53F0\u7ECF\u9A8C",
+        unitsOf(state, player).map((u) => u.uid),
+        { op: isHeal ? "sac_heal_base" : "sac_def_base" }
+      );
+      break;
+    }
+    case "blue_rain_blade": {
+      loseAura(state, other(player), 300, "\u300C\u51B7\u96E8\u950B\u5203\u300D\u7684\u6548\u679C\u4F24\u5BB3");
+      break;
+    }
+    case "blue_frost_recoil": {
+      loseAura(state, other(player), 400, "\u300C\u5BD2\u971C\u53CD\u9707\u300D\u7684\u6548\u679C\u4F24\u5BB3");
+      if (!isEnded(state)) loseAura(state, player, 100, "\u300C\u5BD2\u971C\u53CD\u9707\u300D\u7684\u81EA\u8EAB\u4EE3\u4EF7");
+      break;
+    }
+    case "blue_tide_siphon": {
+      loseAura(state, other(player), 200, "\u300C\u6F6E\u606F\u56DE\u6D41\u300D\u7684\u6548\u679C\u4F24\u5BB3");
+      if (!isEnded(state)) healHero(state, player, 200, "\u300C\u6F6E\u606F\u56DE\u6D41\u300D\u7684\u56DE\u590D");
+      break;
+    }
+    case "blue_ripple_draw": {
+      loseAura(state, other(player), 200, "\u300C\u6D9F\u6F2A\u4F59\u6CE2\u300D\u7684\u6548\u679C\u4F24\u5BB3");
+      if (!isEnded(state)) drawOne(state, player);
+      break;
+    }
+    case "neutral_grant_clearflow": {
+      const ids = [...unitsOf(state, player), ...unitsOf(state, other(player))].map((u) => u.uid);
+      setTargetPending(state, player, "\u6F84\u97F3\u52A0\u6301\uFF1A\u9009\u62E9 1 \u4E2A\u8981\u83B7\u5F97\u300C\u6E05\u900F\u300D\u7684\u89D2\u8272", ids, { op: "grant_clearflow" });
+      break;
+    }
+    case "neutral_destroy_max_atk":
+    case "neutral_destroy_min_atk": {
+      const isMax = cardId === "neutral_destroy_max_atk";
+      const foes = unitsOf(state, other(player));
+      if (foes.length === 0) break;
+      let pickU = foes[0];
+      for (const u of foes) {
+        if (isMax ? atkOf(u) > atkOf(pickU) : atkOf(u) < atkOf(pickU)) pickU = u;
       }
-      const ownUnits = unitsOf(state, player);
-      for (const u of ownUnits) grantUnitStats(state, u, 400, 0, { temp: true });
-      addLog(state, `\u300C\u8367\u5149\u82B1\u6D77\u300D\uFF1A\u79FB\u9664 2 \u4E2A\u559D\u5F69\u6307\u793A\u7269\uFF0C\u5DF1\u65B9 ${ownUnits.length} \u4E2A\u89D2\u8272\u672C\u56DE\u5408\u821E\u53F0\u80FD\u529B +400\uFF0C\u5E76\u62BD 1 \u5F20\u724C`, "effect");
-      drawOne(state, player);
+      addLog(state, `\u300C${CARD_MAP[cardId]?.name ?? ""}\u300D\uFF1A\u7834\u574F\u5BF9\u65B9\u821E\u53F0\u80FD\u529B\u6700${isMax ? "\u9AD8" : "\u4F4E"}\u7684\u89D2\u8272\u300C${pickU.name}\u300D\uFF08${atkOf(pickU)}\uFF09`, "effect");
+      destroyUnits(state, [pickU], "effect");
       break;
     }
     case "yellow_temp_troupe": {
-      for (let i = 0; i < 2; i++) {
-        if (findEmptySlot(p) < 0) break;
+      const summonOne = () => {
+        if (findEmptySlot(p) < 0) return false;
         const t = summonToken(state, player, "token_sub", {
           atk: 1500,
           def: 500,
@@ -5208,30 +5415,36 @@ function resolveInstant(state, player, cardId, sourceUid) {
           keywords: ["haste"],
           text: "\u4E34\u65F6\u5355\u4F4D\uFF1A\u901F\u6F14\u3002\u5728\u4F60\u7684\u4E0B\u4E2A\u56DE\u5408\u7ED3\u675F\u65F6\u9000\u573A\u6D88\u5931\uFF08\u975E\u7834\u574F\uFF09\u3002"
         });
-        if (!t) break;
+        if (!t) return false;
         t.position = "attack";
         t.fixedPosition = false;
         t.tempLeaveAt = state.turnNumber + 2;
-        addLog(state, `\u300C\u4E34\u65F6\u73ED\u5E95\u300D\uFF1A\u300C\u4F34\u821E\u66FF\u8EAB\u300D\uFF081500/500\uFF0C\u901F\u6F14\uFF09\u653B\u51FB\u8868\u793A\u767B\u573A\uFF0C\u5C06\u5728\u4F60\u7684\u4E0B\u4E2A\u56DE\u5408\u7ED3\u675F\u65F6\u9000\u573A`, "effect");
+        addLog(state, `\u300C\u4E34\u65F6\u73ED\u5E95\u300D\uFF1A\u300C\u4F34\u821E\u66FF\u8EAB\u300D\uFF081500/500\uFF0C\u901F\u6F14\uFF09\u653B\u51FB\u8868\u793A\u767B\u573A`, "effect");
+        return true;
+      };
+      summonOne();
+      if (unitsOf(state, player).length === 1) {
+        summonOne();
       }
       break;
     }
     case "blue_spell_pulse": {
-      const count = p.spellsCastThisTurn ?? 1;
+      const pos = p.cardsPlayedThisTurn ?? 1;
       const opp = other(player);
-      if (count >= 2) {
-        addLog(state, `\u300C\u82CD\u84DD\u8109\u51B2\u300D\uFF1A\u672C\u56DE\u5408\u7B2C ${count} \u5F20\u5373\u5174\u6CD5\u672F\u89E6\u53D1\u8FDE\u51FB\uFF0C\u51CF\u5C11\u5BF9\u65B9 800 \u70B9\u6C14\u573A\u5E76\u62BD 1 \u5F20\u724C`, "effect");
-        loseAura(state, opp, 800, "\u300C\u82CD\u84DD\u8109\u51B2\u300D\u7684\u8FDE\u51FB\u6548\u679C\u4F24\u5BB3");
+      if (pos === 2 || pos === 3 || pos === 5) {
+        addLog(state, `\u300C\u82CD\u84DD\u8109\u51B2\u300D\uFF1A\u672C\u56DE\u5408\u6253\u51FA\u7684\u7B2C ${pos} \u5F20\u724C\uFF08\u547D\u4E2D 2/3/5\uFF09\uFF0C\u51CF\u5C11\u5BF9\u65B9 500 \u70B9\u6C14\u573A\u5E76\u62BD 1 \u5F20\u724C`, "effect");
+        loseAura(state, opp, 500, "\u300C\u82CD\u84DD\u8109\u51B2\u300D\u7684\u5F3A\u5316\u6548\u679C\u4F24\u5BB3");
         if (!isEnded(state)) drawOne(state, player);
       } else {
-        loseAura(state, opp, 400, "\u300C\u82CD\u84DD\u8109\u51B2\u300D\u7684\u6548\u679C\u4F24\u5BB3");
+        loseAura(state, opp, 200, "\u300C\u82CD\u84DD\u8109\u51B2\u300D\u7684\u6548\u679C\u4F24\u5BB3");
       }
       break;
     }
     case "blue_arcane_burst": {
-      const count = Math.max(1, p.spellsCastThisTurn ?? 1);
-      const amount = 400 * count;
-      addLog(state, `\u300C\u82CD\u84DD\u8F70\u9E23\u300D\uFF1A\u672C\u56DE\u5408\u5DF2\u4F7F\u7528 ${count} \u5F20\u5373\u5174\u6CD5\u672F\uFF0C\u9020\u6210 ${amount} \u70B9\u6548\u679C\u4F24\u5BB3\uFF01`, "effect");
+      const kinds = new Set(p.instantIdsThisTurn ?? []).size;
+      const count = Math.max(1, kinds);
+      const amount = 300 * count;
+      addLog(state, `\u300C\u82CD\u84DD\u8F70\u9E23\u300D\uFF1A\u672C\u56DE\u5408\u4F7F\u7528\u4E86 ${count} \u79CD\u5373\u5174\u6CD5\u672F\uFF0C\u9020\u6210 ${amount} \u70B9\u6548\u679C\u4F24\u5BB3\uFF01`, "effect");
       loseAura(state, other(player), amount, "\u300C\u82CD\u84DD\u8F70\u9E23\u300D\u7684\u8FDE\u9501\u6548\u679C\u4F24\u5BB3");
       break;
     }
@@ -5304,7 +5517,7 @@ function getActivateError(state, sourceUid) {
   const active = state.active;
   const src = locateActivateSource(state, sourceUid);
   if (!src) return "\u627E\u4E0D\u5230\u8981\u53D1\u52A8\u7684\u5361\u724C";
-  if (src.player !== active) return "\u53EA\u80FD\u53D1\u52A8\u81EA\u5DF1\u7684\u5361\u724C\u6548\u679C";
+  if (src.player !== active && src.cardId !== "purple_mystery_duel_stage") return "\u53EA\u80FD\u53D1\u52A8\u81EA\u5DF1\u7684\u5361\u724C\u6548\u679C";
   const def = CARD_MAP[src.cardId];
   if (!def?.activate) return "\u8FD9\u5F20\u5361\u6CA1\u6709\u300C\u53D1\u52A8\u300D\u6548\u679C";
   if (src.usedTurn === state.turnNumber) return "\u8FD9\u5F20\u5361\u7684\u53D1\u52A8\u6548\u679C\u672C\u56DE\u5408\u5DF2\u7ECF\u4F7F\u7528\u8FC7\u4E86";
@@ -5393,9 +5606,12 @@ function handleActivate(state, action) {
       else prog.dormantUntilTurn = dormantUntil;
     }
   }
-  if (p.field && p.field.uid === action.sourceUid) {
-    p.field.usedTurn = state.turnNumber;
-    p.field.dormantUntilTurn = dormantUntil;
+  for (const pi of [0, 1]) {
+    const f = state.players[pi].field;
+    if (f && f.uid === action.sourceUid) {
+      f.usedTurn = state.turnNumber;
+      f.dormantUntilTurn = f.cardId === "purple_mystery_duel_stage" ? void 0 : dormantUntil;
+    }
   }
   for (const unit of unitsOf(state, active)) {
     if (unit.uid === action.sourceUid) {
@@ -5404,7 +5620,20 @@ function handleActivate(state, action) {
     }
   }
   addLog(state, `\u53D1\u52A8\u300C${cardName}\u300D\u7684\u300C\u53D1\u52A8\u300D\u6548\u679C`, "effect");
-  if (src.cardId === "rinne_thunder_echo") {
+  if (src.cardId === "purple_mystery_duel_stage") {
+    const roll = Math.floor(rand(state) * 6) + 1;
+    if (roll <= 2) {
+      addLog(state, `\u573A\u5730\u300C\u795E\u79D8\u5BF9\u51B3\u5F0F\u821E\u53F0\u300D\uFF1A\u63B7\u51FA ${roll} \u70B9\uFF081\u20132\uFF09\uFF0C\u53D1\u52A8\u65B9\u5931\u53BB 1000 \u70B9\u6C14\u573A`, "effect");
+      loseAura(state, active, 1e3, "\u300C\u795E\u79D8\u5BF9\u51B3\u5F0F\u821E\u53F0\u300D\u9AB0\u5B50\u6548\u679C");
+    } else if (roll <= 4) {
+      addLog(state, `\u573A\u5730\u300C\u795E\u79D8\u5BF9\u51B3\u5F0F\u821E\u53F0\u300D\uFF1A\u63B7\u51FA ${roll} \u70B9\uFF083\u20134\uFF09\uFF0C\u53CC\u65B9\u5076\u50CF\u5404\u5931\u53BB 600 \u70B9\u6C14\u573A`, "effect");
+      loseAura(state, 0, 600, "\u300C\u795E\u79D8\u5BF9\u51B3\u5F0F\u821E\u53F0\u300D\u9AB0\u5B50\u6548\u679C");
+      if (!isEnded(state)) loseAura(state, 1, 600, "\u300C\u795E\u79D8\u5BF9\u51B3\u5F0F\u821E\u53F0\u300D\u9AB0\u5B50\u6548\u679C");
+    } else {
+      addLog(state, `\u573A\u5730\u300C\u795E\u79D8\u5BF9\u51B3\u5F0F\u821E\u53F0\u300D\uFF1A\u63B7\u51FA ${roll} \u70B9\uFF085\u20136\uFF09\uFF0C\u53D1\u52A8\u65B9\u7684\u5BF9\u624B\u5931\u53BB 1500 \u70B9\u6C14\u573A`, "effect");
+      loseAura(state, other(active), 1500, "\u300C\u795E\u79D8\u5BF9\u51B3\u5F0F\u821E\u53F0\u300D\u9AB0\u5B50\u6548\u679C");
+    }
+  } else if (src.cardId === "rinne_thunder_echo") {
     const candidates = p.deck.filter((c) => {
       const d = CARD_MAP[c.cardId];
       return !!d && d.type === "character" && d.color === "yellow";
@@ -5741,6 +5970,51 @@ function applyPendingOp(state, player, target, op, meta) {
         `\u300C\u7F16\u66F2\u5BB6\xB7\u594F\u592A\u300D\uFF1A\u89E3\u9664\u300C${target.name}\u300D\u7684\u4F11\u6B62\u72B6\u6001\uFF08\u539F\u51B7\u5374\u81F3 ${prevUntil}\uFF0C\u5F53\u524D\u56DE\u5408 ${state.turnNumber}\uFF09\uFF0C\u672C\u56DE\u5408\u821E\u53F0\u80FD\u529B +200\uFF08\u5F53\u524D ${atkOf(target)}\uFF09`,
         "effect"
       );
+      break;
+    }
+    case "bloom_charm_buff": {
+      const markSum = unitsOf(state, player).reduce((sum, u) => sum + u.marks, 0);
+      const counterSum = cheerCountersOf(state, player);
+      const total = markSum + counterSum;
+      const buff = total * 200;
+      if (buff > 0) grantUnitStats(state, target, buff, 0, { temp: true });
+      if (!target.keywords.includes("charm")) {
+        target.keywords.push("charm");
+        target.tempKeywords = [...target.tempKeywords ?? [], "charm"];
+      }
+      addLog(
+        state,
+        `\u300C\u8367\u5149\u82B1\u6D77\u300D\uFF1A\u300C${target.name}\u300D\u83B7\u5F97 (${markSum}+${counterSum}) \xD7 200 = ${buff} \u70B9\u672C\u56DE\u5408\u821E\u53F0\u80FD\u529B${target.keywords.includes("charm") ? "\u4E0E\u8FF7\u4EBA" : ""}`,
+        "effect"
+      );
+      break;
+    }
+    case "sac_heal_base":
+    case "sac_def_base": {
+      const loc = findUnit(state, target.uid);
+      if (!loc || loc.player !== player) break;
+      const rawAtk = CARD_MAP[target.cardId]?.atk ?? target.baseAtk;
+      const pl = state.players[loc.player];
+      pl.units[loc.slot] = null;
+      if (target.isToken) {
+        addLog(state, `\u9001\u5165\u540E\u53F0\uFF1AToken\u300C${target.name}\u300D\u9000\u573A\u6D88\u5931\uFF08\u975E\u7834\u574F\uFF09`, "system");
+      } else {
+        pl.backstage.push({ uid: target.uid, cardId: target.cardId, owner: loc.player });
+        addLog(state, `\u300C${target.name}\u300D\u88AB\u9001\u5165\u540E\u53F0\uFF08\u975E\u7834\u574F\uFF0C\u4E0D\u89E6\u53D1\u8C22\u5E55\uFF09\uFF0C\u539F\u672C\u821E\u53F0\u80FD\u529B ${rawAtk}`, "system");
+      }
+      if (op === "sac_heal_base") {
+        healHero(state, player, rawAtk, `\u300C\u6FC0\u6602\u5171\u9E23\u300D\u6062\u590D\u6C14\u573A`);
+      } else {
+        const gain = Math.floor(rawAtk / 2);
+        const remainUnits = unitsOf(state, player);
+        for (const u of remainUnits) grantUnitStats(state, u, 0, gain);
+        addLog(state, `\u300C\u540C\u9891\u5171\u632F\u300D\uFF1A\u5DF1\u65B9\u573A\u4E0A ${remainUnits.length} \u4E2A\u89D2\u8272\u821E\u53F0\u7ECF\u9A8C\u6C38\u4E45 +${gain}`, "effect");
+      }
+      break;
+    }
+    case "grant_clearflow": {
+      if (!target.keywords.includes("clearflow")) target.keywords.push("clearflow");
+      addLog(state, `\u300C\u6F84\u97F3\u52A0\u6301\u300D\uFF1A\u300C${target.name}\u300D\u83B7\u5F97\u300C\u6E05\u900F\u300D`, "effect");
       break;
     }
     case "retire_unit_backstage": {
@@ -6852,7 +7126,8 @@ function triggerEndTurn(state, player) {
         break;
       case "red_ribbon_stage":
         if (friendly.some((u) => u.marks >= 2)) {
-          addLog(state, `\u8282\u76EE\u300C\u5F69\u5E26\u821E\u53F0\u300D\uFF1A\u6709\u5E26 2 \u679A\u559D\u5F69\u6807\u8BB0\u7684\u89D2\u8272\uFF0C\u62BD 1 \u5F20\u724C`, "effect");
+          program.cheerCounters = (program.cheerCounters ?? 0) + 1;
+          addLog(state, `\u8282\u76EE\u300C\u5F69\u5E26\u821E\u53F0\u300D\uFF1A\u6709\u5E26 2 \u679A\u559D\u5F69\u6807\u8BB0\u7684\u89D2\u8272\uFF0C\u62BD 1 \u5F20\u724C\u5E76\u4E3A\u8FD9\u5F20\u5361\u653E\u7F6E 1 \u4E2A\u559D\u5F69\u6307\u793A\u7269\uFF08\u5F53\u524D ${program.cheerCounters} \u4E2A\uFF09`, "effect");
           drawOne(state, player);
         }
         break;

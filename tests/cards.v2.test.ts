@@ -136,18 +136,18 @@ function cleanEndTurn(state: GameState): GameState {
 // ───────────────────────── 卡池 / 构筑 / 牌组注入 ─────────────────────────
 
 describe('M2 卡池归属与卡组校验', () => {
-  it('卡池共 165 张：60 中立（含 unsettled weather 7 张）+ 桃 / 橙 / 苍 / 堇各 16 通用（64）+ 各 8 专属（40）', () => {
-    expect(CARDS).toHaveLength(165);
-    expect(CARDS.filter((c) => c.scope === 'neutral')).toHaveLength(60);
-    expect(CARDS.filter((c) => c.scope === 'color')).toHaveLength(64);
+  it('卡池共 175 张：63 中立 + 桃 16 / 橙 18 / 苍 20 / 堇 17 通用（71）+ 专属 41（含月城澪剧情解锁卡）', () => {
+    expect(CARDS).toHaveLength(175);
+    expect(CARDS.filter((c) => c.scope === 'neutral')).toHaveLength(63);
+    expect(CARDS.filter((c) => c.scope === 'color')).toHaveLength(71);
     expect(CARDS.filter((c) => c.scope === 'character')).toHaveLength(41);
     expect(CARDS.filter((c) => c.scope === 'color' && c.color === 'red')).toHaveLength(16);
-    expect(CARDS.filter((c) => c.scope === 'color' && c.color === 'yellow')).toHaveLength(16);
-    expect(CARDS.filter((c) => c.scope === 'color' && c.color === 'blue')).toHaveLength(16);
-    expect(CARDS.filter((c) => c.scope === 'color' && c.color === 'purple')).toHaveLength(16);
-    const expectedPools: Record<string, number> = { hero_nagisa: 84, hero_rinne: 84, hero_mio: 78, hero_kihou: 84, hero_akane: 77 };
-    const expectedNeutral: Record<string, number> = { hero_nagisa: 60, hero_rinne: 60, hero_mio: 53, hero_kihou: 60, hero_akane: 53 };
-    const expectedColor: Record<string, number> = { hero_nagisa: 16, hero_rinne: 16, hero_mio: 16, hero_kihou: 16, hero_akane: 16 };
+    expect(CARDS.filter((c) => c.scope === 'color' && c.color === 'yellow')).toHaveLength(18);
+    expect(CARDS.filter((c) => c.scope === 'color' && c.color === 'blue')).toHaveLength(20);
+    expect(CARDS.filter((c) => c.scope === 'color' && c.color === 'purple')).toHaveLength(17);
+    const expectedPools: Record<string, number> = { hero_nagisa: 87, hero_rinne: 89, hero_mio: 85, hero_kihou: 88, hero_akane: 84 };
+    const expectedNeutral: Record<string, number> = { hero_nagisa: 63, hero_rinne: 63, hero_mio: 56, hero_kihou: 63, hero_akane: 56 };
+    const expectedColor: Record<string, number> = { hero_nagisa: 16, hero_rinne: 18, hero_mio: 20, hero_kihou: 17, hero_akane: 20 };
     const expectedExclusive: Record<string, number> = { hero_nagisa: 8, hero_rinne: 8, hero_mio: 9, hero_kihou: 8, hero_akane: 8 };
     for (const hero of HEROES) {
       const pool = cardsForHero(hero.id);
@@ -656,20 +656,35 @@ describe('M2 新卡：橙', () => {
     expect(getSpellCastError(s3, spell3.uid)).toContain('角色位已满');
   });
 
-  it('律·全场焦点（场地）：速演角色攻击时本回合舞台能力 +500（每回合 1 次）', () => {
+  it('律·全场焦点（场地）：双方场上的速演与快闪角色每次攻击时本回合舞台能力 +1000', () => {
     let state = blank('hero_rinne');
     const field = addHand(state, 'ritsu_center_stage');
     state = expectOk(state, { type: 'CAST_SPELL', handUid: field.uid });
-    const a = putUnit(state, 0, 0, 'yellow_dancer_aoi', { enteredTurn: 0 });
+    const a = putUnit(state, 0, 0, 'yellow_step_dancer', { enteredTurn: 0 });
     const b = putUnit(state, 0, 1, 'yellow_step_dancer', { enteredTurn: 0 });
-    putUnit(state, 1, 0, 'white_trainee_rin');
+    const normal = putUnit(state, 0, 2, 'white_trainee_rin', { enteredTurn: 0 });
+    const flasher = putUnit(state, 0, 3, 'white_trainee_rin', { enteredTurn: 0, keywords: ['flash'] });
 
     state = expectOk(state, { type: 'DECLARE_ATTACK', attackerUid: a.uid, targetHero: true });
-    expect(state.players[0].fieldUsedThisTurn).toBe(true);
-    expect(state.players[1].aura).toBe(7000); // 500 + 500 场地
-
+    expect(state.players[1].aura).toBe(MAX_AURA - 2000);
     state = expectOk(state, { type: 'DECLARE_ATTACK', attackerUid: b.uid, targetHero: true });
-    expect(state.players[1].aura).toBe(6000); // 第二只速演不再加
+    expect(state.players[1].aura).toBe(MAX_AURA - 4000);
+    state = expectOk(state, { type: 'DECLARE_ATTACK', attackerUid: flasher.uid, targetHero: true });
+    expect(state.players[1].aura).toBe(MAX_AURA - 4000 - (atkOf(flasher) + 1000));
+    const beforeNormal = state.players[1].aura;
+    state = expectOk(state, { type: 'DECLARE_ATTACK', attackerUid: normal.uid, targetHero: true });
+    expect(beforeNormal - state.players[1].aura).toBe(atkOf(normal));
+
+    state.players[1].aura = MAX_AURA; // 回满对手气场避免前四刀打空导致溢出截断
+    state.players[0].field = null;
+    state.players[1].field = { uid: 'foe-ritsu', cardId: 'ritsu_center_stage', owner: 1 };
+    const aInState = state.players[0].units[0]!;
+    aInState.attacksUsed = 0;
+    aInState.tempAtk = 0;
+    const aBase = atkOf(aInState);
+    const beforeFoe = state.players[1].aura;
+    state = expectOk(state, { type: 'DECLARE_ATTACK', attackerUid: aInState.uid, targetHero: true });
+    expect(beforeFoe - state.players[1].aura).toBe(aBase + 1000);
   });
 });
 
@@ -813,21 +828,40 @@ describe('M2 新卡：堇', () => {
     expect(state.players[0].hand).toHaveLength(1); // 只有法术的抽 1，没有谢幕抽牌
   });
 
-  it('交接回响（节目）：以交接登场角色时抽 1；普通登场不抽', () => {
+  it('交接回响（节目）：本回合第一次交接后额外获得 1 次召唤机会（不抽牌）；第二次交接不再获得', () => {
     let state = blank('hero_kihou');
     state.players[0].deck = [inst(state, 'white_rehearsal'), inst(state, 'white_rehearsal')];
     const prog = addHand(state, 'purple_relay_echo');
     state = expectOk(state, { type: 'CAST_SPELL', handUid: prog.uid });
+    expect(state.players[0].hand).toHaveLength(0);
 
     const plain = addHand(state, 'purple_standin_shizuku');
     state = expectOk(state, { type: 'SUMMON', handUid: plain.uid, slot: 0, position: 'defense' });
+    expect(state.players[0].extraSummonsLeft).toBe(0);
     expect(state.players[0].hand).toHaveLength(0);
 
+    // 第一次交接（交接本身占用 1 次登场额度，随后回响额外赠送 1 次 extraSummonsLeft）
     state.players[0].normalSummonUsed = false;
-    const fodder = putUnit(state, 0, 1, 'white_trainee_rin');
+    const f1 = putUnit(state, 0, 1, 'white_trainee_rin');
+    const f2 = putUnit(state, 0, 3, 'white_trainee_rin');
     const key = addHand(state, 'purple_finale_witch');
-    state = expectOk(state, { type: 'SUMMON', handUid: key.uid, slot: 1, position: 'attack', relayUids: [fodder.uid] });
-    expect(state.players[0].hand).toHaveLength(1);
+    state = expectOk(state, { type: 'SUMMON', handUid: key.uid, slot: 2, position: 'attack', relayUids: [f1.uid, f2.uid] });
+    expect(state.pending).toBeNull();
+    expect(state.players[0].normalSummonUsed).toBe(true);
+    expect(state.players[0].extraSummonsLeft).toBe(1);
+    expect(state.players[0].hand).toHaveLength(0);
+
+    // 用掉这次额外召唤（slot 1 已被交接腾空）
+    const extra = addHand(state, 'white_trainee_rin');
+    state = expectOk(state, { type: 'SUMMON', handUid: extra.uid, slot: 1, position: 'attack' });
+    expect(state.players[0].extraSummonsLeft).toBe(0);
+
+    // 本回合第二次交接：不再触发回响赠送（即便重置常规登场额度让本次交接登场，交接后额外次数仍为 0）
+    state.players[0].normalSummonUsed = false;
+    const f3 = putUnit(state, 0, 3, 'white_trainee_rin');
+    const key2 = addHand(state, 'purple_finale_witch');
+    state = expectOk(state, { type: 'SUMMON', handUid: key2.uid, slot: 1, position: 'attack', relayUids: [extra.uid, f3.uid] });
+    expect(state.players[0].extraSummonsLeft).toBe(0);
   });
 
   it('夜·假面怪演：登场从后台随机将 1 张卡（含法术/角色）加入手牌', () => {
@@ -926,10 +960,11 @@ describe('M2 回归：英雄技能与牌组', () => {
   it('常规登场每回合 1 次：交接登场占额度，普通登场同回合会被拒绝', () => {
     let state = blank('hero_kihou');
     const fodder = putUnit(state, 0, 0, 'white_trainee_rin');
+    const fodder2 = putUnit(state, 0, 2, 'white_trainee_rin');
     const key = addHand(state, 'purple_finale_witch');
-    state = expectOk(state, { type: 'SUMMON', handUid: key.uid, slot: 0, position: 'attack', relayUids: [fodder.uid] });
+    state = expectOk(state, { type: 'SUMMON', handUid: key.uid, slot: 1, position: 'attack', relayUids: [fodder.uid, fodder2.uid] });
     const plain = addHand(state, 'white_trainee_rin');
-    const err = getSummonError(state, plain.uid, 1, 'attack');
+    const err = getSummonError(state, plain.uid, 3, 'attack');
     expect(err).toContain('常规登场');
   });
 });
@@ -1983,14 +2018,14 @@ describe('桃 和泉渚与专属 8 卡（共演）', () => {
     expect(getSpellCastError(none, c2.uid)).toContain('没有记述有');
   });
 
-  it('水下舞台-和泉渚：UR KEY 角色 交接 3 · 3000/3000 · 迷人；2 枚喝彩标记/指示物可代替 1 份交接素材；最多 4 枚喝彩标记', () => {
+  it('水下舞台-和泉渚：UR KEY 角色 交接 3 · 3000/3000 · 迷人；2 枚喝彩标记/指示物可代替 1 份交接素材；最多 5 枚喝彩标记', () => {
     expect(CARD_MAP['nagisa_underwater_stage']).toMatchObject({
       rarity: 'UR',
       key: true,
       type: 'character',
       relay: 3,
       relayCheerSubstitute: true,
-      maxMarks: 4,
+      maxMarks: 5,
       keywords: ['charm'],
       atk: 3000,
       def: 3000,
@@ -2049,25 +2084,25 @@ describe('桃 和泉渚与专属 8 卡（共演）', () => {
     expect(viaCounter.players[0].programs[0]!.cheerCounters).toBe(0);
     expect(viaCounter.players[0].units[2]?.cardId).toBe('nagisa_underwater_stage');
 
-    // 最多 4 枚喝彩标记；超过后不能再被选为放置对象
+    // 最多 5 枚喝彩标记；超过后不能再被选为放置对象
     let four = blank('hero_nagisa');
     putUnit(four, 0, 0, 'nagisa_underwater_stage');
     const uUid = four.players[0].units[0]!.uid;
-    for (let i = 1; i <= 4; i += 1) {
+    for (let i = 1; i <= 5; i += 1) {
       const cheer = addHand(four, 'red_full_cheer');
       four = expectOk(four, { type: 'CAST_SPELL', handUid: cheer.uid });
       four = expectOk(four, { type: 'RESOLVE_PENDING', uid: uUid });
       expect(four.players[0].units[0]!.marks, `第 ${i} 枚`).toBe(i);
     }
-    expect(atkOf(four.players[0].units[0]!)).toBe(3000 + 4 * 500);
+    expect(atkOf(four.players[0].units[0]!)).toBe(3000 + 5 * 500);
     const fifth = addHand(four, 'red_full_cheer');
     expect(getSpellCastError(four, fifth.uid)).toBeNull();
     four = expectOk(four, { type: 'CAST_SPELL', handUid: fifth.uid });
     expect(four.pending).toBeNull(); // 没有可放置目标：仅结算回复，不再增加标记
-    expect(four.players[0].units[0]!.marks).toBe(4);
+    expect(four.players[0].units[0]!.marks).toBe(5);
   });
 
-  it('灯·心跳舞台：水下舞台最多 4 枚，但仅在「达到 2 枚」时触发场地抽 1（每回合 1 次）', () => {
+  it('灯·心跳舞台：水下舞台最多 5 枚，但仅在「达到 2 枚」时触发场地抽 1（每回合 1 次）', () => {
     let state = blank('hero_nagisa');
     state.players[0].deck = [inst(state, 'white_rehearsal'), inst(state, 'white_rehearsal'), inst(state, 'white_rehearsal')];
     const field = addHand(state, 'akari_heart_stage');
@@ -2683,7 +2718,7 @@ describe('苍 月城澪与专属 8 卡（共演）', () => {
       skillName: '月下低语',
       skillText: '抽 1 张牌，然后选择 1 张手牌弃置。',
     });
-    expect(cardsForHero('hero_mio')).toHaveLength(78);
+    expect(cardsForHero('hero_mio')).toHaveLength(85);
     const pool = discoverBlueSpellPool();
     expect(pool.map((c) => c.id).sort()).toEqual(
       CARDS.filter((c) => c.color === 'blue' && c.type !== 'character')

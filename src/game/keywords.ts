@@ -26,6 +26,7 @@ export const KEYWORD_TEXT: Record<Keyword, string> = {
   pierce: '破防',
   charm: '迷人',
   flash: '快闪',
+  clearflow: '清透',
 };
 
 /**
@@ -132,7 +133,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     id: 'marks',
     label: TERM_LABELS.marks,
     modes: ['duel', 'tour'],
-    desc: '角色身上的标记：每枚使该角色舞台能力 +500，每名角色最多 2 枚（「水下舞台-和泉渚」最多 4 枚），永久有效（不会随回合结束清除）。',
+    desc: '角色身上的标记：每枚使该角色舞台能力 +500，每名角色默认最多 3 枚（「水下舞台-和泉渚」最多 5 枚），永久有效（不会随回合结束清除）。',
+  },
+  {
+    id: 'clearflow',
+    label: '清透',
+    modes: ['duel', 'tour'],
+    desc: '关键词：带有「清透」的角色攻击并破坏守备表示的角色时，使对方减少等同于「该攻击者舞台能力 − 被攻击角色舞台经验」差值的战斗伤害（差值 ≤0 时不扣减）。',
+    tourDesc: '关键词（共演战斗机制）：共演面中，带「清透」的角色攻击并破坏守备表示角色时，以双方差值对对方造成战斗伤害；巡演面按该卡独立巡演面效果结算。',
   },
   {
     id: 'cheerCounter',
@@ -211,6 +219,7 @@ export function glossaryForView(view: CardView): GlossaryEntry[] {
   if (text.includes('每回合 1 次') || text.includes('每回合1次')) ids.add('oncePerTurn');
   if (text.includes(TERM_LABELS.marks)) ids.add('marks');
   if (text.includes('喝彩指示物')) ids.add('cheerCounter');
+  if (text.includes('清透')) ids.add('clearflow');
   for (const kw of ['spotlight', 'haste', 'charm', 'flash'] as const) {
     if (text.includes(KEYWORD_TEXT[kw])) ids.add(kw);
   }

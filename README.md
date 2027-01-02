@@ -3,6 +3,8 @@
 > **协作开发说明（2027-01-02）**：本仓库 `main` 分支为《舞台交织》**原创版**完整可构建源码（V1.19.0），供协作开发；`gh-pages` 分支仅存放静态发布构建，线上试玩：https://saliyayoyo.github.io/stage-intertwine/ 。
 >
 > **快速开始**：`npm install` → `npm run dev`（本地开发）｜ `npm test`（Vitest 全量用例）｜ `npm run build`（生成 `dist/`）｜ `npm run build:single`（离线单文件 `舞台交织.html`）｜ `npm run desktop:relay` + `node scripts/package-desktop.mjs`（桌面便携版）。构建产物、`分享包/`、`桌面版/` 与离线单文件不纳入源码分支（见 `.gitignore`）；发布 Pages 时只更新 `gh-pages` 分支的 `index.html` 与 `assets/`。
+>
+> **版本标签约定（2027-01-03 起）**：每次版本提交 / 同步发布后都必须打对应的 annotated tag（如 `v1.19.0`），方便回溯与协作；后续每次提交同步时同步打 tag。
 
 > **原创版说明**：本工程为完全原创版本，角色、卡牌、术语与规则命名均为原创，不含任何现有 IP 的角色、名称、术语或参考引用；与本工程严格分隔的「同人版」是另一个独立工程，拥有各自的源码、测试、构建产物与分享包。
 
